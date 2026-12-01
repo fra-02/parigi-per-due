@@ -5,12 +5,14 @@ import {
   BudgetEstimateItem,
   ChecklistItem,
   DiaryEntry,
+  DisneyPlanItem,
   ExpenseEntry,
   StopCompletionState,
   TicketAttachment,
   WeatherMode,
 } from './types/travel';
 import { ITINERARY_DAYS, RESTAURANTS_DATA } from './data/enrichedItinerary';
+import { INITIAL_DISNEY_PLAN } from './data/disneyParkPlan';
 import {
   INITIAL_BOOKINGS,
   INITIAL_BUDGET_ESTIMATES,
@@ -39,6 +41,7 @@ const STORAGE_KEYS = {
   checklist: 'pad_checklist_v1',
   diary: 'pad_diary_v1',
   recovery: 'pad_recovery_v1',
+  disneyPlan: 'pad_disney_plan_v1',
 };
 
 export const App: React.FC = () => {
@@ -77,6 +80,9 @@ export const App: React.FC = () => {
     montmartreSaturday: boolean;
   }>(() =>
     loadJson(STORAGE_KEYS.recovery, { eiffelFriday: false, montmartreSaturday: false })
+  );
+  const [disneyPlan, setDisneyPlan] = useState<DisneyPlanItem[]>(() =>
+    loadJson(STORAGE_KEYS.disneyPlan, INITIAL_DISNEY_PLAN)
   );
 
   const [attachments, setAttachments] = useState<TicketAttachment[]>([]);
@@ -252,6 +258,11 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleUpdateDisneyPlan = (next: DisneyPlanItem[]) => {
+    setDisneyPlan(next);
+    saveJson(STORAGE_KEYS.disneyPlan, next);
+  };
+
   const handleExportBackup = () => {
     const payload: AppBackupPayload = {
       version: 1,
@@ -265,6 +276,7 @@ export const App: React.FC = () => {
       diary,
       checklist: checklistMap,
       recoveryFlags,
+      disneyPlan,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -314,6 +326,10 @@ export const App: React.FC = () => {
       setRecoveryFlags(payload.recoveryFlags);
       saveJson(STORAGE_KEYS.recovery, payload.recoveryFlags);
     }
+    if (Array.isArray(payload.disneyPlan)) {
+      setDisneyPlan(payload.disneyPlan);
+      saveJson(STORAGE_KEYS.disneyPlan, payload.disneyPlan);
+    }
   };
 
   return (
@@ -358,6 +374,8 @@ export const App: React.FC = () => {
             onToggleFavorite={handleToggleFavorite}
             onSetWeather={handleSetWeather}
             onToggleRecovery={handleToggleRecovery}
+            disneyPlan={disneyPlan}
+            onUpdateDisneyPlan={handleUpdateDisneyPlan}
           />
         )}
 

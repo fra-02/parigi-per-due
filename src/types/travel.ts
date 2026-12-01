@@ -193,6 +193,37 @@ export interface ChecklistItem {
   done: boolean;
 }
 
+export type DisneyArea =
+  | 'Fantasyland'
+  | 'Principesse & Discoveryland'
+  | 'Adventureland'
+  | 'Disneyland illuminata'
+  | 'Dopo il parco'
+  | 'Extra';
+
+export type DisneyExperienceLand =
+  | 'Fantasyland'
+  | 'Adventureland'
+  | 'Frontierland'
+  | 'Discoveryland'
+  | 'Main Street'
+  | 'Spettacoli';
+
+export interface DisneyPlanItem {
+  id: string;
+  time: string;
+  title: string;
+  area: DisneyArea;
+  waitEstimate?: string;
+  badge?: 'APP' | 'da verificare' | 'stimato';
+  isShow?: boolean;
+  experienceLand?: DisneyExperienceLand;
+  experienceLabel?: string;
+  done: boolean;
+  note: string;
+  isCustom?: boolean;
+}
+
 export interface AppBackupPayload {
   version: number;
   exportedAt: string;
@@ -208,4 +239,5 @@ export interface AppBackupPayload {
     eiffelFriday: boolean;
     montmartreSaturday: boolean;
   };
+  disneyPlan?: DisneyPlanItem[];
 }

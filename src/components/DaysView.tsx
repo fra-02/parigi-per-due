@@ -12,11 +12,13 @@ import {
 } from 'lucide-react';
 import {
   DayPlan,
+  DisneyPlanItem,
   RestaurantCard,
   StopCompletionState,
   WeatherMode,
 } from '../types/travel';
 import { StopDetailCard } from './StopDetailCard';
+import { DisneyParkPlanner } from './DisneyParkPlanner';
 import { DISNEY_SPECIAL_GUIDE, MENU_TRANSLATIONS } from '../data/staticGuides';
 
 interface DaysViewProps {
@@ -33,6 +35,8 @@ interface DaysViewProps {
   onToggleFavorite: (id: string) => void;
   onSetWeather: (date: string, mode: WeatherMode) => void;
   onToggleRecovery: (key: 'eiffelFriday' | 'montmartreSaturday') => void;
+  disneyPlan: DisneyPlanItem[];
+  onUpdateDisneyPlan: (next: DisneyPlanItem[]) => void;
 }
 
 export const DaysView: React.FC<DaysViewProps> = ({
@@ -49,14 +53,18 @@ export const DaysView: React.FC<DaysViewProps> = ({
   onToggleFavorite,
   onSetWeather,
   onToggleRecovery,
+  disneyPlan,
+  onUpdateDisneyPlan,
 }) => {
-  const [subMode, setSubMode] = useState<'timeline' | 'food'>('timeline');
+  const [subMode, setSubMode] = useState<'timeline' | 'food' | 'disney_planner'>('timeline');
   const [showTranslations, setShowTranslations] = useState(false);
 
   const day = days.find((d) => d.date === selectedDate) ?? days[0];
   const weatherMode: WeatherMode = weatherByDay[day.date] ?? 'dry';
   const dayRestaurants = restaurants.filter((r) => r.dayDates.includes(day.date));
   const isDisneyDay = day.date === '2026-12-08';
+  const effectiveSubMode =
+    !isDisneyDay && subMode === 'disney_planner' ? 'timeline' : subMode;
 
   const completedCount = day.activities.filter(
     (a) => stopStates[a.id] === 'completed'
@@ -206,35 +214,48 @@ export const DaysView: React.FC<DaysViewProps> = ({
           </div>
         )}
 
-        {/* Sub-mode switcher: Timeline vs Ristoranti */}
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        {/* Sub-mode switcher: Timeline, Piano Parco (solo 8/12) vs Ristoranti */}
+        <div className={`grid gap-2 pt-1 ${isDisneyDay ? 'grid-cols-3' : 'grid-cols-2'}`}>
           <button
             type="button"
             onClick={() => setSubMode('timeline')}
-            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${
-              subMode === 'timeline'
+            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
+              effectiveSubMode === 'timeline'
                 ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
                 : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
             }`}
           >
-            <Sparkles className="w-4 h-4" /> Timeline ({day.activities.length})
+            <Sparkles className="w-4 h-4 shrink-0" /> Timeline ({day.activities.length})
           </button>
+          {isDisneyDay && (
+            <button
+              type="button"
+              onClick={() => setSubMode('disney_planner')}
+              className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
+                effectiveSubMode === 'disney_planner'
+                  ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
+                  : 'bg-[#F6EEDB] text-[#6E4F16] border-[#DFC99B]'
+              }`}
+            >
+              <Castle className="w-4 h-4 shrink-0" /> Piano Parco ({disneyPlan.length})
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setSubMode('food')}
-            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${
-              subMode === 'food'
+            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
+              effectiveSubMode === 'food'
                 ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
                 : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
             }`}
           >
-            <Utensils className="w-4 h-4" /> Cibo & Menù ({dayRestaurants.length})
+            <Utensils className="w-4 h-4 shrink-0" /> Cibo & Menù ({dayRestaurants.length})
           </button>
         </div>
       </section>
 
       {/* Special Disneyland Anniversary Section on Dec 8 */}
-      {isDisneyDay && subMode === 'timeline' && (
+      {isDisneyDay && effectiveSubMode === 'timeline' && (
         <section className="rounded-2xl bg-gradient-to-br from-[#F6EEDB] to-[#FFFDF9] border border-[#DFC99B] p-4 shadow-sm space-y-2.5">
           <div className="flex items-center gap-2 text-[#7A1E2E]">
             <Castle className="w-5 h-5" />
@@ -253,11 +274,21 @@ export const DaysView: React.FC<DaysViewProps> = ({
           <p className="text-[11px] text-[#5C524D] bg-white/70 rounded-xl p-2.5 border border-[#E5D5B2]">
             <strong>Rientro RER A:</strong> {DISNEY_SPECIAL_GUIDE.rerReturnNote}
           </p>
+          <button
+            type="button"
+            onClick={() => setSubMode('disney_planner')}
+            className="w-full touch-target rounded-xl bg-[#7A1E2E] text-white text-xs font-bold flex items-center justify-center gap-2 px-4 py-2.5 shadow-sm"
+          >
+            <Castle className="w-4 h-4" />
+            Apri Piano Parco modificabile (orari, spunta & note)
+          </button>
         </section>
       )}
 
-      {/* Timeline or Restaurants */}
-      {subMode === 'timeline' ? (
+      {/* Timeline, Disney Park Planner, or Restaurants */}
+      {effectiveSubMode === 'disney_planner' && isDisneyDay ? (
+        <DisneyParkPlanner items={disneyPlan} onChangeItems={onUpdateDisneyPlan} />
+      ) : effectiveSubMode === 'timeline' ? (
         <div className="space-y-3">
           {day.activities.map((act) => (
             <StopDetailCard
