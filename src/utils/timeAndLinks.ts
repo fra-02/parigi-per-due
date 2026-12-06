@@ -171,18 +171,13 @@ export function computeFreeTimeSuggestions(
   recommendPause: boolean;
 } {
   const margin = 10;
-  const upcomingBookings = dayActivities
-    .filter(
-      (a) =>
-        (a.status === 'confirmed' || a.status === 'booked_time_unknown') &&
-        parseTimeToMinutes(a.time) > currentMinutes
-    )
-    .sort((a, b) => parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time));
-
+  const deadline = (a: Activity) => parseTimeToMinutes(a.arrivalTime ?? a.time);
+  const upcomingBookings = dayActivities.filter(a =>
+    (a.status === 'confirmed' || a.status === 'booked_time_unknown') &&
+    /^\d{2}:\d{2}/.test(a.time) && parseTimeToMinutes(a.time) >= currentMinutes
+  ).sort((a, b) => deadline(a) - deadline(b));
   const nextBooking = upcomingBookings[0] ?? null;
-  const minutesToNextBooking = nextBooking
-    ? parseTimeToMinutes(nextBooking.time) - currentMinutes
-    : null;
+  const minutesToNextBooking = nextBooking ? Math.max(0, deadline(nextBooking) - currentMinutes) : null;
 
   const effectiveBudget =
     minutesToNextBooking !== null
@@ -190,23 +185,24 @@ export function computeFreeTimeSuggestions(
       : availableMinutes;
 
   const candidates = dayActivities.filter(
-    (a) => a.status === 'optional' || a.status === 'planned'
+    (a) => (a.status === 'optional' || a.status === 'planned') && a.category !== 'trasporto' && a.durationMinutes > 0
   );
 
   const suggestions: FreeTimeSuggestion[] = [];
+  const walkingTime = (from: Coordinates, to: Coordinates) =>
+    estimateWalkMinutes(haversineMeters(from, to) * 1.3);
   for (const act of candidates) {
-    let walkMinutes = 8; // indicative fallback
-    if (originCoords && act.coordinates) {
-      walkMinutes = estimateWalkMinutes(haversineMeters(originCoords, act.coordinates));
-    }
-    const needed = act.durationMinutes + walkMinutes + margin;
+    if (!originCoords || !act.coordinates || (nextBooking && !nextBooking.coordinates)) continue;
+    const walkMinutes = walkingTime(originCoords, act.coordinates);
+    const onward = nextBooking?.coordinates ? walkingTime(act.coordinates, nextBooking.coordinates) : 0;
+    const needed = act.durationMinutes + walkMinutes + onward + margin;
     if (needed <= effectiveBudget) {
       suggestions.push({
         activity: act,
         walkMinutes,
         totalNeededMinutes: needed,
         fitsBeforeNextBooking: true,
-        reason: `${act.durationMinutes} min visita + ~${walkMinutes} min cammino + ${margin} min margine`,
+        reason: `${act.durationMinutes} min visita + ~${walkMinutes} min per arrivare${nextBooking ? ` + ~${onward} min verso la prenotazione` : ''} + ${margin} min margine`,
       });
     }
   }

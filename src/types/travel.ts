@@ -68,6 +68,7 @@ export interface TransferLineBadge {
 export interface TransferSegment {
   mode: 'PIEDI' | 'METRO' | 'RER' | 'METRO_RER' | 'NAVETTA' | 'BUS' | 'DA_VERIFICARE';
   modeLabel: string;
+  routeSummary?: string;
   distanceLabel: string | null;
   durationLabel: string | null;
   departureStation?: string | null;
@@ -86,6 +87,8 @@ export interface Activity {
   id: string;
   dayDate: string;
   time: string;
+  arrivalTime?: string;
+  departureTime?: string;
   timeStatus: 'user_confirmed' | 'indicative';
   period?: DayPeriod;
   durationMinutes: number;
@@ -216,6 +219,7 @@ export interface BookingRecord {
   activityId?: string;
   status: 'confirmed' | 'booked_time_unknown' | 'to_book';
   confirmedTime: string | null;
+  arrivalTime?: string | null;
   paidAmountEur: number | null;
   referenceNote: string;
   attachmentIds: string[];
@@ -290,6 +294,7 @@ export interface DisneyPlanItem {
   waitEstimate?: string;
   badge?: 'APP' | 'da verificare' | 'stimato';
   isShow?: boolean;
+  timeConfirmed?: boolean;
   experienceLand?: DisneyExperienceLand;
   experienceLabel?: string;
   done: boolean;

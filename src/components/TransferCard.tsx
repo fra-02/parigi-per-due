@@ -29,9 +29,10 @@ export const TransferCard: React.FC<TransferCardProps> = ({
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm text-[#5C524D] [&::-webkit-details-marker]:hidden">
         <Icon aria-hidden="true" className="size-4 shrink-0 text-[#4A6652]" />
         <span className="flex-1">
-          <span className="font-semibold">{transfer.modeLabel}</span>
-          {transfer.lines?.length ? ' · ' + transfer.lines.map((line) => line.label).join(' → ') : ''}
-          {transfer.durationLabel && ' · ' + transfer.durationLabel}
+          <span className="font-semibold">{transfer.routeSummary ?? transfer.modeLabel}</span>
+          {!transfer.routeSummary && transfer.direction && ' verso ' + transfer.direction}
+          {!transfer.routeSummary && transfer.arrivalStation && ' → ' + transfer.arrivalStation}
+          {isWalk && transfer.durationLabel && ' · ' + transfer.durationLabel}
           {transfer.distanceLabel && ' · ' + transfer.distanceLabel}
           {transfer.isUncertain && <span className="text-[#6E4F16]"> · Da verificare</span>}
         </span>
@@ -40,7 +41,7 @@ export const TransferCard: React.FC<TransferCardProps> = ({
 
       <div className="space-y-2 pb-3 text-xs">
         {/* Structured summary pills when available */}
-        {(transfer.direction || transfer.arrivalStation) && (
+        {!transfer.routeSummary && (transfer.direction || transfer.arrivalStation) && (
           <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#211B19]">
             {transfer.direction && (
               <span>

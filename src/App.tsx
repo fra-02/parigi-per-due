@@ -12,6 +12,7 @@ import {
   WeatherMode,
 } from './types/travel';
 import { ITINERARY_DAYS, RESTAURANTS_DATA } from './data/enrichedItinerary';
+import { applyBookings } from './utils/bookingTimes';
 import { INITIAL_DISNEY_PLAN } from './data/disneyParkPlan';
 import {
   INITIAL_BOOKINGS,
@@ -143,9 +144,11 @@ export const App: React.FC = () => {
     [checklistMap]
   );
 
+  const days = useMemo(() => applyBookings(ITINERARY_DAYS, bookings), [bookings]);
+
   const allActivities = useMemo(
-    () => ITINERARY_DAYS.flatMap((d) => d.activities),
-    []
+    () => days.flatMap((d) => d.activities),
+    [days]
   );
 
   const favoriteActivities = useMemo(
@@ -401,7 +404,7 @@ export const App: React.FC = () => {
       <main className="max-w-2xl mx-auto px-4 pt-4 pb-24">
         {activeTab === 'home' && (
           <HomeView
-            days={ITINERARY_DAYS}
+            days={days}
             stopStates={stopStates}
             weatherByDay={weatherByDay}
             bookings={bookings}
@@ -421,7 +424,7 @@ export const App: React.FC = () => {
 
         {activeTab === 'days' && (
           <DaysView
-            days={ITINERARY_DAYS}
+            days={days}
             restaurants={RESTAURANTS_DATA}
             selectedDate={selectedDate}
             highlightStopId={highlightStopId}
@@ -445,7 +448,7 @@ export const App: React.FC = () => {
 
         {activeTab === 'map' && (
           <MapView
-            days={ITINERARY_DAYS}
+            days={days}
             selectedDateFilter={mapDateFilter}
             onSelectDateFilter={setMapDateFilter}
           />

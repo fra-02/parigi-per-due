@@ -27,6 +27,8 @@ import {
 import { EMERGENCY_INFO } from '../data/staticGuides';
 import { checkStorageQuota } from '../utils/storage';
 
+import { arrivalTime, voucherTime } from '../utils/bookingTimes';
+
 export type SavedSubTab = 'bookings' | 'budget' | 'checklist' | 'diary' | 'emergency';
 
 interface SavedViewProps {
@@ -76,6 +78,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
   onImportBackup,
   onGoToDay,
 }) => {
+  const [uploadMessage, setUploadMessage] = useState<Record<string, string>>({});
   const [storageWarn, setStorageWarn] = useState<string | null>(null);
   const [expTitle, setExpTitle] = useState('');
   const [expAmount, setExpAmount] = useState('');
@@ -232,7 +235,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   </span>
                 </div>
 
-                <p className="text-xs text-[#5C524D]">{bk.referenceNote}</p>
+                <p className="text-xs text-[#5C524D]">{voucherTime(bk) && /orario di riferimento|partenza confermata|alle ore \d/i.test(bk.referenceNote) ? 'Orario confermato · ' + voucherTime(bk) : bk.referenceNote}</p>
 
                 {onGoToDay && bk.activityId && (
                   <button
@@ -249,15 +252,21 @@ export const SavedView: React.FC<SavedViewProps> = ({
                     <span className="text-[#5C524D] block mb-1">Orario da voucher</span>
                     <input
                       type="time"
-                      value={bk.confirmedTime ?? ''}
+                      value={voucherTime(bk) ?? ''}
                       onChange={(e) =>
                         onUpdateBooking(bk.id, {
                           confirmedTime: e.target.value || null,
-                          status: e.target.value ? 'confirmed' : bk.status,
+                          status: e.target.value ? 'confirmed' : 'booked_time_unknown',
                         })
                       }
                       className="w-full min-h-[40px] rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] px-2.5 font-mono-tabular"
                     />
+                  </label>
+                  <label className="block">
+                    <span className="text-[#5C524D] block mb-1">{bk.id === 'bk-cruise' ? 'Imbarco' : 'Arrivo consigliato'}</span>
+                    <input type="time" value={arrivalTime(bk) ?? ''} max={voucherTime(bk) ?? undefined}
+                      onChange={e => onUpdateBooking(bk.id, { arrivalTime: e.target.value || null })}
+                      className="w-full min-h-[40px] rounded-xl border border-[#E5DCD0] px-2" />
                   </label>
                   <label className="block">
                     <span className="text-[#5C524D] block mb-1">Prezzo pagato (€ opz.)</span>
@@ -282,19 +291,28 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 <div className="pt-2 border-t border-[#E5DCD0]/70 space-y-2">
                   <label className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] text-xs font-semibold text-[#7A1E2E] cursor-pointer">
                     <Upload className="w-4 h-4" />
-                    Allega PDF / Immagine / QR
+                    Allega uno o più biglietti
                     <input
                       type="file"
-                      accept="application/pdf,image/*"
+                      multiple accept="application/pdf,image/*"
                       className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) onAddAttachment(bk.id, f);
+                      onChange={async (e) => {
+                        const files = Array.from(e.target.files ?? []);
                         e.target.value = '';
+                        if (!files.length) return;
+                        const failed: string[] = [];
+                        for (const file of files) {
+                          try { await onAddAttachment(bk.id, file); }
+                          catch { failed.push(file.name); }
+                        }
+                        setUploadMessage(prev => ({ ...prev, [bk.id]: failed.length
+                          ? 'Da ricaricare: ' + failed.join(', ')
+                          : 'Biglietti salvati sul dispositivo: ' + files.length }));
                       }}
                     />
                   </label>
 
+                  <p role="status">{uploadMessage[bk.id]}</p>
                   {bkAttachments.map((att) => (
                     <div
                       key={att.id}

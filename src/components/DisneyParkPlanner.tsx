@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -20,6 +20,8 @@ import {
   DISNEY_SCHEDULE_FOOTNOTE,
   INITIAL_DISNEY_PLAN,
 } from '../data/disneyParkPlan';
+
+import { getParisNow } from '../utils/timeAndLinks';
 
 interface DisneyParkPlannerProps {
   items: DisneyPlanItem[];
@@ -69,6 +71,15 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
   const [newArea, setNewArea] = useState<DisneyArea>('Extra');
   const [newNote, setNewNote] = useState('');
 
+  const [now, setNow] = useState(getParisNow);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(getParisNow()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+  const nextAttraction = items.find(item => !item.done && !item.isShow && (item.experienceLand || item.isCustom));
+  const pendingShows = sortItemsByTime(items.filter(item => item.isShow && !item.done));
+  const nextShow = pendingShows.find(item => item.timeConfirmed && item.time &&
+    (now.dateStr !== '2026-12-08' || timeToSortMinutes(item.time) >= now.minutesSinceMidnight));
   const doneCount = useMemo(() => items.filter((i) => i.done).length, [items]);
   const experienceItems = useMemo(
     () => items.filter((i) => Boolean(i.experienceLand)),
@@ -93,7 +104,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
 
   const handleTimeChange = (id: string, nextTime: string) => {
     onChangeItems(
-      items.map((item) => (item.id === id ? { ...item, time: nextTime } : item))
+      items.map((item) => (item.id === id ? { ...item, time: nextTime, timeConfirmed: Boolean(nextTime) } : item))
     );
   };
 
@@ -168,6 +179,27 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
 
   return (
     <div className="space-y-3">
+      <section className="space-y-2 rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4">
+        <h2 className="font-serif-editorial text-xl font-semibold">Adesso al parco</h2>
+        {nextAttraction ? <div className="flex items-center justify-between gap-2">
+          <p>Prossima attrazione · <strong>{nextAttraction.title}</strong></p>
+          <button type="button" className="touch-target px-3 text-[#7A1E2E] font-semibold" onClick={() => handleToggleDone(nextAttraction.id)}>Fatta</button>
+        </div> : <p>Attrazioni completate.</p>}
+        <p className="text-sm">{nextShow ? 'Prossimo spettacolo · ' + nextShow.title + ' · ' + nextShow.time
+          : 'Nessuno spettacolo in programma con un orario confermato da voi.'}</p>
+        <details className="trip-disclosure">
+          <summary>Orari degli spettacoli</summary>
+          {pendingShows.map(show => <div key={show.id} className="flex flex-wrap items-center gap-2 py-1 text-sm">
+            <label>{show.title} <input type="time" value={show.time} onChange={event => handleTimeChange(show.id, event.target.value)} /></label>
+            <button type="button" disabled={!show.time} aria-pressed={Boolean(show.timeConfirmed)}
+              className="touch-target text-[#7A1E2E]" onClick={() => onChangeItems(items.map(item =>
+                item.id === show.id ? { ...item, timeConfirmed: !item.timeConfirmed } : item))}>
+              {show.timeConfirmed ? 'Confermato ✓' : 'Conferma orario'}
+            </button>
+          </div>)}
+        </details>
+        <details className="trip-disclosure"><summary>Rientro in hotel</summary><p className="text-sm">{DISNEY_REMINDERS.find(note => note.startsWith('Rientro:'))}</p></details>
+      </section>
       {/* Header & Progress */}
       <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm space-y-3">
         <div className="flex items-start justify-between gap-2">

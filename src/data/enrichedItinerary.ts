@@ -164,6 +164,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "verificato",
         "transferFromPrev": {
           "mode": "METRO",
+          "routeSummary": "M1 verso Château de Vincennes → Concorde · M12 verso Mairie d’Aubervilliers → Jules Joffrin",
           "modeLabel": "METRO 1 + 12",
           "distanceLabel": null,
           "durationLabel": "3–5 min",
@@ -915,6 +916,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "da_verificare",
         "transferFromPrev": {
           "mode": "METRO_RER",
+          "routeSummary": "M12 verso Mairie d’Issy → Saint-Lazare · da Auber RER A verso Marne-la-Vallée–Chessy → capolinea",
           "modeLabel": "METRO 12 + RER A",
           "distanceLabel": null,
           "durationLabel": "75–90 min",
@@ -1372,6 +1374,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "verificato",
         "transferFromPrev": {
           "mode": "METRO_RER",
+          "routeSummary": "RER A verso Parigi → Auber · da Saint-Lazare M12 verso Mairie d’Aubervilliers → Jules Joffrin",
           "modeLabel": "RER A + METRO 12",
           "distanceLabel": null,
           "durationLabel": "75–90 min",
@@ -2632,6 +2635,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "da_verificare",
         "transferFromPrev": {
           "mode": "RER",
+          "routeSummary": "A piedi oppure RER C verso Invalides → Pont de l’Alma, solo se il treno vi ferma",
           "modeLabel": "PIEDI / RER C",
           "distanceLabel": "2–2,5 km",
           "durationLabel": "30–35 min",
@@ -3480,6 +3484,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "verificato",
         "transferFromPrev": {
           "mode": "METRO",
+          "routeSummary": "M12 verso Mairie d’Issy → Concorde · M1 verso Château de Vincennes → Palais Royal–Musée du Louvre",
           "modeLabel": "METRO 12 + 1",
           "distanceLabel": null,
           "durationLabel": "35–45 min",
@@ -4102,6 +4107,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "verificato",
         "transferFromPrev": {
           "mode": "METRO",
+          "routeSummary": "M4 verso Porte de Clignancourt → Simplon · alternativa con cambio nei dettagli",
           "modeLabel": "METRO 4 (o 4 + 12)",
           "distanceLabel": null,
           "durationLabel": "8 min",
@@ -4518,6 +4524,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
         "navigationStatus": "da_verificare",
         "transferFromPrev": {
           "mode": "METRO",
+          "routeSummary": "M12 verso Mairie d’Issy → Madeleine · M14 verso Aéroport d’Orly → capolinea",
           "modeLabel": "METRO 12 + 14",
           "distanceLabel": null,
           "durationLabel": "75–90 min",

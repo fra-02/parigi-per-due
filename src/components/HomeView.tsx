@@ -29,6 +29,9 @@ import {
 } from '../utils/timeAndLinks';
 import { fetchParisLiveWeather, LiveWeatherReport } from '../services/weatherService';
 
+import { DayTickets } from './DayTickets';
+import { OfflineStatus } from './OfflineStatus';
+
 interface HomeViewProps {
   days: DayPlan[];
   stopStates: Record<string, StopCompletionState>;
@@ -111,12 +114,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
     );
     if (pending.length === 0) return null;
     if (!isDuringTrip) return pending[0];
-    const upcoming = pending.find((a) => {
-      const idx = activeDay.activities.findIndex((x) => x.id === a.id);
-      const startMin = resolveActivityMinutes(activeDay.activities, idx);
-      return startMin + Math.max(15, a.durationMinutes) >= parisNow.minutesSinceMidnight;
-    });
-    return upcoming ?? pending[0];
+    const upcoming = activeDay.activities.map((activity, index) => ({
+      activity,
+      start: resolveActivityMinutes(activeDay.activities, index),
+    })).filter(({ activity, start }) =>
+      (stopStates[activity.id] ?? 'pending') === 'pending' &&
+      start + Math.max(15, activity.durationMinutes) >= parisNow.minutesSinceMidnight
+    ).sort((a, b) => a.start - b.start);
+    return upcoming[0]?.activity ?? null;
   }, [activeDay, stopStates, isDuringTrip, parisNow.minutesSinceMidnight]);
 
   const originCoords = useMemo(() => {
@@ -137,6 +142,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       originCoords
     );
   }, [activeDay, stopStates, freeMinutes, isDuringTrip, parisNow.minutesSinceMidnight, originCoords]);
+
+  const appointment = freeTimeAnalysis.nextBooking;
+  const skipCandidate = appointment && activeDay.activities.slice(0, activeDay.activities.indexOf(appointment))
+    .find(a => (a.isFlexibleSkip || a.status === 'optional') && (stopStates[a.id] ?? 'pending') === 'pending'
+      && (a.status === 'optional' || a.status === 'planned')
+      && ((currentWeatherMode !== 'dry' && a.weather !== 'indoor') ||
+        (isDuringTrip && resolveActivityMinutes(activeDay.activities, activeDay.activities.indexOf(a)) < parisNow.minutesSinceMidnight)));
 
   const requestGeo = () => {
     setGeoError(null);
@@ -188,6 +200,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {nextStop ? (
           <div className="mt-3">
             <p className="font-mono-tabular text-2xl font-semibold text-[#7A1E2E]">{nextStop.time}</p>
+            {nextStop.departureTime && <p className="text-sm">Partenza alle {nextStop.departureTime}</p>}
+            {nextStop.arrivalTime && <p className="text-sm">Presentarsi alle {nextStop.arrivalTime}</p>}
             <h3 className="mt-1 font-serif-editorial text-3xl font-semibold leading-tight">{nextStop.name}</h3>
             <p className="mt-1 text-sm text-[#5C524D]">{nextStop.address}</p>
 
@@ -228,7 +242,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             )}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-[#5C524D]">Hai già gestito tutte le tappe della giornata.</p>
+          <p className="mt-3 text-sm text-[#5C524D]">Nessuna prossima tappa in programma.</p>
         )}
 
         <button
@@ -241,13 +255,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       <div className="flex flex-wrap gap-x-5 gap-y-1">
-        <button
-          type="button"
-          onClick={() => onGoToSaved('bookings')}
-          className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[#7A1E2E] hover:underline"
-        >
-          <Ticket className="size-4" /> Prenotazioni
-        </button>
+        <DayTickets day={activeDay} bookings={bookings} attachments={attachments} manage={() => onGoToSaved('bookings')} />
         <a
           href="https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre"
           target="_blank"
@@ -257,6 +265,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <Home className="size-4" /> Torna in hotel
         </a>
       </div>
+
+      {appointment && (
+        <div className="border-t border-[#E5DCD0] pt-3 text-sm">
+          <p>Prossimo appuntamento · <strong>{appointment.name}</strong> · {appointment.time}{appointment.timeStatus === 'indicative' && ' (indicativo)'}</p>
+          {appointment.departureTime && <p>Partenza alle {appointment.departureTime}</p>}
+          {appointment.arrivalTime && <p>Arrivo previsto alle {appointment.arrivalTime}</p>}
+          {skipCandidate && <p className="mt-1">Puoi saltare {skipCandidate.name} e proseguire verso la prenotazione.</p>}
+          <a className="touch-target inline-flex items-center text-[#7A1E2E] underline" href={appointment.citymapper} target="_blank" rel="noreferrer">Indicazioni per l’appuntamento</a>
+        </div>
+      )}
+      <OfflineStatus />
 
       <details className="trip-disclosure group">
         <summary>Guide e trasporti <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
@@ -361,7 +380,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="rounded-xl bg-[#F3ECE1] p-3 flex items-start gap-2.5 text-xs text-[#211B19]">
               <Coffee className="w-4 h-4 text-[#7A1E2E] shrink-0 mt-0.5" />
               <div>
-                <strong>Meglio una pausa al caldo!</strong> Con {freeMinutes} minuti (inclusi cammino e margine di sicurezza) conviene fermarsi per un tè, una cioccolata calda o riposare prima della prossima tappa.
+                <strong>Meglio una pausa al caldo!</strong> Nessuna sosta con tempi e percorso stimabili entro {freeMinutes} minuti.
               </div>
             </div>
           ) : (

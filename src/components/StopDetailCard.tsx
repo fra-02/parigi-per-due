@@ -101,6 +101,8 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
             <span className="block font-serif-editorial text-xl font-semibold leading-tight">
               {activity.name}
             </span>
+            {activity.departureTime && <span className="block text-xs text-[#5C524D]">Partenza alle {activity.departureTime}</span>}
+            {activity.arrivalTime && <span className="block text-xs text-[#5C524D]">Arrivo previsto alle {activity.arrivalTime}</span>}
             {(isCompleted || isSkipped || activity.status !== 'planned') && (
               <span className="mt-1 block text-xs font-medium text-[#5C524D]">
                 {isCompleted ? 'Completata' : isSkipped ? 'Saltata' : STATUS_LABEL[activity.status]}
