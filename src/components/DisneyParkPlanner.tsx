@@ -225,7 +225,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                 : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
             }`}
           >
-            26 Esperienze
+            {experienceItems.length} Esperienze
           </button>
           <button
             type="button"

@@ -5,8 +5,7 @@ import {
   Bus,
   Navigation,
   AlertTriangle,
-  ArrowDown,
-  Clock,
+  ChevronDown,
   Compass,
 } from 'lucide-react';
 import { TransferSegment } from '../types/travel';
@@ -26,51 +25,20 @@ export const TransferCard: React.FC<TransferCardProps> = ({
   const Icon = isWalk ? Footprints : isShuttle ? Bus : TrainFront;
 
   return (
-    <div className="relative pl-5 py-1.5">
-      {/* Vertical connector line */}
-      <div
-        aria-hidden="true"
-        className="absolute left-2.5 top-0 bottom-0 w-0.5 bg-[#DFC99B]/80"
-      />
+    <details className="group ml-3 border-l border-[#E5DCD0] pl-3 sm:ml-4">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm text-[#5C524D] [&::-webkit-details-marker]:hidden">
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#4A6652]" />
+        <span className="flex-1">
+          <span className="font-semibold">{transfer.modeLabel}</span>
+          {transfer.lines?.length ? ' · ' + transfer.lines.map((line) => line.label).join(' → ') : ''}
+          {transfer.durationLabel && ' · ' + transfer.durationLabel}
+          {transfer.distanceLabel && ' · ' + transfer.distanceLabel}
+          {transfer.isUncertain && <span className="text-[#6E4F16]"> · Da verificare</span>}
+        </span>
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+      </summary>
 
-      <div className="rounded-xl bg-[#F3ECE1]/85 border border-[#E5DCD0] px-3.5 py-2.5 text-xs space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 font-bold text-[#4A6652] bg-[#EBF1EC] px-2 py-0.5 rounded-md border border-[#BBD0C0]">
-              <Icon className="w-3.5 h-3.5" />
-              {transfer.modeLabel}
-            </span>
-
-            {transfer.lines?.map((line, i) => (
-              <span
-                key={`${line.label}-${i}`}
-                style={{ backgroundColor: line.bgColor, color: line.textColor }}
-                className="font-mono-tabular font-bold px-2 py-0.5 rounded-md text-[11px] shadow-xs"
-              >
-                {line.label}
-              </span>
-            ))}
-
-            {transfer.durationLabel && (
-              <span className="inline-flex items-center gap-1 font-mono-tabular text-[#5C524D] bg-[#FFFDF9] px-2 py-0.5 rounded-md border border-[#E5DCD0]">
-                <Clock className="w-3 h-3 text-[#7A1E2E]" />
-                {transfer.durationLabel}
-              </span>
-            )}
-
-            {transfer.distanceLabel && (
-              <span className="font-mono-tabular text-[#5C524D] bg-[#FFFDF9] px-2 py-0.5 rounded-md border border-[#E5DCD0]">
-                {transfer.distanceLabel}
-              </span>
-            )}
-          </div>
-
-          <span className="inline-flex items-center gap-1 text-[11px] text-[#5C524D] font-medium">
-            <ArrowDown className="w-3 h-3 text-[#7A1E2E]" />
-            Verso {destinationName}
-          </span>
-        </div>
-
+      <div className="space-y-2 pb-3 text-xs">
         {/* Structured summary pills when available */}
         {(transfer.direction || transfer.arrivalStation) && (
           <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#211B19]">
@@ -133,6 +101,6 @@ export const TransferCard: React.FC<TransferCardProps> = ({
           )
         )}
       </div>
-    </div>
+    </details>
   );
 };

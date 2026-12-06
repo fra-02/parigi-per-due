@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import {
   TrainFront,
-  Umbrella,
-  Sparkles,
+  ChevronDown,
   Utensils,
   AlertTriangle,
   Castle,
@@ -89,6 +88,13 @@ export const DaysView: React.FC<DaysViewProps> = ({
   const effectiveSubMode =
     !isDisneyDay && subMode === 'disney_planner' ? 'timeline' : subMode;
 
+  const search = searchQuery.trim().toLowerCase();
+  const visibleActivities = day.activities.filter((activity) =>
+    !search || [activity.name, activity.description, activity.address].some((value) =>
+      value.toLowerCase().includes(search)
+    )
+  );
+
   const completedCount = day.activities.filter(
     (a) => stopStates[a.id] === 'completed'
   ).length;
@@ -96,15 +102,20 @@ export const DaysView: React.FC<DaysViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Day Selector Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="grid grid-cols-6 gap-1" role="group" aria-label="Giorni del viaggio">
         {days.map((d) => {
           const active = d.date === day.date;
           return (
             <button
               key={d.date}
               type="button"
-              onClick={() => onSelectDate(d.date)}
-              className={`touch-target shrink-0 rounded-2xl px-3.5 py-2 text-left border transition-colors ${
+              onClick={() => {
+                onSelectDate(d.date);
+                setSearchQuery('');
+              }}
+              aria-pressed={active}
+              aria-label={d.date.slice(8) + ' dicembre'}
+              className={`min-h-11 rounded-xl border px-1 text-center transition-colors ${
                 active
                   ? 'bg-[#7A1E2E] text-white border-[#7A1E2E] shadow-sm'
                   : 'bg-[#FFFDF9] text-[#211B19] border-[#E5DCD0]'
@@ -113,258 +124,238 @@ export const DaysView: React.FC<DaysViewProps> = ({
               <div className="text-[11px] font-mono-tabular opacity-85">
                 {d.date.slice(8)}/12
               </div>
-              <div className="text-xs font-bold">Giorno {d.dayNumber}</div>
             </button>
           );
         })}
       </div>
 
-      {/* Day Header Card */}
-      <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#7A1E2E] font-semibold">
-              {day.subtitle}
-            </p>
-            <h1 className="font-serif-editorial text-2xl font-semibold text-[#211B19]">
-              {day.title}
-            </h1>
-          </div>
-          <span className="font-mono-tabular text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EBF1EC] text-[#2F5239]">
-            {completedCount}/{day.activities.length}
-          </span>
+      <header className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold text-[#7A1E2E]">{day.subtitle}</p>
+          <h1 className="mt-1 font-serif-editorial text-3xl font-semibold leading-tight">{day.title}</h1>
         </div>
+        <span className="shrink-0 pt-1 text-xs text-[#5C524D]">{completedCount}/{day.activities.length} fatte</span>
+      </header>
 
-        {/* Transport summary */}
-        <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 text-xs text-[#211B19] flex items-start gap-2">
-          <TrainFront className="w-4 h-4 text-[#4A6652] shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <span className="font-semibold text-[#4A6652]">Metro & RER: </span>
-            {day.transport}
-          </div>
-        </div>
-
-        {/* Meals summary + Quick Hotel Return + PDF & Museum Guides */}
-        {day.meals && (
-          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
-              <span className="font-bold text-[#7A1E2E] block">Pranzo</span>
-              <span className="text-[#211B19] line-clamp-2">{day.meals.lunch}</span>
-            </div>
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
-              <span className="font-bold text-[#7A1E2E] block">Cena</span>
-              <span className="text-[#211B19] line-clamp-2">{day.meals.dinner}</span>
-            </div>
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
-              <span className="font-bold text-[#4A6652] block">Merenda</span>
-              <span className="text-[#211B19] line-clamp-2">{day.meals.snack}</span>
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-wrap gap-2">
-          <a
-            href={HOTEL_RETURN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F6EEDB] border border-[#DFC99B] text-[#6E4F16] text-xs font-semibold hover:bg-[#EFE2C6]"
-          >
-            <Home className="w-3.5 h-3.5" /> Torna in hotel (131 Rue Ordener)
-          </a>
-          <a
-            href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] text-xs font-semibold hover:bg-[#F3ECE1]"
-          >
-            <FileDown className="w-3.5 h-3.5 text-[#7A1E2E]" /> PDF Trasporti
-          </a>
-          {(day.date === '2026-12-09' || day.date === '2026-12-10' || day.date === '2026-12-11') && (
-            <button
-              type="button"
-              onClick={() =>
-                onOpenMuseumGuide(
-                  day.date === '2026-12-10'
-                    ? 'orangerie'
-                    : day.date === '2026-12-11'
-                    ? 'louvre'
-                    : 'monuments'
-                )
-              }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#211B19] text-white text-xs font-semibold hover:opacity-90"
-            >
-              <Landmark className="w-3.5 h-3.5 text-[#F6EEDB]" /> Guide Musei & PDF
-            </button>
-          )}
-        </div>
-
-        {/* Manual weather selector */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#5C524D] flex items-center gap-1">
-              <Umbrella className="w-3.5 h-3.5 text-[#7A1E2E]" /> Meteo della giornata
-            </span>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            {(
-              [
-                { id: 'dry', label: 'Asciutto' },
-                { id: 'light_rain', label: 'Pioggia lieve' },
-                { id: 'heavy_rain', label: 'Pioggia forte' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onSetWeather(day.date, opt.id)}
-                className={`min-h-[38px] rounded-xl border text-xs font-semibold transition-colors ${
-                  weatherMode === opt.id
-                    ? 'bg-[#4A6652] text-white border-[#4A6652]'
-                    : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-
-          {weatherMode !== 'dry' && (
-            <div className="rounded-xl bg-[#F6EEDB] border border-[#DFC99B] p-3 text-xs text-[#211B19] space-y-1">
-              <div className="font-semibold text-[#6E4F16]">
-                Piano {weatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}:
-              </div>
-              <p>{weatherMode === 'light_rain' ? day.rain.light : day.rain.heavy}</p>
-              <p className="text-[11px] text-[#5C524D] flex items-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#9A7432]" />
-                Le prenotazioni confermate restano invariate.
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Recovery proposals with conflict warnings */}
-        {(day.date === '2026-12-10' || day.date === '2026-12-11') && (
-          <div className="rounded-xl border border-[#DFC99B] bg-[#FAF7F2] p-3 text-xs space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#7A1E2E]">
-                Proposta recupero Torre Eiffel (venerdì 11/12 ore 18:00)
-              </span>
-              <button
-                type="button"
-                onClick={() => onToggleRecovery('eiffelFriday')}
-                className={`px-2.5 py-1 rounded-lg font-semibold border ${
-                  recoveryFlags.eiffelFriday
-                    ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                    : 'bg-white text-[#7A1E2E] border-[#7A1E2E]'
-                }`}
-              >
-                {recoveryFlags.eiffelFriday ? 'Attiva' : 'Valuta'}
-              </button>
-            </div>
-            <p className="text-[#5C524D]">
-              Avviso conflitti: richiede di tagliare Printemps Haussmann (17:15) e ridurre Galeries Lafayette Gourmet prima della cena alle 20:00.
-            </p>
-          </div>
-        )}
-
-        {(day.date === '2026-12-07' || day.date === '2026-12-12') && (
-          <div className="rounded-xl border border-[#DFC99B] bg-[#FAF7F2] p-3 text-xs space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#7A1E2E]">
-                Proposta recupero Montmartre (sabato 12/12 mattina)
-              </span>
-              <button
-                type="button"
-                onClick={() => onToggleRecovery('montmartreSaturday')}
-                className={`px-2.5 py-1 rounded-lg font-semibold border ${
-                  recoveryFlags.montmartreSaturday
-                    ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                    : 'bg-white text-[#7A1E2E] border-[#7A1E2E]'
-                }`}
-              >
-                {recoveryFlags.montmartreSaturday ? 'Attiva' : 'Valuta'}
-              </button>
-            </div>
-            <p className="text-[#5C524D]">
-              Avviso conflitti: recupero bagagli in hotel tassativo entro le 11:40 per prendere la Metro 12 + 14 verso Orly (volo 16:40).
-            </p>
-          </div>
-        )}
-
-        {/* Sub-mode switcher: Timeline, Piano Parco (solo 8/12) vs Ristoranti */}
-        <div className={`grid gap-2 pt-1 ${isDisneyDay ? 'grid-cols-3' : 'grid-cols-2'}`}>
-          <button
-            type="button"
-            onClick={() => setSubMode('timeline')}
-            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
-              effectiveSubMode === 'timeline'
-                ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
-            }`}
-          >
-            <Sparkles className="w-4 h-4 shrink-0" /> Timeline ({day.activities.length})
-          </button>
-          {isDisneyDay && (
-            <button
-              type="button"
-              onClick={() => setSubMode('disney_planner')}
-              className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
-                effectiveSubMode === 'disney_planner'
-                  ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                  : 'bg-[#F6EEDB] text-[#6E4F16] border-[#DFC99B]'
-              }`}
-            >
-              <Castle className="w-4 h-4 shrink-0" /> Piano Parco ({disneyPlan.length})
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setSubMode('food')}
-            className={`touch-target rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 px-2 ${
-              effectiveSubMode === 'food'
-                ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
-            }`}
-          >
-            <Utensils className="w-4 h-4 shrink-0" /> Cibo & Menù ({dayRestaurants.length})
-          </button>
-        </div>
-      </section>
-
-      {/* Special Disneyland Anniversary Section on Dec 8 */}
-      {isDisneyDay && effectiveSubMode === 'timeline' && (
-        <section className="rounded-2xl bg-gradient-to-br from-[#F6EEDB] to-[#FFFDF9] border border-[#DFC99B] p-4 shadow-sm space-y-2.5">
-          <div className="flex items-center gap-2 text-[#7A1E2E]">
-            <Castle className="w-5 h-5" />
-            <h2 className="font-serif-editorial text-lg font-semibold">
-              Speciale Anniversario · Disneyland Park
-            </h2>
-          </div>
-          <p className="text-xs text-[#211B19] font-medium">
-            {DISNEY_SPECIAL_GUIDE.seasonName} · Parco: {DISNEY_SPECIAL_GUIDE.parkHoursDec8} · LEGO Store: {DISNEY_SPECIAL_GUIDE.legoStoreHours}
-          </p>
-          <ul className="space-y-1 text-xs text-[#211B19]">
-            {DISNEY_SPECIAL_GUIDE.strategy.map((s, i) => (
-              <li key={i}>• {s}</li>
-            ))}
-          </ul>
-          <p className="text-[11px] text-[#5C524D] bg-white/70 rounded-xl p-2.5 border border-[#E5D5B2]">
-            <strong>Rientro RER A:</strong> {DISNEY_SPECIAL_GUIDE.rerReturnNote}
-          </p>
+      <div className="flex flex-wrap gap-x-4 border-b border-[#E5DCD0]" role="group" aria-label="Viste della giornata">
+        <button
+          type="button"
+          onClick={() => setSubMode('timeline')}
+          aria-pressed={effectiveSubMode === 'timeline'}
+          className="trip-view-tab"
+        >
+          Itinerario
+        </button>
+        {isDisneyDay && (
           <button
             type="button"
             onClick={() => setSubMode('disney_planner')}
-            className="w-full touch-target rounded-xl bg-[#7A1E2E] text-white text-xs font-bold flex items-center justify-center gap-2 px-4 py-2.5 shadow-sm"
+            aria-pressed={effectiveSubMode === 'disney_planner'}
+            className="trip-view-tab"
           >
-            <Castle className="w-4 h-4" />
-            Apri Piano Parco modificabile (orari, spunta & note)
+            <Castle className="size-4" /> Piano parco
           </button>
-        </section>
-      )}
+        )}
+        <button
+          type="button"
+          onClick={() => setSubMode('food')}
+          aria-pressed={effectiveSubMode === 'food'}
+          className="trip-view-tab"
+        >
+          <Utensils className="size-4" /> Dove mangiare
+        </button>
+      </div>
+
+      <div className="grid gap-x-4 sm:grid-cols-2">
+        <details key={day.date + '-info'} className="trip-disclosure group">
+          <summary>Info e trasporti <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+          <div className="space-y-3 pb-2">
+            {day.notes?.length ? (
+              <ul className="list-disc space-y-1 pl-5 text-xs text-[#5C524D]">
+                {day.notes.map((note) => <li key={note}>{note}</li>)}
+              </ul>
+            ) : null}
+
+            {/* Transport summary */}
+            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 text-xs text-[#211B19] flex items-start gap-2">
+              <TrainFront className="w-4 h-4 text-[#4A6652] shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <span className="font-semibold text-[#4A6652]">Metro & RER: </span>
+                {day.transport}
+              </div>
+            </div>
+
+            {/* Meals summary + Quick Hotel Return + PDF & Museum Guides */}
+            {day.meals && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+                <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+                  <span className="font-bold text-[#7A1E2E] mr-1.5 sm:block">Pranzo:</span>
+                  <span className="text-[#211B19]">{day.meals.lunch}</span>
+                </div>
+                <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+                  <span className="font-bold text-[#7A1E2E] mr-1.5 sm:block">Cena:</span>
+                  <span className="text-[#211B19]">{day.meals.dinner}</span>
+                </div>
+                <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+                  <span className="font-bold text-[#4A6652] mr-1.5 sm:block">Merenda:</span>
+                  <span className="text-[#211B19]">{day.meals.snack}</span>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={HOTEL_RETURN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F6EEDB] border border-[#DFC99B] text-[#6E4F16] text-xs font-semibold hover:bg-[#EFE2C6]"
+              >
+                <Home className="w-3.5 h-3.5" /> Torna in hotel (131 Rue Ordener)
+              </a>
+              <a
+                href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] text-xs font-semibold hover:bg-[#F3ECE1]"
+              >
+                <FileDown className="w-3.5 h-3.5 text-[#7A1E2E]" /> PDF Trasporti
+              </a>
+              {(day.date === '2026-12-09' || day.date === '2026-12-10' || day.date === '2026-12-11') && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenMuseumGuide(
+                      day.date === '2026-12-10'
+                        ? 'orangerie'
+                        : day.date === '2026-12-11'
+                        ? 'louvre'
+                        : 'monuments'
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#211B19] text-white text-xs font-semibold hover:opacity-90"
+                >
+                  <Landmark className="w-3.5 h-3.5 text-[#F6EEDB]" /> Guide Musei & PDF
+                </button>
+              )}
+            </div>
+          </div>
+        </details>
+
+        <details key={day.date + '-rain'} className="trip-disclosure group">
+          <summary>Piano pioggia <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+          <div className="space-y-3 pb-2">
+            {/* Manual weather selector */}
+            <div className="space-y-2">
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'dry', label: 'Asciutto' },
+                    { id: 'light_rain', label: 'Pioggia lieve' },
+                    { id: 'heavy_rain', label: 'Pioggia forte' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onSetWeather(day.date, opt.id)}
+                    className={`min-h-[38px] rounded-xl border text-xs font-semibold transition-colors ${
+                      weatherMode === opt.id
+                        ? 'bg-[#4A6652] text-white border-[#4A6652]'
+                        : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              {weatherMode !== 'dry' && (
+                <div className="rounded-xl bg-[#F6EEDB] border border-[#DFC99B] p-3 text-xs text-[#211B19] space-y-1">
+                  <div className="font-semibold text-[#6E4F16]">
+                    Piano {weatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}:
+                  </div>
+                  <p>{weatherMode === 'light_rain' ? day.rain.light : day.rain.heavy}</p>
+                  <p className="text-[11px] text-[#5C524D] flex items-center gap-1">
+                    <AlertTriangle className="w-3.5 h-3.5 text-[#9A7432]" />
+                    Le prenotazioni confermate restano invariate.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Recovery proposals with conflict warnings */}
+            {(day.date === '2026-12-10' || day.date === '2026-12-11') && (
+              <div className="rounded-xl border border-[#DFC99B] bg-[#FAF7F2] p-3 text-xs space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[#7A1E2E]">
+                    Proposta recupero Torre Eiffel (venerdì 11/12 ore 18:00)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleRecovery('eiffelFriday')}
+                    className={`px-2.5 py-1 rounded-lg font-semibold border ${
+                      recoveryFlags.eiffelFriday
+                        ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
+                        : 'bg-white text-[#7A1E2E] border-[#7A1E2E]'
+                    }`}
+                  >
+                    {recoveryFlags.eiffelFriday ? 'Attiva' : 'Valuta'}
+                  </button>
+                </div>
+                <p className="text-[#5C524D]">
+                  Avviso conflitti: richiede di tagliare Printemps Haussmann (18:00) e ridurre il tempo libero prima del trasferimento delle 20:45 per Jungle Palace (21:30).
+                </p>
+              </div>
+            )}
+
+            {(day.date === '2026-12-07' || day.date === '2026-12-12') && (
+              <div className="rounded-xl border border-[#DFC99B] bg-[#FAF7F2] p-3 text-xs space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[#7A1E2E]">
+                    Proposta recupero Montmartre (sabato 12/12 mattina)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleRecovery('montmartreSaturday')}
+                    className={`px-2.5 py-1 rounded-lg font-semibold border ${
+                      recoveryFlags.montmartreSaturday
+                        ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
+                        : 'bg-white text-[#7A1E2E] border-[#7A1E2E]'
+                    }`}
+                  >
+                    {recoveryFlags.montmartreSaturday ? 'Attiva' : 'Valuta'}
+                  </button>
+                </div>
+                <p className="text-[#5C524D]">
+                  Avviso conflitti: recupero bagagli in hotel tassativo entro le 11:40 per prendere la Metro 12 + 14 verso Orly (volo 16:40).
+                </p>
+              </div>
+            )}
+          </div>
+        </details>
+      </div>
 
       {/* Timeline, Disney Park Planner, or Restaurants */}
       {effectiveSubMode === 'disney_planner' && isDisneyDay ? (
-        <DisneyParkPlanner items={disneyPlan} onChangeItems={onUpdateDisneyPlan} />
+        <div className="space-y-3">
+          <details className="trip-disclosure group">
+            <summary>Strategia e orari del parco <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+            <div className="space-y-2 pb-3">
+              <p className="text-xs text-[#211B19] font-medium">
+                {DISNEY_SPECIAL_GUIDE.seasonName} · Parco: {DISNEY_SPECIAL_GUIDE.parkHoursDec8} · LEGO Store: {DISNEY_SPECIAL_GUIDE.legoStoreHours}
+              </p>
+              <ul className="space-y-1 text-xs text-[#211B19]">
+                {DISNEY_SPECIAL_GUIDE.strategy.map((s, i) => (
+                  <li key={i}>• {s}</li>
+                ))}
+              </ul>
+              <p className="text-[11px] text-[#5C524D] bg-white/70 rounded-xl p-2.5 border border-[#E5D5B2]">
+                <strong>Rientro RER A:</strong> {DISNEY_SPECIAL_GUIDE.rerReturnNote}
+              </p>
+            </div>
+          </details>
+          <DisneyParkPlanner items={disneyPlan} onChangeItems={onUpdateDisneyPlan} />
+        </div>
       ) : effectiveSubMode === 'timeline' ? (
         <div className="space-y-3">
           {/* Quick filter inside day */}
@@ -372,35 +363,19 @@ export const DaysView: React.FC<DaysViewProps> = ({
             <Search className="w-4 h-4 text-[#5C524D] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
+              aria-label="Cerca nella giornata"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cerca tappa, stazione o via nella giornata..."
-              className="w-full rounded-xl bg-[#FFFDF9] border border-[#E5DCD0] pl-9 pr-3 py-2 text-xs text-[#211B19] placeholder:text-[#5C524D]/70"
+              placeholder="Cerca una tappa"
+              className="min-h-11 w-full rounded-xl bg-[#FFFDF9] border border-[#E5DCD0] pl-9 pr-3 py-2 text-base text-[#211B19] placeholder:text-[#5C524D]/70 sm:text-sm"
             />
           </div>
 
-          {day.notes && day.notes.length > 0 && (
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 text-xs text-[#5C524D] space-y-1">
-              <div className="font-bold text-[#7A1E2E] uppercase tracking-wider text-[11px]">
-                Da ricordare
-              </div>
-              {day.notes.map((n, i) => (
-                <p key={i}>• {n}</p>
-              ))}
-            </div>
+          {visibleActivities.length === 0 && (
+            <p className="py-2 text-sm text-[#5C524D]">Nessuna tappa corrisponde alla ricerca.</p>
           )}
 
-          {day.activities
-            .filter((act) => {
-              if (!searchQuery.trim()) return true;
-              const q = searchQuery.toLowerCase();
-              return (
-                act.name.toLowerCase().includes(q) ||
-                act.description.toLowerCase().includes(q) ||
-                act.address.toLowerCase().includes(q)
-              );
-            })
-            .map((act, idx, arr) => {
+          {visibleActivities.map((act, idx, arr) => {
               const prevPeriod = idx > 0 ? arr[idx - 1].period : null;
               const showPeriodHeader = act.period && act.period !== prevPeriod;
               const periodInfo = act.period ? PERIOD_META[act.period] : null;
@@ -410,7 +385,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 <React.Fragment key={act.id}>
                   {showPeriodHeader && periodInfo && PeriodIcon && (
                     <div className="pt-2 pb-0.5 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A1E2E] bg-[#F6EEDB] border border-[#DFC99B] px-3 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#7A1E2E]">
                         <PeriodIcon className="w-3.5 h-3.5" />
                         {periodInfo.label}
                       </span>
@@ -485,13 +460,34 @@ export const DaysView: React.FC<DaysViewProps> = ({
           {/* Separate Restaurant Cards */}
           {dayRestaurants.map((rest) => {
             const img = rest.photo.localPath || rest.photo.url;
+            const isPrimary =
+              rest.id === 'rest-kfc-pigalle' ||
+              rest.id === 'rest-mcdonalds-disney' ||
+              rest.id === 'rest-peppe-etienne-marcel' ||
+              rest.id === 'rest-creperie-francaise' ||
+              rest.id === 'rest-jungle-palace';
             return (
               <article
                 key={rest.id}
-                className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] overflow-hidden shadow-sm"
+                className={`rounded-2xl border overflow-hidden shadow-sm ${
+                  isPrimary
+                    ? 'bg-[#FFFDF9] border-[#7A1E2E]/40'
+                    : 'bg-[#FAF7F2] border-[#E5DCD0]'
+                }`}
               >
+                <div className="px-4 pt-3 flex items-center justify-between gap-2">
+                  <span
+                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                      isPrimary
+                        ? 'bg-[#EBF1EC] text-[#2F5239] border-[#BBD0C0]'
+                        : 'bg-[#F3ECE1] text-[#5C524D] border-[#DDD1C2]'
+                    }`}
+                  >
+                    {isPrimary ? 'Scelta del giorno / Prenotata' : 'Alternativa facoltativa'}
+                  </span>
+                </div>
                 {img && (
-                  <figure className="bg-[#F3ECE1]">
+                  <figure className="bg-[#F3ECE1] mt-2">
                     <img
                       src={img}
                       alt={rest.name}

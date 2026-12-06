@@ -50,6 +50,7 @@ interface SavedViewProps {
   onDeleteDiaryEntry: (id: string) => void;
   onExportBackup: () => void;
   onImportBackup: (payload: AppBackupPayload) => void;
+  onGoToDay?: (date: string, stopId?: string) => void;
 }
 
 export const SavedView: React.FC<SavedViewProps> = ({
@@ -73,6 +74,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
   onDeleteDiaryEntry,
   onExportBackup,
   onImportBackup,
+  onGoToDay,
 }) => {
   const [storageWarn, setStorageWarn] = useState<string | null>(null);
   const [expTitle, setExpTitle] = useState('');
@@ -153,7 +155,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Sub-navigation */}
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
+      <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
         {(
           [
             { id: 'bookings', label: 'Prenotazioni', icon: Ticket },
@@ -231,6 +233,16 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 </div>
 
                 <p className="text-xs text-[#5C524D]">{bk.referenceNote}</p>
+
+                {onGoToDay && bk.activityId && (
+                  <button
+                    type="button"
+                    onClick={() => onGoToDay(bk.dayDate, bk.activityId)}
+                    className="text-xs font-semibold text-[#7A1E2E] underline"
+                  >
+                    Vedi tappa nella giornata →
+                  </button>
+                )}
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <label className="block">
@@ -343,6 +355,37 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 {prepaidTotal.toFixed(2)} €
               </div>
             </div>
+          </div>
+
+          {/* Residual Budget Progress Bar (400–500 € target) */}
+          <div className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-bold uppercase tracking-wider text-[#7A1E2E]">
+                Budget residuo disponibile (target 400–500 €)
+              </span>
+              <span className="font-mono-tabular font-bold text-[#211B19]">
+                {Math.max(0, 500 - actualTotal).toFixed(2)} € rimasti su 500 €
+              </span>
+            </div>
+            <div className="w-full h-2.5 rounded-full bg-[#F3ECE1] overflow-hidden">
+              <div
+                className={`h-full transition-all duration-300 ${
+                  actualTotal > 500
+                    ? 'bg-[#7A1E2E]'
+                    : actualTotal > 400
+                    ? 'bg-[#9A7432]'
+                    : 'bg-[#4A6652]'
+                }`}
+                style={{ width: `${Math.min(100, Math.round((actualTotal / 500) * 100))}%` }}
+              />
+            </div>
+            <p className="text-[11px] text-[#5C524D]">
+              Margine su soglia prudente (400 €):{' '}
+              <strong className="font-mono-tabular">
+                {(400 - actualTotal).toFixed(2)} €
+              </strong>{' '}
+              · Le spese prepagate non riducono il budget residuo.
+            </p>
           </div>
 
           {/* Add expense form */}

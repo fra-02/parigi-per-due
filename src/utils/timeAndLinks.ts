@@ -45,9 +45,41 @@ export function getParisNow(): {
 }
 
 export function parseTimeToMinutes(time: string): number {
-  const [h, m] = time.split(':').map((n) => parseInt(n, 10));
+  const normalized = time.trim().toLowerCase();
+  if (normalized.includes('mattina')) return 9 * 60 + 30;
+  if (normalized.includes('pranzo')) return 12 * 60 + 30;
+  if (normalized.includes('pomeriggio')) return 15 * 60;
+  if (normalized.includes('sera')) return 19 * 60;
+  if (normalized.includes('tardi')) return 22 * 60 + 30;
+
+  const match = normalized.match(/(\d{1,2}):(\d{2})/);
+  if (!match) return 0;
+  const h = parseInt(match[1], 10);
+  const m = parseInt(match[2], 10);
   if (Number.isNaN(h) || Number.isNaN(m)) return 0;
   return h * 60 + m;
+}
+
+/**
+ * Resolves an activity's approximate start time in minutes since midnight,
+ * propagating previous stop's end time for relative labels ("Dopo", "↓").
+ */
+export function resolveActivityMinutes(activities: Activity[], index: number): number {
+  let cursor = 8 * 60;
+  for (let i = 0; i <= index && i < activities.length; i++) {
+    const a = activities[i];
+    const label = a.time.trim().toLowerCase();
+    if (label === 'dopo' || label === '↓') {
+      if (i === index) return cursor;
+      cursor += Math.max(10, a.durationMinutes || 20);
+    } else {
+      const parsed = parseTimeToMinutes(a.time);
+      const effective = parsed > 0 ? parsed : cursor;
+      if (i === index) return effective;
+      cursor = effective + Math.max(10, a.durationMinutes || 20);
+    }
+  }
+  return cursor;
 }
 
 export function minutesToTimeStr(totalMinutes: number): string {

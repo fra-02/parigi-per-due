@@ -389,6 +389,13 @@ export const App: React.FC = () => {
     }
   };
 
+  const goToDay = (date: string, stopId?: string) => {
+    setSelectedDate(date);
+    setHighlightStopId(stopId ?? null);
+    setActiveTab('days');
+    if (!stopId) window.scrollTo(0, 0);
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#211B19]">
       <main className="max-w-2xl mx-auto px-4 pt-4 pb-24">
@@ -398,17 +405,15 @@ export const App: React.FC = () => {
             stopStates={stopStates}
             weatherByDay={weatherByDay}
             bookings={bookings}
+            attachments={attachments}
             actualSpentEur={actualSpentEur}
             residualEstimatedEur={residualEstimatedEur}
             onSetWeather={handleSetWeather}
-            onGoToDay={(date, stopId) => {
-              setSelectedDate(date);
-              setHighlightStopId(stopId ?? null);
-              setActiveTab('days');
-            }}
+            onGoToDay={goToDay}
             onGoToSaved={(sub) => {
               if (sub) setSavedSubTab(sub);
               setActiveTab('saved');
+              window.scrollTo(0, 0);
             }}
             onOpenMuseumGuide={(m) => setMuseumGuideModal(m)}
           />
@@ -468,11 +473,19 @@ export const App: React.FC = () => {
             onDeleteDiaryEntry={handleDeleteDiaryEntry}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            onGoToDay={goToDay}
           />
         )}
       </main>
 
-      <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={(tab) => {
+          setHighlightStopId(null);
+          setActiveTab(tab);
+          window.scrollTo(0, 0);
+        }}
+      />
 
       {museumGuideModal && (
         <MuseumsGuideModal

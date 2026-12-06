@@ -2,17 +2,14 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   Clock,
   Navigation,
-  TrainFront,
-  Umbrella,
-  Sparkles,
   Wallet,
-  CalendarCheck,
+  Ticket,
   LocateFixed,
   AlertTriangle,
   WifiOff,
   Coffee,
   ChevronRight,
-  Landmark,
+  ChevronDown,
   Home,
   FileDown,
 } from 'lucide-react';
@@ -22,12 +19,13 @@ import {
   Coordinates,
   DayPlan,
   StopCompletionState,
+  TicketAttachment,
   WeatherMode,
 } from '../types/travel';
 import {
   computeFreeTimeSuggestions,
   getParisNow,
-  parseTimeToMinutes,
+  resolveActivityMinutes,
 } from '../utils/timeAndLinks';
 import { fetchParisLiveWeather, LiveWeatherReport } from '../services/weatherService';
 
@@ -36,6 +34,7 @@ interface HomeViewProps {
   stopStates: Record<string, StopCompletionState>;
   weatherByDay: Record<string, WeatherMode>;
   bookings: BookingRecord[];
+  attachments: TicketAttachment[];
   actualSpentEur: number;
   residualEstimatedEur: number;
   onSetWeather: (date: string, mode: WeatherMode) => void;
@@ -49,6 +48,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   stopStates,
   weatherByDay,
   bookings,
+  attachments,
   actualSpentEur,
   residualEstimatedEur,
   onSetWeather,
@@ -111,9 +111,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
     );
     if (pending.length === 0) return null;
     if (!isDuringTrip) return pending[0];
-    const upcoming = pending.find(
-      (a) => parseTimeToMinutes(a.time) + a.durationMinutes >= parisNow.minutesSinceMidnight
-    );
+    const upcoming = pending.find((a) => {
+      const idx = activeDay.activities.findIndex((x) => x.id === a.id);
+      const startMin = resolveActivityMinutes(activeDay.activities, idx);
+      return startMin + Math.max(15, a.durationMinutes) >= parisNow.minutesSinceMidnight;
+    });
     return upcoming ?? pending[0];
   }, [activeDay, stopStates, isDuringTrip, parisNow.minutesSinceMidnight]);
 
@@ -156,147 +158,108 @@ export const HomeView: React.FC<HomeViewProps> = ({
     );
   };
 
-  const confirmedCount = bookings.filter((b) => b.status === 'confirmed').length;
-  const unknownTimeCount = bookings.filter((b) => b.status === 'booked_time_unknown').length;
-  const toBookCount = bookings.filter((b) => b.status === 'to_book').length;
+  const nextBooking = nextStop ? bookings.find((booking) => booking.activityId === nextStop.id) : undefined;
+  const nextTickets = attachments.filter((attachment) => attachment.bookingId === nextBooking?.id);
 
   return (
-    <div className="space-y-4">
-      {/* Romantic Editorial Header */}
-      <header className="rounded-3xl bg-gradient-to-br from-[#7A1E2E] to-[#5E1522] text-white p-5 shadow-md">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#F6EEDB]/90 font-semibold">
-              7–12 Dicembre 2026
-            </p>
-            <h1 className="font-serif-editorial text-3xl font-semibold tracking-tight mt-0.5">
-              Paris à deux
-            </h1>
-            <p className="font-serif-editorial italic text-sm text-[#F6EEDB] mt-0.5">
-              Six jours, deux cœurs, mille souvenirs.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-end gap-1">
-            <span className="font-mono-tabular text-xs bg-white/15 px-2.5 py-1 rounded-full">
-              Parigi · {parisNow.timeStr}
-            </span>
-            {!isOnline && (
-              <span className="inline-flex items-center gap-1 text-[11px] bg-[#F6EEDB] text-[#7A1E2E] font-semibold px-2 py-0.5 rounded-full">
-                <WifiOff className="w-3 h-3" /> Offline
-              </span>
-            )}
-          </div>
+    <div className="space-y-5">
+      <header className="flex items-start justify-between gap-3 pt-2">
+        <div>
+          <p className="text-xs font-semibold tracking-wide text-[#7A1E2E]">7–12 dicembre 2026</p>
+          <h1 className="mt-1 font-serif-editorial text-4xl font-semibold leading-none text-[#211B19]">
+            Paris à deux
+          </h1>
         </div>
-
-        <div className="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F6EEDB]">
-          <span>
-            {isDuringTrip
-              ? `Oggi: Giorno ${activeDay.dayNumber} — ${activeDay.title}`
-              : `Anteprima Giorno ${activeDay.dayNumber} (${activeDay.date}): ${activeDay.title}`}
-          </span>
-          {liveWeather ? (
-            <span className="bg-white/10 px-2.5 py-1 rounded-full">
-              {liveWeather.temperatureC}°C · {liveWeather.descriptionIt} ({liveWeather.source})
-            </span>
-          ) : (
-            <span className="bg-white/10 px-2.5 py-1 rounded-full">
-              {isOnline ? 'Meteo live non caricato' : 'Offline — meteo live non disponibile'}
-            </span>
+        <div className="flex max-w-[42%] flex-col items-end gap-1 pt-1 text-right text-xs text-[#5C524D]">
+          <span className="font-mono-tabular">Parigi · {parisNow.timeStr}</span>
+          {liveWeather && <span>{liveWeather.temperatureC} °C · {liveWeather.descriptionIt}</span>}
+          {!isOnline && (
+            <span className="inline-flex items-center gap-1"><WifiOff className="size-3" /> Offline</span>
           )}
         </div>
       </header>
 
-      {/* Prossima Tappa (1-tap navigation!) */}
-      <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4" />
-            Prossima tappa · Giorno {activeDay.dayNumber}
-          </h2>
-          <button
-            type="button"
-            onClick={() => onGoToDay(activeDay.date, nextStop?.id)}
-            className="text-xs font-semibold text-[#7A1E2E] inline-flex items-center gap-0.5 hover:underline"
-          >
-            Vedi giornata <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+      <section className="rounded-3xl border border-[#E5DCD0] bg-[#FFFDF9] p-5 sm:p-6">
+        <p className="text-xs font-semibold text-[#5C524D]">
+          {isDuringTrip ? 'Oggi' : 'Itinerario'} · Giorno {activeDay.dayNumber} · {activeDay.date.slice(8)}/12
+        </p>
+        <h2 className="mt-1 text-sm font-bold text-[#7A1E2E]">Prossima tappa</h2>
 
         {nextStop ? (
-          <div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono-tabular text-base font-bold text-[#7A1E2E]">
-                {nextStop.time}
-              </span>
-              <h3 className="font-serif-editorial text-xl font-semibold text-[#211B19]">
-                {nextStop.name}
-              </h3>
-            </div>
-            <p className="text-sm text-[#5C524D] mt-1">{nextStop.description}</p>
-            <p className="text-xs text-[#5C524D] mt-1">{nextStop.address}</p>
+          <div className="mt-3">
+            <p className="font-mono-tabular text-2xl font-semibold text-[#7A1E2E]">{nextStop.time}</p>
+            <h3 className="mt-1 font-serif-editorial text-3xl font-semibold leading-tight">{nextStop.name}</h3>
+            <p className="mt-1 text-sm text-[#5C524D]">{nextStop.address}</p>
 
-            <div className="grid grid-cols-2 gap-2 mt-3">
-              <a
-                href={nextStop.walking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="touch-target flex items-center justify-center gap-2 rounded-xl bg-[#7A1E2E] text-white text-sm font-semibold px-3 py-2.5 hover:bg-[#5E1522]"
-              >
-                <Navigation className="w-4 h-4" />
-                Maps (A piedi)
-              </a>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
               <a
                 href={nextStop.citymapper}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="touch-target flex items-center justify-center gap-2 rounded-xl bg-[#4A6652] text-white text-sm font-semibold px-3 py-2.5 hover:opacity-90"
+                className="touch-target inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1E2E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5E1522]"
               >
-                <TrainFront className="w-4 h-4" />
-                Citymapper
+                <Navigation className="size-4" /> Indicazioni
+              </a>
+              <a
+                href={nextStop.walking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#7A1E2E] hover:underline"
+              >
+                A piedi
               </a>
             </div>
+
+            {nextTickets.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-x-4">
+                {nextTickets.map((ticket, index) => (
+                  <a
+                    key={ticket.id}
+                    href={ticket.dataUrl}
+                    download={ticket.fileName}
+                    title={ticket.fileName}
+                    className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#7A1E2E] hover:underline"
+                  >
+                    <Ticket className="size-4" />
+                    {nextTickets.length === 1 ? 'Biglietto' : 'Biglietto ' + (index + 1)}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
-          <p className="text-sm text-[#4A6652] font-medium">
-            Tutte le tappe di questa giornata sono state completate o gestite!
-          </p>
+          <p className="mt-3 text-sm text-[#5C524D]">Hai già gestito tutte le tappe della giornata.</p>
         )}
+
+        <button
+          type="button"
+          onClick={() => onGoToDay(activeDay.date)}
+          className="touch-target mt-3 flex w-full items-center justify-between border-t border-[#E5DCD0] pt-2 text-left text-sm font-semibold text-[#7A1E2E]"
+        >
+          Vedi la giornata <ChevronRight className="size-4" />
+        </button>
       </section>
 
-      {/* Quick Access: Hotel Return, Museum Guides & Offline PDFs */}
-      <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
-            <Landmark className="w-4 h-4" />
-            Accesso rapido · Guide & Rientro
-          </h2>
-          <span className="text-[11px] font-semibold text-[#4A6652] bg-[#EBF1EC] px-2 py-0.5 rounded-full">
-            Offline pronto
-          </span>
-        </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        <button
+          type="button"
+          onClick={() => onGoToSaved('bookings')}
+          className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[#7A1E2E] hover:underline"
+        >
+          <Ticket className="size-4" /> Prenotazioni
+        </button>
+        <a
+          href="https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[#5C524D] hover:underline"
+        >
+          <Home className="size-4" /> Torna in hotel
+        </a>
+      </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => onOpenMuseumGuide('orangerie')}
-            className="touch-target rounded-xl bg-[#211B19] text-white text-xs font-semibold px-3 py-2.5 flex items-center justify-center gap-1.5 hover:opacity-90"
-          >
-            <Landmark className="w-4 h-4 text-[#F6EEDB]" />
-            Guide Musei (3+3)
-          </button>
-
-          <a
-            href="https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="touch-target rounded-xl bg-[#F6EEDB] text-[#6E4F16] border border-[#DFC99B] text-xs font-semibold px-3 py-2.5 flex items-center justify-center gap-1.5 hover:bg-[#EFE2C6]"
-          >
-            <Home className="w-4 h-4" />
-            Torna in hotel
-          </a>
-        </div>
-
+      <details className="trip-disclosure group">
+        <summary>Guide e trasporti <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
         <div className="flex flex-wrap gap-1.5 text-[11px]">
           <a
             href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
@@ -328,189 +291,156 @@ export const HomeView: React.FC<HomeViewProps> = ({
             Louvre
           </button>
         </div>
-      </section>
+      </details>
 
-      {/* Tempo disponibile: 15 / 30 / 60 min */}
-      <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
-            <Clock className="w-4 h-4" />
-            Tempo libero adesso
-          </h2>
-          <div className="flex gap-1.5">
-            {([15, 30, 60] as const).map((min) => (
+      <details className="trip-disclosure group">
+        <summary>Tempo libero <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
+              <Clock className="w-4 h-4" />
+              Quanti minuti?
+            </h2>
+            <div className="flex gap-1.5">
+              {([15, 30, 60] as const).map((min) => (
+                <button
+                  key={min}
+                  type="button"
+                  onClick={() => setFreeMinutes(min)}
+                  className={`min-h-[38px] px-3 rounded-xl text-xs font-bold border transition-colors ${
+                    freeMinutes === min
+                      ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
+                      : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
+                  }`}
+                >
+                  {min} min
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Optional Geolocation or Manual Origin */}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={requestGeo}
+              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] font-semibold text-[#211B19]"
+            >
+              <LocateFixed className="w-4 h-4 text-[#4A6652]" />
+              {geoCoords ? 'Posizione attiva' : 'Usa posizione (opzionale)'}
+            </button>
+
+            <select
+              aria-label="Punto di partenza manuale"
+              value={manualOriginId}
+              onChange={(e) => {
+                setManualOriginId(e.target.value);
+                setGeoCoords(null);
+              }}
+              className="touch-target flex-1 min-w-[160px] rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#211B19]"
+            >
+              <option value="">Partenza: tappa corrente ({nextStop?.name ?? 'inizio'})</option>
+              {activeDay.activities.map((a) => (
+                <option key={a.id} value={a.id}>
+                  Da: {a.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {geoError && <p className="text-xs text-[#7A1E2E]">{geoError}</p>}
+
+          {freeTimeAnalysis.nextBooking && (
+            <p className="text-xs text-[#5C524D]">
+              Prossimo vincolo: <strong>{freeTimeAnalysis.nextBooking.name}</strong> alle{' '}
+              <span className="font-mono-tabular">{freeTimeAnalysis.nextBooking.time}</span>.
+            </p>
+          )}
+
+          {freeTimeAnalysis.recommendPause ? (
+            <div className="rounded-xl bg-[#F3ECE1] p-3 flex items-start gap-2.5 text-xs text-[#211B19]">
+              <Coffee className="w-4 h-4 text-[#7A1E2E] shrink-0 mt-0.5" />
+              <div>
+                <strong>Meglio una pausa al caldo!</strong> Con {freeMinutes} minuti (inclusi cammino e margine di sicurezza) conviene fermarsi per un tè, una cioccolata calda o riposare prima della prossima tappa.
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {freeTimeAnalysis.suggestions.slice(0, 3).map((s) => (
+                <div
+                  key={s.activity.id}
+                  className="rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] p-3 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-sm text-[#211B19] truncate">
+                      {s.activity.name}
+                    </div>
+                    <div className="text-[11px] text-[#4A6652]">{s.reason}</div>
+                  </div>
+                  <a
+                    href={s.activity.walking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="touch-target shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#7A1E2E] text-white text-xs font-semibold"
+                  >
+                    <Navigation className="w-3.5 h-3.5" /> Vai
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </details>
+
+      <details className="trip-disclosure group">
+        <summary>Piano pioggia <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+        <div className="space-y-3">
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                { id: 'dry', label: 'Asciutto' },
+                { id: 'light_rain', label: 'Pioggia lieve' },
+                { id: 'heavy_rain', label: 'Pioggia forte' },
+              ] as const
+            ).map((opt) => (
               <button
-                key={min}
+                key={opt.id}
                 type="button"
-                onClick={() => setFreeMinutes(min)}
-                className={`min-h-[38px] px-3 rounded-xl text-xs font-bold border transition-colors ${
-                  freeMinutes === min
-                    ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
+                onClick={() => onSetWeather(activeDay.date, opt.id)}
+                className={`touch-target rounded-xl border px-2 py-2 text-xs font-semibold transition-colors ${
+                  currentWeatherMode === opt.id
+                    ? 'bg-[#4A6652] text-white border-[#4A6652]'
                     : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
                 }`}
               >
-                {min} min
+                {opt.label}
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Optional Geolocation or Manual Origin */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={requestGeo}
-            className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] font-semibold text-[#211B19]"
-          >
-            <LocateFixed className="w-4 h-4 text-[#4A6652]" />
-            {geoCoords ? 'Posizione attiva' : 'Usa posizione (opzionale)'}
-          </button>
-
-          <select
-            aria-label="Punto di partenza manuale"
-            value={manualOriginId}
-            onChange={(e) => {
-              setManualOriginId(e.target.value);
-              setGeoCoords(null);
-            }}
-            className="touch-target flex-1 min-w-[160px] rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#211B19]"
-          >
-            <option value="">Partenza: tappa corrente ({nextStop?.name ?? 'inizio'})</option>
-            {activeDay.activities.map((a) => (
-              <option key={a.id} value={a.id}>
-                Da: {a.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {geoError && <p className="text-xs text-[#7A1E2E]">{geoError}</p>}
-
-        {freeTimeAnalysis.nextBooking && (
-          <p className="text-xs text-[#5C524D]">
-            Prossimo vincolo: <strong>{freeTimeAnalysis.nextBooking.name}</strong> alle{' '}
-            <span className="font-mono-tabular">{freeTimeAnalysis.nextBooking.time}</span>.
-          </p>
-        )}
-
-        {freeTimeAnalysis.recommendPause ? (
-          <div className="rounded-xl bg-[#F3ECE1] p-3 flex items-start gap-2.5 text-xs text-[#211B19]">
-            <Coffee className="w-4 h-4 text-[#7A1E2E] shrink-0 mt-0.5" />
-            <div>
-              <strong>Meglio una pausa al caldo!</strong> Con {freeMinutes} minuti (inclusi cammino e margine di sicurezza) conviene fermarsi per un tè, una cioccolata calda o riposare prima della prossima tappa.
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {freeTimeAnalysis.suggestions.slice(0, 3).map((s) => (
-              <div
-                key={s.activity.id}
-                className="rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] p-3 flex items-center justify-between gap-2"
-              >
-                <div className="min-w-0">
-                  <div className="font-semibold text-sm text-[#211B19] truncate">
-                    {s.activity.name}
-                  </div>
-                  <div className="text-[11px] text-[#4A6652]">{s.reason}</div>
-                </div>
-                <a
-                  href={s.activity.walking}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="touch-target shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#7A1E2E] text-white text-xs font-semibold"
-                >
-                  <Navigation className="w-3.5 h-3.5" /> Vai
-                </a>
+          {currentWeatherMode !== 'dry' && (
+            <div className="rounded-xl bg-[#F6EEDB] border border-[#DFC99B] p-3 text-xs text-[#211B19] space-y-1">
+              <div className="font-semibold text-[#6E4F16]">
+                Piano alternativo ({currentWeatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}):
               </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Meteo Manuale per Oggi */}
-      <section className="rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm space-y-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
-          <Umbrella className="w-4 h-4" />
-          Meteo manuale · Giorno {activeDay.dayNumber}
-        </h2>
-        <div className="grid grid-cols-3 gap-2">
-          {(
-            [
-              { id: 'dry', label: 'Asciutto' },
-              { id: 'light_rain', label: 'Pioggia lieve' },
-              { id: 'heavy_rain', label: 'Pioggia forte' },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => onSetWeather(activeDay.date, opt.id)}
-              className={`touch-target rounded-xl border px-2 py-2 text-xs font-semibold transition-colors ${
-                currentWeatherMode === opt.id
-                  ? 'bg-[#4A6652] text-white border-[#4A6652]'
-                  : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+              <p>{currentWeatherMode === 'light_rain' ? activeDay.rain.light : activeDay.rain.heavy}</p>
+              <p className="text-[11px] text-[#5C524D] flex items-center gap-1 pt-1">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#9A7432]" />
+                Le prenotazioni confermate non vengono spostate automaticamente.
+              </p>
+            </div>
+          )}
         </div>
+      </details>
 
-        {currentWeatherMode !== 'dry' && (
-          <div className="rounded-xl bg-[#F6EEDB] border border-[#DFC99B] p-3 text-xs text-[#211B19] space-y-1">
-            <div className="font-semibold text-[#6E4F16]">
-              Piano alternativo ({currentWeatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}):
-            </div>
-            <p>{currentWeatherMode === 'light_rain' ? activeDay.rain.light : activeDay.rain.heavy}</p>
-            <p className="text-[11px] text-[#5C524D] flex items-center gap-1 pt-1">
-              <AlertTriangle className="w-3.5 h-3.5 text-[#9A7432]" />
-              Le prenotazioni confermate non vengono spostate automaticamente.
-            </p>
-          </div>
-        )}
-      </section>
-
-      {/* Stato Prenotazioni & Budget rapido */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button
-          type="button"
-          onClick={() => onGoToSaved('bookings')}
-          className="text-left rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm hover:border-[#7A1E2E]/40 transition-colors"
-        >
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#7A1E2E]">
-            <span className="flex items-center gap-1.5">
-              <CalendarCheck className="w-4 h-4" /> Prenotazioni
-            </span>
-            <ChevronRight className="w-4 h-4" />
-          </div>
-          <div className="mt-2 space-y-1 text-xs text-[#211B19]">
-            <div>• {confirmedCount} confermate</div>
-            <div className="text-[#6E4F16]">• {unknownTimeCount} con orario da voucher</div>
-            <div className="text-[#7A1E2E]">• {toBookCount} da prenotare (Opéra, Jungle)</div>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onGoToSaved('budget')}
-          className="text-left rounded-2xl bg-[#FFFDF9] border border-[#E5DCD0] p-4 shadow-sm hover:border-[#7A1E2E]/40 transition-colors"
-        >
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#7A1E2E]">
-            <span className="flex items-center gap-1.5">
-              <Wallet className="w-4 h-4" /> Budget residuo
-            </span>
-            <ChevronRight className="w-4 h-4" />
-          </div>
-          <div className="mt-2">
-            <div className="font-mono-tabular text-lg font-bold text-[#211B19]">
-              {actualSpentEur.toFixed(2)} € <span className="text-xs font-normal text-[#5C524D]">spesi</span>
-            </div>
-            <div className="text-xs text-[#5C524D]">
-              Stima residua: {residualEstimatedEur.toFixed(2)} € (target 400–500 €)
-            </div>
-          </div>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => onGoToSaved('budget')}
+        className="touch-target flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#E5DCD0] py-2 text-left text-sm"
+      >
+        <span className="inline-flex items-center gap-2 font-semibold text-[#7A1E2E]"><Wallet className="size-4" /> Budget</span>
+        <span className="text-xs text-[#5C524D]">{actualSpentEur.toFixed(2)} € spesi · {residualEstimatedEur.toFixed(2)} € stimati</span>
+      </button>
     </div>
   );
 };
