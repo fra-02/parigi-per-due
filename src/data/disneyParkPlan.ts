@@ -10,13 +10,13 @@ export const DISNEY_EXPERIENCE_LANDS: DisneyExperienceLand[] = [
 ];
 
 export const DISNEY_SCHEDULE_FOOTNOTE =
-  'APP = orario mostrato negli screenshot del calendario ufficiale. Le altre fasce e le code sono stime, non prenotazioni. FilarMagica alle 15:00 è da confermare nell’app.';
+  'Orario ufficiale Disneyland Park 8 dicembre 2026: 09:00–21:00 (verificato). APP = orario mostrato nel calendario ufficiale; le altre fasce e le code sono stime. LEGO Store Disney Village: 10:00–23:00 (verificato).';
 
 export const DISNEY_REMINDERS: string[] = [
-  'Non sono previsti Meet Mickey Mouse e Disneyland Railroad. Tutte le altre esperienze selezionate sono mantenute.',
+  'Esclusi: Meet Mickey Mouse, Disneyland Railroad, Mickey’s PhilharMagic e il secondo parco (Disney Adventure World).',
   'La Plage des Pirates è una tappa esterna, essendo un’area giochi per bambini.',
-  'Il programma è ambizioso: anticipare Adventure Isle e la casa dei Robinson se possibile, perché potrebbero chiudere prima. Controllare le aperture e le code nell’app e rispettare gli spettacoli.',
-  'Gli screenshot non mostrano la data selezionata: si assume l’8 dicembre. Verificare anche la coincidenza RER A → Auber, poi metro 12 da Saint-Lazare verso Jules Joffrin, e gli orari del LEGO Store.',
+  'Anticipare Adventure Isle e La Cabane des Robinson se possibile, perché potrebbero chiudere prima. Controllare le aperture e le code nell’app ufficiale.',
+  'Rientro: RER A da Marne-la-Vallée–Chessy verso Auber (non salire sui treni per Boissy-Saint-Léger), collegamento a Saint-Lazare e Metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Controllare ultimo RER e ultima metro prima dello spettacolo finale delle 21:00.',
 ];
 
 export const INITIAL_DISNEY_PLAN: DisneyPlanItem[] = [
@@ -172,17 +172,6 @@ export const INITIAL_DISNEY_PLAN: DisneyPlanItem[] = [
     isShow: true,
     experienceLand: 'Spettacoli',
     experienceLabel: 'Let’s Sing Christmas! – 14:35',
-    done: false,
-    note: '',
-  },
-  {
-    id: 'dp-16',
-    time: '15:00',
-    title: 'Topolino e la sua Orchestra FilarMagica',
-    area: 'Principesse & Discoveryland',
-    badge: 'da verificare',
-    experienceLand: 'Discoveryland',
-    experienceLabel: 'Topolino e la sua Orchestra FilarMagica',
     done: false,
     note: '',
   },

@@ -30,6 +30,13 @@ import { HomeView } from './components/HomeView';
 import { DaysView } from './components/DaysView';
 import { MapView } from './components/MapView';
 import { SavedSubTab, SavedView } from './components/SavedView';
+import { MuseumsGuideModal } from './components/MuseumsGuideModal';
+import {
+  migrateBookings,
+  migrateDisneyPlan,
+  migrateFavorites,
+  migrateStopStates,
+} from './data/idMigration';
 
 const STORAGE_KEYS = {
   stopStates: 'pad_stop_states_v1',
@@ -42,6 +49,8 @@ const STORAGE_KEYS = {
   diary: 'pad_diary_v1',
   recovery: 'pad_recovery_v1',
   disneyPlan: 'pad_disney_plan_v1',
+  museumChecks: 'pad_museum_checks_v1',
+  migrationV2: 'pad_migration_v2_done',
 };
 
 export const App: React.FC = () => {
@@ -82,10 +91,44 @@ export const App: React.FC = () => {
     loadJson(STORAGE_KEYS.recovery, { eiffelFriday: false, montmartreSaturday: false })
   );
   const [disneyPlan, setDisneyPlan] = useState<DisneyPlanItem[]>(() =>
-    loadJson(STORAGE_KEYS.disneyPlan, INITIAL_DISNEY_PLAN)
+    migrateDisneyPlan(loadJson(STORAGE_KEYS.disneyPlan, INITIAL_DISNEY_PLAN))
   );
+  const [museumChecks, setMuseumChecks] = useState<Record<string, boolean>>(() =>
+    loadJson(STORAGE_KEYS.museumChecks, {})
+  );
+  const [museumGuideModal, setMuseumGuideModal] = useState<
+    'orangerie' | 'orsay' | 'louvre' | 'monuments' | null
+  >(null);
 
   const [attachments, setAttachments] = useState<TicketAttachment[]>([]);
+
+  // One-time idempotent migration from v1 IDs/bookings to v2 without losing user data
+  useEffect(() => {
+    const alreadyMigrated = loadJson<boolean>(STORAGE_KEYS.migrationV2, false);
+    if (!alreadyMigrated) {
+      setStopStates((prev) => {
+        const next = migrateStopStates(prev);
+        saveJson(STORAGE_KEYS.stopStates, next);
+        return next;
+      });
+      setFavorites((prev) => {
+        const next = migrateFavorites(prev);
+        saveJson(STORAGE_KEYS.favorites, next);
+        return next;
+      });
+      setBookings((prev) => {
+        const next = migrateBookings(prev);
+        saveJson(STORAGE_KEYS.bookings, next);
+        return next;
+      });
+      setDisneyPlan((prev) => {
+        const next = migrateDisneyPlan(prev);
+        saveJson(STORAGE_KEYS.disneyPlan, next);
+        return next;
+      });
+      saveJson(STORAGE_KEYS.migrationV2, true);
+    }
+  }, []);
 
   useEffect(() => {
     getAllAttachments().then(setAttachments);
@@ -263,9 +306,17 @@ export const App: React.FC = () => {
     saveJson(STORAGE_KEYS.disneyPlan, next);
   };
 
+  const handleToggleMuseumArtwork = (artworkId: string) => {
+    setMuseumChecks((prev) => {
+      const next = { ...prev, [artworkId]: !prev[artworkId] };
+      saveJson(STORAGE_KEYS.museumChecks, next);
+      return next;
+    });
+  };
+
   const handleExportBackup = () => {
     const payload: AppBackupPayload = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       stopStates,
       favorites,
@@ -277,6 +328,7 @@ export const App: React.FC = () => {
       checklist: checklistMap,
       recoveryFlags,
       disneyPlan,
+      museumChecks,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -327,8 +379,13 @@ export const App: React.FC = () => {
       saveJson(STORAGE_KEYS.recovery, payload.recoveryFlags);
     }
     if (Array.isArray(payload.disneyPlan)) {
-      setDisneyPlan(payload.disneyPlan);
-      saveJson(STORAGE_KEYS.disneyPlan, payload.disneyPlan);
+      const cleaned = migrateDisneyPlan(payload.disneyPlan);
+      setDisneyPlan(cleaned);
+      saveJson(STORAGE_KEYS.disneyPlan, cleaned);
+    }
+    if (payload.museumChecks) {
+      setMuseumChecks(payload.museumChecks);
+      saveJson(STORAGE_KEYS.museumChecks, payload.museumChecks);
     }
   };
 
@@ -353,6 +410,7 @@ export const App: React.FC = () => {
               if (sub) setSavedSubTab(sub);
               setActiveTab('saved');
             }}
+            onOpenMuseumGuide={(m) => setMuseumGuideModal(m)}
           />
         )}
 
@@ -374,6 +432,7 @@ export const App: React.FC = () => {
             onToggleFavorite={handleToggleFavorite}
             onSetWeather={handleSetWeather}
             onToggleRecovery={handleToggleRecovery}
+            onOpenMuseumGuide={(m) => setMuseumGuideModal(m)}
             disneyPlan={disneyPlan}
             onUpdateDisneyPlan={handleUpdateDisneyPlan}
           />
@@ -414,6 +473,15 @@ export const App: React.FC = () => {
       </main>
 
       <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
+
+      {museumGuideModal && (
+        <MuseumsGuideModal
+          initialMuseum={museumGuideModal}
+          museumChecks={museumChecks}
+          onToggleArtwork={handleToggleMuseumArtwork}
+          onClose={() => setMuseumGuideModal(null)}
+        />
+      )}
     </div>
   );
 };

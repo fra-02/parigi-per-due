@@ -1,350 +1,151 @@
-# Paris à deux — 7–12 dicembre 2026
-
-*Six jours, deux cœurs, mille souvenirs.*
-
-Guida per due, prima visita Disney, ritmo rilassato, niente alcol. Tutti gli orari non esplicitamente confermati sono proposte. Prezzi indicativi per due salvo diversa indicazione. Le prenotazioni dichiarate non sono state ispezionate.
-
-## 2026-12-07 — Arrivo a Montmartre
-
-A01 verso Porte Maillot (fermata effettiva sul voucher); metro 1 direzione Château de Vincennes fino a Concorde, metro 12 Mairie d’Aubervilliers fino a Jules Joffrin.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 12:50 | [Aéroport Beauvais](https://www.google.com/maps/search/?api=1&query=A%C3%A9roport%20Beauvais%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9) | Atterraggio; controlli e bagagli. | confirmed |
-
-| 15:00 | [Aérobus A01](https://www.google.com/maps/search/?api=1&query=A%C3%A9robus%20A01%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9) | Navetta prenotata verso Porte Maillot; chiedere se possibile anticipare, non garantito. | confirmed |
-
-| 17:15 | [Hôtel Jardins de Montmartre](https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris) | Check-in; arrivo stimato 17–18, non contare sul tramonto. | planned |
-
-| 18:00 | [Place Dalida](https://www.google.com/maps/search/?api=1&query=Place%20Dalida%20Place%20Dalida%2C%20Paris) | Scorcio romantico verso rue de l’Abreuvoir; facoltativo. | optional |
-
-| 18:15 | [La Maison Rose](https://www.google.com/maps/search/?api=1&query=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris) | Facciata rosa e persiane verdi; foto dall’esterno. | optional |
-
-| 18:30 | [Sacré-Cœur](https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris) | Basilica bianca sulla collina; mosaico e panorama, ingresso basilica gratuito. | planned |
-
-| 19:10 | [Moulin de la Galette](https://www.google.com/maps/search/?api=1&query=Moulin%20de%20la%20Galette%2083%20Rue%20Lepic%2C%20Paris) | Antico mulino legato alla storia artistica del quartiere; esterno. | optional |
-
-| 19:20 | [Alexine](https://www.google.com/maps/search/?api=1&query=Alexine%2040%20Rue%20Lepic%2C%20Paris) | Boulangerie: flan, éclair, pain au chocolat; sede e orari da verificare. | optional |
-
-| 19:40 | [Abbesses](https://www.google.com/maps/search/?api=1&query=Abbesses%20Place%20des%20Abbesses%2C%20Paris) | Quartiere vivace, ingresso metro Art Nouveau. | optional |
-
-| 19:55 | [Moulin Rouge](https://www.google.com/maps/search/?api=1&query=Moulin%20Rouge%2082%20Boulevard%20de%20Clichy%2C%20Paris) | Storico cabaret, fotografia esterna senza spettacolo. | optional |
-
-| 20:15 | [Bouillon Pigalle](https://www.google.com/maps/search/?api=1&query=Bouillon%20Pigalle%2022%20Boulevard%20de%20Clichy%2C%20Paris) | Cena francese accessibile; alternative sotto. | optional |
-
-### Alternative meteo
-
-* Pioggia lieve: Accorciare la camminata, basilica e cena
-
-* Pioggia forte: Basilica se raggiungibile, cena al chiuso; recuperare Montmartre sabato
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Villa Léandre](https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris)
-
-* [Place du Tertre](https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris)
-
-* [Musée de Montmartre](https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris)
-
-### Gastronomia (stime)
-
-* Bouillon Pigalle: 35–48 € in due; zuppa cipolle, bourguignon, crème brûlée
-
-* Le Relais Gascon: 40–65 € in due
-
-* Le Ruisseau: 30–45 € in due, hamburger
-
-## 2026-12-08 — Anniversario Disney
-
-Metro 12 Mairie d’Issy fino a Saint-Lazare, collegamento pedonale Auber, RER A direzione Marne-la-Vallée–Chessy; ritorno inverso, verificare ultimo treno e ramo corretto.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 07:00 | [Hôtel Jardins de Montmartre](https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris) | Partenza per Disneyland; colazione da asporto. | planned |
-
-| 09:00 | [Disneyland Park](https://www.google.com/maps/search/?api=1&query=Disneyland%20Park%20Disneyland%20Park%2C%20Chessy%2C%20France) | Solo primo parco; prima visita e anniversario. Apertura da riconfermare. | confirmed |
-
-| 09:10 | [Peter Pan’s Flight](https://www.google.com/maps/search/?api=1&query=Peter%20Pan%E2%80%99s%20Flight%20Peter%20Pan%E2%80%99s%20Flight%2C%20Disneyland%20Paris) | Volo fiabesco su Londra e Neverland; priorità appena aperto. | planned |
-
-| 10:00 | [It’s a Small World](https://www.google.com/maps/search/?api=1&query=It%E2%80%99s%20a%20Small%20World%20It%E2%80%99s%20a%20Small%20World%2C%20Disneyland%20Paris) | Barche e personaggi dei diversi paesi. | optional |
-
-| 10:40 | [Castello della Bella Addormentata](https://www.google.com/maps/search/?api=1&query=Castello%20della%20Bella%20Addormentata%20Le%20Ch%C3%A2teau%20de%20la%20Belle%20au%20Bois%20Dormant%2C%20Disneyland%20Paris) | Galleria con arazzi e vetrate; drago animatronico sotto il castello. | planned |
-
-| 11:30 | [Pirates of the Caribbean](https://www.google.com/maps/search/?api=1&query=Pirates%20of%20the%20Caribbean%20Pirates%20of%20the%20Caribbean%2C%20Disneyland%20Paris) | Barca tra pirati e scenografie; piccole discese. | planned |
-
-| 12:30 | [Pizzeria Bella Notte](https://www.google.com/maps/search/?api=1&query=Pizzeria%20Bella%20Notte%20Pizzeria%20Bella%20Notte%2C%20Disneyland%20Paris) | Pranzo a tema Lilli e il Vagabondo; alternativa Casa de Coco. | optional |
-
-| 13:30 | [Phantom Manor](https://www.google.com/maps/search/?api=1&query=Phantom%20Manor%20Phantom%20Manor%2C%20Disneyland%20Paris) | Dimora gotica, movimento tranquillo ma atmosfera inquietante. | optional |
-
-| 15:00 | [Buzz Lightyear Laser Blast](https://www.google.com/maps/search/?api=1&query=Buzz%20Lightyear%20Laser%20Blast%20Buzz%20Lightyear%20Laser%20Blast%2C%20Disneyland%20Paris) | Sfida di coppia a bersagli laser. | planned |
-
-| 16:00 | [Main Street USA](https://www.google.com/maps/search/?api=1&query=Main%20Street%20USA%20Main%20Street%20USA%2C%20Disneyland%20Paris) | Merenda, negozi, albero, fotografie. Parata secondo app ufficiale, non questo orario fisso. | planned |
-
-| 20:15 | [Spettacolo finale Disney](https://www.google.com/maps/search/?api=1&query=Spettacolo%20finale%20Disney%20Central%20Plaza%2C%20Disneyland%20Paris) | Posizionarsi prima dello spettacolo; orario indicativo, verificare programma. | planned |
-
-| 21:30 | [LEGO Store](https://www.google.com/maps/search/?api=1&query=LEGO%20Store%20LEGO%20Store%20Disney%20Village%2C%20Chessy) | Passaporto e timbro; chiedere eventuale timbro natalizio. Verificare chiusura prima di entrare al parco. | planned |
-
-### Alternative meteo
-
-* Pioggia lieve: Attrazioni interne e parata se attiva
-
-* Pioggia forte: Peter Pan, Pirates, Buzz, galleria, drago, spettacoli interni se attivi; parata/finale non garantiti
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Le Passage Enchanté d’Aladdin](https://www.google.com/maps/search/?api=1&query=Le%20Passage%20Enchant%C3%A9%20d%E2%80%99Aladdin%20Disneyland%20Paris)
-
-* [Le Pays des Contes de Fées](https://www.google.com/maps/search/?api=1&query=Le%20Pays%20des%20Contes%20de%20F%C3%A9es%20Disneyland%20Paris)
-
-* [Alice’s Curious Labyrinth](https://www.google.com/maps/search/?api=1&query=Alice%E2%80%99s%20Curious%20Labyrinth%20Disneyland%20Paris)
-
-* [Les Voyages de Pinocchio](https://www.google.com/maps/search/?api=1&query=Les%20Voyages%20de%20Pinocchio%20Disneyland%20Paris)
-
-* [Blanche-Neige](https://www.google.com/maps/search/?api=1&query=Blanche-Neige%20Disneyland%20Paris)
-
-* [Thunder Mesa Riverboat](https://www.google.com/maps/search/?api=1&query=Thunder%20Mesa%20Riverboat%20Disneyland%20Paris)
-
-* [La Cabane des Robinson](https://www.google.com/maps/search/?api=1&query=La%20Cabane%20des%20Robinson%20Disneyland%20Paris)
-
-* [Rhythms of the Pride Lands](https://www.google.com/maps/search/?api=1&query=Rhythms%20of%20the%20Pride%20Lands%20Disneyland%20Paris)
-
-* [Let’s Sing Christmas](https://www.google.com/maps/search/?api=1&query=Let%E2%80%99s%20Sing%20Christmas%20Disneyland%20Paris)
-
-### Gastronomia (stime)
-
-* Bella Notte, Casa de Coco, Hakuna Matata: 12–22 € a persona
-
-* Victoria’s Home-Style: 8–15 € a persona, merenda
-
-* Captain Jack’s: 45–65 € a persona, extra con prenotazione
-
-## 2026-12-09 — Parigi medievale e Senna
-
-Metro 12 Mairie d’Issy fino a Concorde, metro 1 Château de Vincennes fino a Châtelet, poi a piedi. Rientro da Châtelet via Concorde.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 09:30 | [Sainte-Chapelle](https://www.google.com/maps/search/?api=1&query=Sainte-Chapelle%2010%20Boulevard%20du%20Palais%2C%20Paris) | Cappella gotica di Luigi IX; vetrate e rosone. Arrivare 30 min prima. | booked_time_unknown |
-
-| 11:00 | [Notre-Dame](https://www.google.com/maps/search/?api=1&query=Notre-Dame%206%20Parvis%20Notre-Dame%2C%20Paris) | Cattedrale gotica; visita interna gratuita, prenotazione gratuita facoltativa da verificare. | planned |
-
-| 12:00 | [Mercatino Notre-Dame](https://www.google.com/maps/search/?api=1&query=Mercatino%20Notre-Dame%20Square%20Ren%C3%A9%20Viviani%2C%20Paris) | Artigianato e gastronomia natalizia; date specifiche da verificare. | optional |
-
-| 12:30 | [Pranzo](https://www.google.com/maps/search/?api=1&query=Pranzo%20Quartier%20Latin%2C%20Paris) | Mercatino oppure pranzo al chiuso; falafel nel Marais se si anticipa la passeggiata. | optional |
-
-| 13:30 | [Île Saint-Louis](https://www.google.com/maps/search/?api=1&query=%C3%8Ele%20Saint-Louis%20Rue%20Saint-Louis%20en%20l%E2%80%99%C3%8Ele%2C%20Paris) | Botteghe e scorci della Senna. | planned |
-
-| 14:00 | [Aux Merveilleux de Fred](https://www.google.com/maps/search/?api=1&query=Aux%20Merveilleux%20de%20Fred%2024%20Rue%20du%20Pont%20Louis-Philippe%2C%20Paris) | Cramique al cioccolato e mini merveilleux; sede da riconfermare. | planned |
-
-| 14:30 | [Rue François-Miron](https://www.google.com/maps/search/?api=1&query=Rue%20Fran%C3%A7ois-Miron%2011%20Rue%20Fran%C3%A7ois-Miron%2C%20Paris) | Case a graticcio ai civici 11 e 13. | optional |
-
-| 15:00 | [Rue des Rosiers](https://www.google.com/maps/search/?api=1&query=Rue%20des%20Rosiers%20Rue%20des%20Rosiers%2C%20Paris) | Quartiere ebraico, falafel e boutique. | planned |
-
-| 16:00 | [Place des Vosges](https://www.google.com/maps/search/?api=1&query=Place%20des%20Vosges%20Place%20des%20Vosges%2C%20Paris) | Piazza seicentesca con portici riparati. | optional |
-
-| 17:00 | [Hôtel de Ville](https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20de%20Ville%20Place%20de%20l%E2%80%99H%C3%B4tel%20de%20Ville%2C%20Paris) | Municipio monumentale; decorazioni da verificare. | optional |
-
-| 18:15 | [Crociera Pont Neuf](https://www.google.com/maps/search/?api=1&query=Crociera%20Pont%20Neuf%20Square%20du%20Vert-Galant%2C%20Paris) | Presentarsi all’imbarco; partenza confermata 18:45. Rientro stimato 19:45. | confirmed |
-
-| 20:00 | [Cena e jazz](https://www.google.com/maps/search/?api=1&query=Cena%20e%20jazz%20Rue%20des%20Lombards%2C%20Paris) | Cena con calma, jazz seduti se compatibile. Sunside o Caveau de la Huchette; programma da verificare. | optional |
-
-### Alternative meteo
-
-* Pioggia lieve: Portici Marais, pause al caldo
-
-* Pioggia forte: Sainte-Chapelle, Notre-Dame, Conciergerie o Maison de Victor Hugo (verificare), crociera se operativa e coperta
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Conciergerie](https://www.google.com/maps/search/?api=1&query=Conciergerie%202%20Boulevard%20du%20Palais%2C%20Paris)
-
-* [Place Dauphine](https://www.google.com/maps/search/?api=1&query=Place%20Dauphine%20Place%20Dauphine%2C%20Paris)
-
-* [Shakespeare and Company](https://www.google.com/maps/search/?api=1&query=Shakespeare%20and%20Company%2037%20Rue%20de%20la%20B%C3%BBcherie%2C%20Paris)
-
-* [Maison de Victor Hugo](https://www.google.com/maps/search/?api=1&query=Maison%20de%20Victor%20Hugo%206%20Place%20des%20Vosges%2C%20Paris)
-
-* [Galerie Vivienne](https://www.google.com/maps/search/?api=1&query=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris)
-
-### Gastronomia (stime)
-
-* Mercatino: 20–36 € in due
-
-* L’As du Fallafel o Miznon: 20–44 € in due
-
-* Fred: 6–12 € in due
-
-* Cena zona Pont Neuf/Lombards: 30–50 €; jazz extra 28–65 €
-
-## 2026-12-10 — Monet e Torre Eiffel
-
-Metro 12 fino a Concorde; a piedi Orsay. RER C verso Champ de Mars–Tour Eiffel se in servizio oppure mezzi indicati da Citymapper. Metro 9 Trocadéro–Alma-Marceau, rientro da Concorde metro 12.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 09:00 | [Musée de l’Orangerie](https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%20Jardin%20des%20Tuileries%2C%20Paris) | Ninfee di Monet nelle due sale ovali; priorità della coppia. | booked_time_unknown |
-
-| 11:00 | [Musée d’Orsay](https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%E2%80%99Orsay%201%20Rue%20de%20la%20L%C3%A9gion%20d%E2%80%99Honneur%2C%20Paris) | Ex stazione, impressionismo; grande orologio. Opere esposte da verificare. | booked_time_unknown |
-
-| 13:00 | [Galette Café](https://www.google.com/maps/search/?api=1&query=Galette%20Caf%C3%A9%202%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris) | Galette bretone; indirizzo e menu da verificare. Alternative Café Campana e ristorante Orsay. | optional |
-
-| 14:45 | [Rue de l’Université](https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Universit%C3%A9%20223%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris) | Scorcio fotografico della Torre Eiffel. | optional |
-
-| 15:15 | [Champ de Mars](https://www.google.com/maps/search/?api=1&query=Champ%20de%20Mars%20Champ%20de%20Mars%2C%20Paris) | Vista esterna della torre; nessuna salita. | planned |
-
-| 16:00 | [Trocadéro](https://www.google.com/maps/search/?api=1&query=Trocad%C3%A9ro%20Place%20du%20Trocad%C3%A9ro%2C%20Paris) | Attraversare Pont d’Iéna se accessibile; tramonto e scintillio delle 17 o 18 se attivo. | planned |
-
-| 18:00 | [Avenue Montaigne](https://www.google.com/maps/search/?api=1&query=Avenue%20Montaigne%2030%20Avenue%20Montaigne%2C%20Paris) | Vetrine Dior e Plaza Athénée; luminarie. | optional |
-
-| 18:45 | [Mercatino Champs-Élysées](https://www.google.com/maps/search/?api=1&query=Mercatino%20Champs-%C3%89lys%C3%A9es%20Rond-point%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris) | Mercatino confermato dal Comune; cena street food o bistrot. | planned |
-
-| 20:30 | [Arc de Triomphe](https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%20Place%20Charles%20de%20Gaulle%2C%20Paris) | Esterno, facoltativo; metro 1 per evitare lunga camminata. | optional |
-
-### Alternative meteo
-
-* Pioggia lieve: Solo punti fotografici essenziali e metro
-
-* Pioggia forte: Orsay più lungo, Le Bon Marché e Grande Épicerie; recupero Eiffel venerdì se possibile
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Pont Alexandre III](https://www.google.com/maps/search/?api=1&query=Pont%20Alexandre%20III%20Pont%20Alexandre%20III%2C%20Paris)
-
-* [Palais de Tokyo](https://www.google.com/maps/search/?api=1&query=Palais%20de%20Tokyo%2013%20Avenue%20du%20Pr%C3%A9sident%20Wilson%2C%20Paris)
-
-* [Le Bon Marché](https://www.google.com/maps/search/?api=1&query=Le%20Bon%20March%C3%A9%2024%20Rue%20de%20S%C3%A8vres%2C%20Paris)
-
-* [Grande Épicerie](https://www.google.com/maps/search/?api=1&query=Grande%20%C3%89picerie%2038%20Rue%20de%20S%C3%A8vres%2C%20Paris)
-
-### Gastronomia (stime)
-
-* Galette Café: 24–40 € in due
-
-* Café Campana: 30–50 €
-
-* Restaurant Orsay: 60–90 €
-
-* Mercatino: 20–35 € oppure bistrot 40–60 €
-
-## 2026-12-11 — Arte ed eleganza
-
-Metro 12 fino a Concorde, metro 1 fino a Palais Royal–Musée du Louvre; poi a piedi verso Opéra. Verso Jungle Palace usare Citymapper, possibile metro 7 Opéra–Poissonnière e passeggiata.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 09:00 | [Musée du Louvre](https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%20Rue%20de%20Rivoli%2C%20Paris) | Gioconda, Nozze di Cana, Vittoria, Canova; appartamenti Napoleone III se aperti. | booked_time_unknown |
-
-| 12:15 | [Mercatino Tuileries](https://www.google.com/maps/search/?api=1&query=Mercatino%20Tuileries%20Jardin%20des%20Tuileries%2C%20Paris) | Pranzo e giro facoltativo; verificare edizione. | optional |
-
-| 13:45 | [Place Vendôme](https://www.google.com/maps/search/?api=1&query=Place%20Vend%C3%B4me%20Place%20Vend%C3%B4me%2C%20Paris) | Piazza elegante con colonna monumentale; passaggio facoltativo. | optional |
-
-| 14:30 | [Opéra Garnier](https://www.google.com/maps/search/?api=1&query=Op%C3%A9ra%20Garnier%20Place%20de%20l%E2%80%99Op%C3%A9ra%2C%20Paris) | Scalinata, Grand Foyer, sala se accessibile; prenotare visita. | to_book |
-
-| 16:00 | [Galeries Lafayette](https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%2040%20Boulevard%20Haussmann%2C%20Paris) | Cupola, albero e vetrine natalizie; terrazza se aperta. | planned |
-
-| 17:15 | [Printemps Haussmann](https://www.google.com/maps/search/?api=1&query=Printemps%20Haussmann%2064%20Boulevard%20Haussmann%2C%20Paris) | Vetrine e decorazioni; terrazza facoltativa. | optional |
-
-| 18:00 | [Galeries Lafayette Gourmet](https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%20Gourmet%2035%20Boulevard%20Haussmann%2C%20Paris) | Macarons, pasticceria e dolci natalizi. | optional |
-
-| 20:00 | [Jungle Palace](https://www.google.com/maps/search/?api=1&query=Jungle%20Palace%2012%20Rue%20de%20la%20Fid%C3%A9lit%C3%A9%2C%20Paris) | Cena immersiva a tema giungla; prenotazione da fare, prezzi da verificare. | to_book |
-
-### Alternative meteo
-
-* Pioggia lieve: Salta mercatino, visita grandi magazzini
-
-* Pioggia forte: Louvre, Opéra, grandi magazzini, cena; se recupero Eiffel alle 18 taglia Printemps
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Palais Royal](https://www.google.com/maps/search/?api=1&query=Palais%20Royal%20Place%20du%20Palais%20Royal%2C%20Paris)
-
-* [Galerie Vivienne](https://www.google.com/maps/search/?api=1&query=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris)
-
-* [Olympia](https://www.google.com/maps/search/?api=1&query=Olympia%2028%20Boulevard%20des%20Capucines%2C%20Paris)
-
-### Gastronomia (stime)
-
-* Le Petit Vendôme, 8 Rue des Capucines: 15–25 € in due
-
-* Angelina, 226 Rue de Rivoli: pausa facoltativa
-
-* Jungle Palace: 40–75 € in due; burger, tacos, dessert, mocktail
-
-## 2026-12-12 — Arrivederci Parigi
-
-Metro 12 Jules Joffrin verso Mairie d’Issy fino a Madeleine, metro 14 verso Aéroport d’Orly.
-
-| Ora | Tappa | Note | Stato |
-
-|---|---|---|---|
-
-| 08:00 | [Colazione Montmartre](https://www.google.com/maps/search/?api=1&query=Colazione%20Montmartre%20Rue%20Ordener%2C%20Paris) | Ultima colazione seduti; check-out e deposito bagagli da confermare. | planned |
-
-| 09:00 | [Villa Léandre](https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris) | Casette in stile inglese, strada residenziale. | optional |
-
-| 09:20 | [Place Dalida](https://www.google.com/maps/search/?api=1&query=Place%20Dalida%20Place%20Dalida%2C%20Paris) | Recupero foto e rue de l’Abreuvoir. | optional |
-
-| 09:35 | [La Maison Rose](https://www.google.com/maps/search/?api=1&query=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris) | Foto alla luce del mattino. | optional |
-
-| 09:45 | [Sacré-Cœur](https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris) | Recupero eventuale visita e panorama. | optional |
-
-| 10:15 | [Place du Tertre](https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris) | Piazza degli artisti; ritratto solo con prezzo e durata concordati. | optional |
-
-| 11:15 | [Hôtel Jardins de Montmartre](https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris) | Pranzo da asporto e recupero bagagli entro 11:40. | planned |
-
-| 12:00 | [Trasferimento Orly](https://www.google.com/maps/search/?api=1&query=Trasferimento%20Orly%20A%C3%A9roport%20Paris-Orly%2C%20France) | Metro 12 Jules Joffrin–Madeleine, metro 14 Orly. Arrivo stimato 13:15–13:30; terminal da verificare. | planned |
-
-| 16:40 | [Volo Wizz Air](https://www.google.com/maps/search/?api=1&query=Volo%20Wizz%20Air%20A%C3%A9roport%20Paris-Orly%2C%20France) | Volo di ritorno; orario riferito dall’utente. | confirmed |
-
-### Alternative meteo
-
-* Pioggia lieve: Sacro Cuore e caffè
-
-* Pioggia forte: Colazione e negozi vicini, anticipo aeroporto
-
-### Nei dintorni (facoltativi; orari e distanze da verificare)
-
-* [Square Marcel Bleustein Blanchet](https://www.google.com/maps/search/?api=1&query=Square%20Marcel%20Bleustein%20Blanchet%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris)
-
-* [Musée de Montmartre](https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris)
-
-### Gastronomia (stime)
-
-* Boulangerie Rue Ordener: colazione 12–22 € e panini 10–18 € in due
-
-## Checklist Disney
-
-Peter Pan, Pirates, Buzz, drago, galleria, Small World, parata, albero, foto, finale, LEGO. Evitare montagne russe; modulare in base alle code. Verificare spettacoli prima di scegliere ristorante e prima dell’uscita dal parco; possibile visita LEGO prima dell’ingresso se chiusura incompatibile. Non presumere diritto di rientro.
-
-## Checklist musei
-
-Orangerie: due sale Ninfee. Orsay: Notte stellata sul Rodano, Autoritratto Van Gogh, Bal au Moulin de la Galette, Papaveri, Classe di danza, Gare Saint-Lazare. Louvre: Gioconda, Nozze di Cana, Vittoria di Samotracia, Amore e Psiche, Napoleone III, Venere di Milo facoltativa. Presenza e sale da controllare.
-
-## Budget residuo
-
-Scenario essenziale per due: 7/12 45 €, 8/12 70 €, 9/12 80 €, 10/12 75 €, 11/12 95 € (inclusa stima Opéra), 12/12 25 €, Navigo 64,80 € = 454,80 €. Extra jazz 50 €, ritratto 40–100 €, souvenir e ristoranti più costosi possono superare 500 €. Non include voli, hotel, navetta e visite già pagate; verificare se restano saldi o tasse.
-
-## Prima di partire
-
-- [ ] Controllare voucher con orari Sainte-Chapelle, Orangerie, Orsay, Louvre e ingresso Disney
-- [ ] Prenotare Opéra e Jungle Palace se desiderati; nessuna disponibilità live verificata
-- [ ] Valutare Notre-Dame e jazz senza comprimere cena
-- [ ] Navigo individuale, compatibilità telefono, alternativa supporto fisico
-- [ ] Verificare navetta A01, fermata e condizioni di anticipo
-- [ ] Verificare orari LEGO, passaporto e timbri
-- [ ] Controllare meteo dal 1 dicembre e lavori trasporto
-- [ ] Check-in Wizz, terminal, deposito bagagli, documenti, biglietti offline
-
-## Emergenze e attrezzatura
-
-112 emergenze UE; 15 SAMU, 17 polizia, 18 pompieri in Francia. Scarpe impermeabili, strati caldi, guanti, poncho, power bank, calze di ricambio. Cercare bagni, farmacie e supermercati in Maps in base alla posizione; non presumere apertura.
+# Paris à deux — aggiornamento del 5 dicembre 2026
+Six jours, deux cœurs, mille souvenirs.
+## Regole del viaggio
+7–12 dicembre 2026, due persone, anniversario a Disneyland l’8. Budget residuo indicativo 400–500 € per due, senza alcolici. Hotel 131 Rue Ordener. Ritorno Orly 16:40 per Roma, poi treno per Napoli.
+Questo pacchetto sostituisce i dati di viaggio precedenti, non l’app o i dati personali già salvati. Orari e percorsi sono quelli della guida del 2 dicembre, non una verifica live.
+
+## 2026-12-07
+**Pranzo:** Aeroporto Beauvais | **Cena:** KFC Pigalle | **Merenda:** Libera
+- **12:50 — Atterraggio a Beauvais**. Pranzo in aeroporto: pollo o altro pasto veloce.
+- **15:00 — Navetta Aérobus A01**. NAVETTA. Beauvais → Paris Porte Maillot. Circa 75–100 min, traffico permettendo. Prenotata; possibilità di anticiparla da verificare.
+- **16:30+ — Porte Maillot → Hotel**. METRO 1 + 12. Metro 1 direzione Château de Vincennes → Concorde. Cambio: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 35–55 min dal terminal; hotel 131 Rue Ordener.
+- **Dopo — Villa Léandre**. PIEDI. Dall’hotel circa 10–15 min, in salita. Se è già buio, recuperabile sabato.
+- **↓ — Place Dalida**. PIEDI. Da Villa Léandre circa 3–5 min.
+- **↓ — Rue de l’Abreuvoir e Maison Rose**. PIEDI. Da Place Dalida circa 3–5 min lungo Rue de l’Abreuvoir.
+- **↓ — Place du Tertre**. PIEDI. Dalla Maison Rose circa 5–8 min.
+- **↓ — Sacré-Cœur**. PIEDI. Dalla piazza circa 3–5 min. Basilica e panorama.
+- **18:30 — Moulin de la Galette**. PIEDI. Dal Sacré-Cœur circa 10–15 min a piedi.
+- **↓ — Rue Lepic e Rue des Abbesses**. PIEDI. Dal mulino scendere lungo Rue Lepic e raggiungere Abbesses, 10–15 min.
+- **Sera — Mercatino di Montmartre**. PIEDI. Zona Place des Abbesses, se aperto. Apertura da riconfermare.
+- **19:30 — Moulin Rouge**. PIEDI. Da Place des Abbesses circa 10–15 min a piedi. Foto dall’esterno.
+- **20:00 — KFC Pigalle**. PIEDI. Dal Moulin Rouge verso Place Pigalle, circa 5–10 min. Colonel Original, patatine e bibita.
+- **22:00 — Rientro in hotel**. METRO 12. Da KFC raggiungere Pigalle. Metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 15–25 min complessivi.
+Note: Non correre per recuperare un ritardo della navetta. La passeggiata prosegue nella pagina seguente. Pioggia: basilica e cena, recuperate le stradine sabato. Muro dei Ti Amo e Fred a Montmartre esclusi.
+
+## 2026-12-08
+**Pranzo:** Panini | **Cena:** McDonald’s Disney Village | **Merenda:** Libera
+- **07:00 — Hotel → Disneyland**. METRO 12 + RER A. Jules Joffrin: metro 12 direzione Mairie d’Issy → Saint-Lazare. Seguire collegamento pedonale per Auber. RER A direzione Marne-la-Vallée–Chessy, fino al capolinea. 75–90 min complessivi. Non salire sui treni per Boissy-Saint-Léger.
+- **08:30 — Arrivo e controlli**. PIEDI. Dalla stazione Chessy all’ingresso Disneyland Park: 5–10 min.
+- **09:00 — Fantasyland**. PIEDI. Da Main Street verso il castello: Peter Pan per primo. Biancaneve, Pinocchio, Alice, Casey Jr., Pays des Contes de Fées, castello e drago.
+- **Mattina — Adventureland**. PIEDI. Da Fantasyland 5–10 min. Pirates, Adventure Isle, Cabane des Robinson, Aladdin, Plage des Pirates se accessibile.
+- **Pranzo — Panini**. Pausa breve, con eventuale spettacolo compatibile.
+- **Pomeriggio — Frontierland → Discoveryland**. PIEDI. A piedi nel parco, circa 5–15 min fra le zone. Phantom Manor, Buzz, Star Tours, Nautilus.
+- **Sera — Main Street e spettacoli**. Liberty/Discovery Arcade, albero, Let’s Sing Christmas!, parate, Disney Tales of Magic.
+- **Dopo — Disney Village**. PIEDI. Dall’uscita del parco 5–10 min a piedi. LEGO Store e passaporto LEGO, McDonald’s; chiusura store alle 23 da verificare.
+- **Tardi — Rientro in hotel**. RER A + METRO 12. RER A da Chessy verso Parigi → Auber. Collegamento a Saint-Lazare, metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. 75–90 min. Controllare ultimo RER e ultima metro prima dello spettacolo.
+Note: Orari parate e chiusure nell’app Disney. Esclusi Meet Mickey, Disneyland Railroad e PhilharMagic.
+
+## 2026-12-09
+**Pranzo:** Mercatino René Viviani | **Cena:** Peppe Pizzeria | **Merenda:** Fred: cramique al cioccolato
+- **08:15 — Hotel → Sainte-Chapelle**. METRO 4. A piedi 8 min a Simplon. Metro 4 direzione Bagneux–Lucie Aubrac → Cité. Poi 5 min a piedi verso 10 Boulevard du Palais. 35–45 min complessivi; Saint-Michel chiusa.
+- **09:30 — Sainte-Chapelle**. Prenotata; cappella inferiore e superiore.
+- **11:00 — Notre-Dame**. PIEDI. Da Sainte-Chapelle 7–10 min, lungo Boulevard du Palais e Rue de Lutèce. Ingresso gratuito, prenotazione facoltativa.
+- **11:45 — Shakespeare and Company**. PIEDI. Attraversare Petit Pont verso Rue de la Bûcherie, 3–6 min. 37 Rue de la Bûcherie.
+- **12:15 — Square René Viviani**. PIEDI. Accanto alla libreria, 1–3 min. Mercatino e pranzo verso le 12:30.
+- **13:30 — Île Saint-Louis**. PIEDI. Raggiungere Pont de l’Archevêché e Pont Saint-Louis, 10–15 min. Passeggiata sull’isola.
+- **14:00 — Aux Merveilleux de Fred**. PIEDI. Attraversare Pont Louis-Philippe verso 24 Rue du Pont Louis-Philippe, 5–10 min dall’isola. Cramique al cioccolato.
+- **14:30 — Rue François-Miron**. PIEDI. Da Fred 3–5 min a piedi.
+- **15:00 — Rue des Rosiers**. PIEDI. Da Rue François-Miron 5–10 min. Passeggiata nel Marais.
+- **16:00 — Place des Vosges**. PIEDI. Da Rue des Rosiers 8–12 min.
+- **17:00 — Hôtel de Ville**. PIEDI. Da Place des Vosges 15–20 min. Villaggio natalizio se operativo.
+- **18:15 — Imbarco Pont Neuf**. PIEDI. Da Hôtel de Ville 15–20 min fino a Square du Vert-Galant. Seguire il punto d’imbarco del biglietto.
+- **18:45 — Crociera sulla Senna**. Prenotata; fine prevista 19:45.
+- **21:00 — Peppe Pizzeria Étienne Marcel**. PIEDI. Da Pont Neuf circa 1–1,3 km / 15–20 min a piedi. 11 Rue Étienne Marcel. Prenotata, orario di riferimento 21:00.
+- **Dopo — Rientro in hotel**. METRO 4. Metro 4 da Étienne Marcel direzione Porte de Clignancourt → Simplon. Poi circa 8 min a piedi. 25–35 min complessivi. Jazz escluso.
+Note: In caso di pioggia: tenete i monumenti del mattino e accorciate la passeggiata del Marais. La stazione Saint-Michel della linea 4 è chiusa fino al 19 dicembre incluso. Cité e Simplon sono le fermate previste.
+
+## 2026-12-10
+**Pranzo:** Supermercato da individuare | **Cena:** La Crêperie Française, sede da confermare | **Merenda:** Libera, non Carette
+- **08:00 — Hotel → Orangerie**. METRO 12. Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Uscire verso Jardin des Tuileries e camminare 5–8 min. 30–40 min complessivi.
+- **09:00 — Musée de l’Orangerie**. Prenotato. Otto Ninfee, centenario Monet, archivi, altri artisti. Realtà virtuale esclusa.
+- **10:35 — Orangerie → Orsay**. PIEDI. Attraversare la Senna sulla Passerelle Léopold-Sédar-Senghor; circa 600–800 m / 10–15 min. Prevedere margine per i controlli all’ingresso.
+- **11:00 — Musée d’Orsay**. Prenotato, fino alle 13 circa. Livelli 5, 2, 0; orologio, Van Gogh e impressionisti.
+- **13:00 — Supermercato e pranzo**. Sede da scegliere lungo il tragitto; nessun ristorante prenotato.
+- **14:30 — Rue de l’Université**. PIEDI / RER C. Da Orsay 2–2,5 km / 30–35 min a piedi. Alternativa: RER C da Musée d’Orsay verso Invalides, scendere a Pont de l’Alma solo su treni che vi fermano; poi 10–15 min a piedi. Punto foto presso Avenue de la Bourdonnais. Controllare RER C sul momento.
+- **14:45 — Musée du Quai Branly**. PIEDI. Dal punto foto Rue de l’Université circa 5–10 min. Solo esterno, parete vegetale.
+- **15:00 — Champ de Mars e Torre Eiffel**. PIEDI. Da Quai Branly circa 5–15 min; passeggiare nel giardino e ai piedi della torre. Nessuna salita prevista.
+- **15:30 — Pont de Bir-Hakeim**. PIEDI. Dalla Torre Eiffel circa 1 km / 12–18 min lungo la Senna. Foto tra le colonne del ponte.
+- **15:45 — Île aux Cygnes → Statua della Libertà**. PIEDI. Scendere dal ponte sull’isola e percorrere circa 850 m / 12–15 min verso Pont de Grenelle. Tappa inserita; decidete sul posto.
+- **16:15 — Statua → Trocadéro**. PIEDI / METRO 6. Opzione semplice: attraversare Pont de Grenelle verso riva destra e risalire verso Trocadéro, 25–35 min a piedi. Alternativa: tornare a Bir-Hakeim (12–15 min), metro 6 direzione Charles de Gaulle–Étoile → Trocadéro. Totale circa 25–35 min.
+- **16:50 — Trocadéro**. Tramonto indicativo, scintillio possibile alle 17:00. Pausa libera.
+- **18:00 — Trocadéro → Arco di Trionfo**. METRO 6. Metro 6 direzione Charles de Gaulle–Étoile → capolinea. 10–20 min inclusi accessi e attesa.
+- **18:15 — Arco di Trionfo**. Solo esterno; utilizzare i passaggi pedonali autorizzati.
+- **18:30 — Champs-Élysées**. PIEDI. Scendere lungo il viale verso Rond-Point des Champs-Élysées: circa 15–25 min. Luminarie e vetrine.
+- **19:00 — Avenue Montaigne**. PIEDI. Da Rond-Point circa 5–10 min. Vetrine natalizie.
+- **19:30 — Mercatino Champs-Élysées**. PIEDI. Tornare verso il viale; posizione esatta dei chalet da verificare. Passeggiata e specialità natalizie.
+- **Sera — La Crêperie Française**. Cena prevista. Indirizzo preciso non recuperato: non è possibile indicare un percorso affidabile fino al locale.
+- **Dopo — Rientro verso hotel**. METRO 12 (se Concorde). Se finite in zona Concorde: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin; 3–5 min a piedi. Se finite altrove, verificare il percorso dalla sede del ristorante.
+Note: Se i musei richiedono più tempo, non sacrificare l’ingresso prenotato a Orsay. Il pomeriggio è flessibile. Se siete in ritardo, dal Pont de Bir-Hakeim prendete subito la metro 6 verso Trocadéro; oppure dalla Torre attraversate Pont d’Iéna. La statua resta facoltativa. Carette non è una merenda programmata. Se piove forte, mantenere i musei e valutare Le Bon Marché / Grande Épicerie come alternativa al pomeriggio.
+
+## 2026-12-11
+**Pranzo:** Mercatino Tuileries | **Cena:** Jungle Palace | **Merenda:** Lafayette Gourmet facoltativo
+- **08:00 — Hotel → Louvre**. METRO 12 + 1. Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Cambio metro 1 direzione Château de Vincennes → Palais Royal–Musée du Louvre. 35–45 min con accessi. Bo&Mie solo se lungo il percorso e con tempo.
+- **09:00 — Louvre**. Prenotato; guida separata, livelli −1, 0, 1, 2. Uscita prevista 12:15.
+- **12:15 — Mercatino delle Tuileries**. PIEDI. Dal Louvre verso Jardin des Tuileries, circa 5–15 min. Pranzo e chalet.
+- **13:30 — Bibliothèque nationale – Salle Ovale**. PIEDI. Dal mercatino verso Rue de Rivoli, Palais Royal e Rue de Richelieu: circa 15–25 min. 58 Rue de Richelieu. Visita 14:00–14:20; gratuita senza prenotazione.
+- **14:35 — Place Vendôme**. PIEDI. Dalla biblioteca circa 10–15 min. Passaggio breve, sacrificabile se in ritardo.
+- **15:00 — Opéra Garnier**. PIEDI. Da Place Vendôme circa 5–10 min a piedi. Prenotata; grande scalinata, Grand Foyer, saloni e teatro se accessibile.
+- **16:20 — Galeries Lafayette**. PIEDI. Dall’Opéra circa 5 min a piedi. Cupola, albero, terrazza se aperta.
+- **18:00 — Printemps Haussmann**. PIEDI. Da Galeries Lafayette circa 3–5 min. Vetrine e allestimenti.
+- **19:00 — Merenda e tempo libero**. Eventuale Lafayette Gourmet, shopping e luminarie.
+- **20:45 — Trasferimento Jungle Palace**. METRO 7. A piedi verso Chaussée d’Antin–La Fayette. Metro 7 direzione La Courneuve–8 Mai 1945 → Gare de l’Est. Poi 4–5 min a piedi. 15–25 min complessivi.
+- **21:30 — Jungle Palace**. Prenotato per due, 12 Rue de la Fidélité.
+- **23:30 — Rientro in hotel**. METRO 4 (o 4 + 12). Gare de l’Est: metro 4 direzione Porte de Clignancourt → Simplon; poi circa 8 min a piedi. Alternativa: scendere a Marcadet–Poissonniers, cambio metro 12 direzione Mairie d’Issy → Jules Joffrin; poi 3–5 min a piedi.
+Note: Puntate ad arrivare all’Opéra 10–15 min prima: se c’è coda in biblioteca, riducete la visita o andate direttamente all’Opéra. Calcolare 25–40 min per il rientro. Uber/Bolt diretto se preferite evitare il tragitto a piedi di notte. Controllare gli ultimi treni.
+
+## 2026-12-12
+**Pranzo:** Da asporto, supermercato vicino hotel | **Cena:** In viaggio | **Merenda:** Libera
+- **08:00 — Colazione e check-out**. Boulangerie vicino all’hotel; alle 08:45 deposito bagagli da verificare.
+- **09:00 — Villa Léandre**. PIEDI. Dall’hotel 10–15 min a piedi.
+- **09:20 — Place Dalida → Maison Rose**. PIEDI. Villa Léandre–Dalida 3–5 min; Rue de l’Abreuvoir–Maison Rose altri 3–5 min.
+- **09:45 — Sacro Cuore e Place du Tertre**. PIEDI. Maison Rose–basilica 8–12 min; basilica–piazza 3–5 min. Artisti e possibile ritratto di coppia.
+- **11:15 — Souvenir e supermercato**. PIEDI. Au Singe qui lit in zona Place du Tertre; poi rientro verso Rue Ordener, 15–25 min. Supermercato vicino all’hotel da individuare. Pranzo da asporto.
+- **11:40 — Recupero bagagli**. Non aggiungere visite lontane.
+- **12:00 — Hotel → Orly**. METRO 12 + 14. Metro 12 da Jules Joffrin direzione Mairie d’Issy → Madeleine. Cambio metro 14 direzione Aéroport d’Orly → capolinea. 75–90 min complessivi, incluso cammino e attese. Arrivo previsto 13:15–13:30.
+- **16:40 — Volo Wizz Air per Roma**. Successivo treno verso Napoli; orario e aeroporto romano da recuperare.
+Note: Controllare terminal e accesso aeroportuale del titolo di trasporto. Se piove, colazione e acquisti vicino all’hotel.
+
+## Prenotazioni
+- 2026-12-07 — Navetta Beauvais: confermata; 15:00
+- 2026-12-08 — Disneyland Park: confermata; intera giornata
+- 2026-12-09 — Sainte-Chapelle: confermata; 09:30 (orario da confrontare con biglietto)
+- 2026-12-09 — Crociera Senna: confermata; 18:45
+- 2026-12-09 — Peppe Pizzeria Étienne Marcel: confermata; 21:00 (orario da confrontare con biglietto)
+- 2026-12-10 — Orangerie: confermata; 09:00 (orario da confrontare con biglietto)
+- 2026-12-10 — Orsay: confermata; 11:00 (orario da confrontare con biglietto)
+- 2026-12-11 — Louvre: confermata; 09:00 (orario da confrontare con biglietto)
+- 2026-12-11 — Opéra Garnier: confermata; 15:00 (orario da confrontare con biglietto)
+- 2026-12-11 — Jungle Palace: confermata; 21:30
+
+## Musei
+Le guide PDF originali aggiornate sono incluse nella cartella guide. Il JSON conserva anche il testo integrale per pagina. Orangerie: tutto Monet, niente VR; Orsay: evitare ripetizioni, privilegiare orologio, Van Gogh e altri artisti; Louvre: ordine −1, 0, 1, 2, opere individuali e chiusure distinte.
+
+## Alternative e preferenze
+Lunedì: basilica e cena se piove; recuperare Montmartre sabato. Mercoledì: Conciergerie o Galerie Vivienne in alternativa al Marais, non aggiunte obbligatorie. Giovedì: Le Bon Marché e Grande Épicerie se piove forte; statua inserita ma saltarla se compromette il Trocadéro. Venerdì: ridurre Tuileries, terrazza e Place Vendôme se serve; salvaguardare Opéra. Sabato: non allontanarsi dall’hotel.
+Alternative pasti non prenotate: Bouillon Pigalle, Relais Gascon, Refuge des Fondus, Le Ruisseau; a Disney Bella Notte/Casa de Coco/Hakuna Matata; mercoledì L’As du Fallafel, Miznon, Patate; giovedì Galette Café, Francette, Entrecôte; venerdì Le Petit Vendôme, Angelina. Non sostituire i pasti scelti automaticamente.
+
+## Esclusioni
+- Jazz
+- Parc Floral
+- Maison du Danemark
+- Realtà virtuale Monet
+- Carette come merenda
+- Meet Mickey
+- Disneyland Railroad
+- Mickey’s PhilharMagic
+- Secondo parco Disney
+- Boulangerie Marinette
+- Maison Louvard
+
+## Da verificare
+- Notre-Dame ingresso gratuito facoltativo
+- Navigo settimanale e copertura aeroporti
+- Orari biglietti musei e Peppe
+- Sede Crêperie Française
+- Supermercati e Bo&Mie
+- Mercatini effettivi
+- Disney orari parate, chiusure, LEGO Store
+- Treno Roma–Napoli
+- Meteo e lavori rete
+- Coordinate e foto con licenze
+- Verifica opere e sale musei

@@ -1,1853 +1,1243 @@
 {
-  "title": "Paris à deux",
-  "timezone": "Europe/Paris",
-  "currency": "EUR",
+  "schema_version": "2.0",
+  "revision": "2026-12-05",
+  "name": "Paris à deux",
+  "subtitle": "Six jours, deux cœurs, mille souvenirs.",
   "travelers": 2,
-  "budgetTarget": {
-    "min": 400,
-    "max": 500,
-    "scope": "spese residue per due; costi già pagati esclusi, Navigo da includere se non acquistato"
+  "hotel": {
+    "name": "Hôtel Les Jardins de Montmartre",
+    "address": "131 Rue Ordener, Paris, France",
+    "stations": [
+      {
+        "name": "Jules Joffrin",
+        "line": "12",
+        "walk_min": "3–5"
+      },
+      {
+        "name": "Simplon",
+        "line": "4",
+        "walk_min": "8"
+      }
+    ]
+  },
+  "flights": {
+    "arrival": {
+      "date": "2026-12-07",
+      "time": "12:50",
+      "airport": "Beauvais"
+    },
+    "departure": {
+      "date": "2026-12-12",
+      "time": "16:40",
+      "airport": "Orly",
+      "destination": "Roma",
+      "airline": "Wizz Air",
+      "onward": "Treno verso Napoli, dettagli mancanti"
+    }
   },
   "days": [
     {
+      "id": "d1",
       "date": "2026-12-07",
-      "title": "Arrivo a Montmartre",
-      "activities": [
+      "stops": [
         {
-          "name": "Aéroport Beauvais",
-          "address": "Aéroport Paris Beauvais, Tillé",
-          "maps": "https://www.google.com/maps/search/?api=1&query=A%C3%A9roport%20Beauvais%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=A%C3%A9roport%20Beauvais%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=A%C3%A9roport%20Beauvais%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=A%C3%A9roport%20Beauvais&endaddress=A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Aéroport Beauvais Aéroport Paris Beauvais, Tillé",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-1",
-          "time": "12:50",
-          "description": "Atterraggio; controlli e bagagli.",
-          "weather": "mixed",
-          "status": "confirmed",
-          "durationMinutes": 60,
-          "timeStatus": "user_confirmed"
+          "id": "d1-s01",
+          "time_label": "12:50",
+          "title": "Atterraggio a Beauvais",
+          "transport_mode": null,
+          "details": "Pranzo in aeroporto: pollo o altro pasto veloce.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Atterraggio%20a%20Beauvais%2C%20Paris%2C%20France"
         },
         {
-          "name": "Aérobus A01",
-          "address": "Aéroport Paris Beauvais, Tillé",
-          "maps": "https://www.google.com/maps/search/?api=1&query=A%C3%A9robus%20A01%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=A%C3%A9robus%20A01%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=A%C3%A9robus%20A01%20A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=A%C3%A9robus%20A01&endaddress=A%C3%A9roport%20Paris%20Beauvais%2C%20Till%C3%A9",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Aérobus A01 Aéroport Paris Beauvais, Tillé",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-2",
-          "time": "15:00",
-          "description": "Navetta prenotata verso Porte Maillot; chiedere se possibile anticipare, non garantito.",
-          "weather": "indoor",
-          "status": "confirmed",
-          "durationMinutes": 90,
-          "timeStatus": "user_confirmed"
+          "id": "d1-s02",
+          "time_label": "15:00",
+          "title": "Navetta Aérobus A01",
+          "transport_mode": "NAVETTA",
+          "details": "Beauvais → Paris Porte Maillot. Circa 75–100 min, traffico permettendo. Prenotata; possibilità di anticiparla da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Navetta%20A%C3%A9robus%20A01%2C%20Paris%2C%20France"
         },
         {
-          "name": "Hôtel Jardins de Montmartre",
-          "address": "131 Rue Ordener, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=H%C3%B4tel%20Jardins%20de%20Montmartre&endaddress=131%20Rue%20Ordener%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Hôtel Jardins de Montmartre 131 Rue Ordener, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-3",
-          "time": "17:15",
-          "description": "Check-in; arrivo stimato 17–18, non contare sul tramonto.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d1-s03",
+          "time_label": "16:30+",
+          "title": "Porte Maillot → Hotel",
+          "transport_mode": "METRO 1 + 12",
+          "details": "Metro 1 direzione Château de Vincennes → Concorde. Cambio: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 35–55 min dal terminal; hotel 131 Rue Ordener.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Place Dalida",
-          "address": "Place Dalida, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20Dalida%20Place%20Dalida%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dalida%20Place%20Dalida%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dalida%20Place%20Dalida%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20Dalida&endaddress=Place%20Dalida%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place Dalida Place Dalida, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-4",
-          "time": "18:00",
-          "description": "Scorcio romantico verso rue de l’Abreuvoir; facoltativo.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d1-s04",
+          "time_label": "Dopo",
+          "title": "Villa Léandre",
+          "transport_mode": "PIEDI",
+          "details": "Dall’hotel circa 10–15 min, in salita. Se è già buio, recuperabile sabato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%2C%20Paris%2C%20France"
         },
         {
-          "name": "La Maison Rose",
-          "address": "2 Rue de l’Abreuvoir, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=La%20Maison%20Rose&endaddress=2%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "La Maison Rose 2 Rue de l’Abreuvoir, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-5",
-          "time": "18:15",
-          "description": "Facciata rosa e persiane verdi; foto dall’esterno.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d1-s05",
+          "time_label": "↓",
+          "title": "Place Dalida",
+          "transport_mode": "PIEDI",
+          "details": "Da Villa Léandre circa 3–5 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20Dalida%2C%20Paris%2C%20France"
         },
         {
-          "name": "Sacré-Cœur",
-          "address": "35 Rue du Chevalier de la Barre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Sacr%C3%A9-C%C5%93ur&endaddress=35%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Sacré-Cœur 35 Rue du Chevalier de la Barre, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-6",
-          "time": "18:30",
-          "description": "Basilica bianca sulla collina; mosaico e panorama, ingresso basilica gratuito.",
-          "weather": "mixed",
-          "status": "planned",
-          "durationMinutes": 35,
-          "timeStatus": "indicative"
+          "id": "d1-s06",
+          "time_label": "↓",
+          "title": "Rue de l’Abreuvoir e Maison Rose",
+          "transport_mode": "PIEDI",
+          "details": "Da Place Dalida circa 3–5 min lungo Rue de l’Abreuvoir.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Abreuvoir%20e%20Maison%20Rose%2C%20Paris%2C%20France"
         },
         {
-          "name": "Moulin de la Galette",
-          "address": "83 Rue Lepic, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Moulin%20de%20la%20Galette%2083%20Rue%20Lepic%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Moulin%20de%20la%20Galette%2083%20Rue%20Lepic%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Moulin%20de%20la%20Galette%2083%20Rue%20Lepic%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Moulin%20de%20la%20Galette&endaddress=83%20Rue%20Lepic%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Moulin de la Galette 83 Rue Lepic, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-7",
-          "time": "19:10",
-          "description": "Antico mulino legato alla storia artistica del quartiere; esterno.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d1-s07",
+          "time_label": "↓",
+          "title": "Place du Tertre",
+          "transport_mode": "PIEDI",
+          "details": "Dalla Maison Rose circa 5–8 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%2C%20Paris%2C%20France"
         },
         {
-          "name": "Alexine",
-          "address": "40 Rue Lepic, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Alexine%2040%20Rue%20Lepic%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Alexine%2040%20Rue%20Lepic%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Alexine%2040%20Rue%20Lepic%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Alexine&endaddress=40%20Rue%20Lepic%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Alexine 40 Rue Lepic, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-8",
-          "time": "19:20",
-          "description": "Boulangerie: flan, éclair, pain au chocolat; sede e orari da verificare.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d1-s08",
+          "time_label": "↓",
+          "title": "Sacré-Cœur",
+          "transport_mode": "PIEDI",
+          "details": "Dalla piazza circa 3–5 min. Basilica e panorama.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2C%20Paris%2C%20France"
         },
         {
-          "name": "Abbesses",
-          "address": "Place des Abbesses, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Abbesses%20Place%20des%20Abbesses%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Abbesses%20Place%20des%20Abbesses%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Abbesses%20Place%20des%20Abbesses%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Abbesses&endaddress=Place%20des%20Abbesses%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Abbesses Place des Abbesses, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-9",
-          "time": "19:40",
-          "description": "Quartiere vivace, ingresso metro Art Nouveau.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d1-s09",
+          "time_label": "18:30",
+          "title": "Moulin de la Galette",
+          "transport_mode": "PIEDI",
+          "details": "Dal Sacré-Cœur circa 10–15 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Moulin%20de%20la%20Galette%2C%20Paris%2C%20France"
         },
         {
-          "name": "Moulin Rouge",
-          "address": "82 Boulevard de Clichy, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Moulin%20Rouge%2082%20Boulevard%20de%20Clichy%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Moulin%20Rouge%2082%20Boulevard%20de%20Clichy%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Moulin%20Rouge%2082%20Boulevard%20de%20Clichy%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Moulin%20Rouge&endaddress=82%20Boulevard%20de%20Clichy%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Moulin Rouge 82 Boulevard de Clichy, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-10",
-          "time": "19:55",
-          "description": "Storico cabaret, fotografia esterna senza spettacolo.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d1-s10",
+          "time_label": "↓",
+          "title": "Rue Lepic e Rue des Abbesses",
+          "transport_mode": "PIEDI",
+          "details": "Dal mulino scendere lungo Rue Lepic e raggiungere Abbesses, 10–15 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20Lepic%20e%20Rue%20des%20Abbesses%2C%20Paris%2C%20France"
         },
         {
-          "name": "Bouillon Pigalle",
-          "address": "22 Boulevard de Clichy, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Bouillon%20Pigalle%2022%20Boulevard%20de%20Clichy%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Bouillon%20Pigalle%2022%20Boulevard%20de%20Clichy%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Bouillon%20Pigalle%2022%20Boulevard%20de%20Clichy%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Bouillon%20Pigalle&endaddress=22%20Boulevard%20de%20Clichy%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Bouillon Pigalle 22 Boulevard de Clichy, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d1-11",
-          "time": "20:15",
-          "description": "Cena francese accessibile; alternative sotto.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 60,
-          "timeStatus": "indicative"
+          "id": "d1-s11",
+          "time_label": "Sera",
+          "title": "Mercatino di Montmartre",
+          "transport_mode": "PIEDI",
+          "details": "Zona Place des Abbesses, se aperto. Apertura da riconfermare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20di%20Montmartre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s12",
+          "time_label": "19:30",
+          "title": "Moulin Rouge",
+          "transport_mode": "PIEDI",
+          "details": "Da Place des Abbesses circa 10–15 min a piedi. Foto dall’esterno.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Moulin%20Rouge%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s13",
+          "time_label": "20:00",
+          "title": "KFC Pigalle",
+          "transport_mode": "PIEDI",
+          "details": "Dal Moulin Rouge verso Place Pigalle, circa 5–10 min. Colonel Original, patatine e bibita.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=KFC%20Pigalle%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s14",
+          "time_label": "22:00",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 12",
+          "details": "Da KFC raggiungere Pigalle. Metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 15–25 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "A01 verso Porte Maillot (fermata effettiva sul voucher); metro 1 direzione Château de Vincennes fino a Concorde, metro 12 Mairie d’Aubervilliers fino a Jules Joffrin.",
-      "rain": {
-        "light": "Accorciare la camminata, basilica e cena",
-        "heavy": "Basilica se raggiungibile, cena al chiuso; recuperare Montmartre sabato"
-      },
-      "nearby": [
-        {
-          "name": "Villa Léandre",
-          "address": "Villa Léandre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Villa%20L%C3%A9andre&endaddress=Villa%20L%C3%A9andre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Villa Léandre Villa Léandre, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Place du Tertre",
-          "address": "Place du Tertre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20du%20Tertre&endaddress=Place%20du%20Tertre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place du Tertre Place du Tertre, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Musée de Montmartre",
-          "address": "12 Rue Cortot, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mus%C3%A9e%20de%20Montmartre&endaddress=12%20Rue%20Cortot%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Musée de Montmartre 12 Rue Cortot, Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "Non correre per recuperare un ritardo della navetta. La passeggiata prosegue nella pagina seguente.",
+        "Pioggia: basilica e cena, recuperate le stradine sabato. Muro dei Ti Amo e Fred a Montmartre esclusi."
       ],
-      "foodIdeas": [
-        "Bouillon Pigalle: 35–48 € in due; zuppa cipolle, bourguignon, crème brûlée",
-        "Le Relais Gascon: 40–65 € in due",
-        "Le Ruisseau: 30–45 € in due, hamburger"
-      ]
+      "meals": {
+        "lunch": "Aeroporto Beauvais",
+        "dinner": "KFC Pigalle",
+        "snack": "Libera"
+      }
     },
     {
+      "id": "d2",
       "date": "2026-12-08",
-      "title": "Anniversario Disney",
-      "activities": [
+      "stops": [
         {
-          "name": "Hôtel Jardins de Montmartre",
-          "address": "131 Rue Ordener, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=H%C3%B4tel%20Jardins%20de%20Montmartre&endaddress=131%20Rue%20Ordener%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Hôtel Jardins de Montmartre 131 Rue Ordener, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-1",
-          "time": "07:00",
-          "description": "Partenza per Disneyland; colazione da asporto.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d2-s01",
+          "time_label": "07:00",
+          "title": "Hotel → Disneyland",
+          "transport_mode": "METRO 12 + RER A",
+          "details": "Jules Joffrin: metro 12 direzione Mairie d’Issy → Saint-Lazare. Seguire collegamento pedonale per Auber. RER A direzione Marne-la-Vallée–Chessy, fino al capolinea. 75–90 min complessivi. Non salire sui treni per Boissy-Saint-Léger.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Disneyland Park",
-          "address": "Disneyland Park, Chessy, France",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Disneyland%20Park%20Disneyland%20Park%2C%20Chessy%2C%20France",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Disneyland%20Park%20Disneyland%20Park%2C%20Chessy%2C%20France&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Disneyland%20Park%20Disneyland%20Park%2C%20Chessy%2C%20France&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Disneyland%20Park&endaddress=Disneyland%20Park%2C%20Chessy%2C%20France",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Disneyland Park Disneyland Park, Chessy, France",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-2",
-          "time": "09:00",
-          "description": "Solo primo parco; prima visita e anniversario. Apertura da riconfermare.",
-          "weather": "mixed",
-          "status": "confirmed",
-          "durationMinutes": 720,
-          "timeStatus": "indicative"
+          "id": "d2-s02",
+          "time_label": "08:30",
+          "title": "Arrivo e controlli",
+          "transport_mode": "PIEDI",
+          "details": "Dalla stazione Chessy all’ingresso Disneyland Park: 5–10 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Arrivo%20e%20controlli%2C%20Paris%2C%20France"
         },
         {
-          "name": "Peter Pan’s Flight",
-          "address": "Peter Pan’s Flight, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Peter%20Pan%E2%80%99s%20Flight%20Peter%20Pan%E2%80%99s%20Flight%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Peter%20Pan%E2%80%99s%20Flight%20Peter%20Pan%E2%80%99s%20Flight%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Peter%20Pan%E2%80%99s%20Flight%20Peter%20Pan%E2%80%99s%20Flight%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Peter%20Pan%E2%80%99s%20Flight&endaddress=Peter%20Pan%E2%80%99s%20Flight%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Peter Pan’s Flight Peter Pan’s Flight, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-3",
-          "time": "09:10",
-          "description": "Volo fiabesco su Londra e Neverland; priorità appena aperto.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d2-s03",
+          "time_label": "09:00",
+          "title": "Fantasyland",
+          "transport_mode": "PIEDI",
+          "details": "Da Main Street verso il castello: Peter Pan per primo. Biancaneve, Pinocchio, Alice, Casey Jr., Pays des Contes de Fées, castello e drago.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Fantasyland%2C%20Paris%2C%20France"
         },
         {
-          "name": "It’s a Small World",
-          "address": "It’s a Small World, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=It%E2%80%99s%20a%20Small%20World%20It%E2%80%99s%20a%20Small%20World%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=It%E2%80%99s%20a%20Small%20World%20It%E2%80%99s%20a%20Small%20World%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=It%E2%80%99s%20a%20Small%20World%20It%E2%80%99s%20a%20Small%20World%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=It%E2%80%99s%20a%20Small%20World&endaddress=It%E2%80%99s%20a%20Small%20World%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "It’s a Small World It’s a Small World, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-4",
-          "time": "10:00",
-          "description": "Barche e personaggi dei diversi paesi.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d2-s04",
+          "time_label": "Mattina",
+          "title": "Adventureland",
+          "transport_mode": "PIEDI",
+          "details": "Da Fantasyland 5–10 min. Pirates, Adventure Isle, Cabane des Robinson, Aladdin, Plage des Pirates se accessibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Adventureland%2C%20Paris%2C%20France"
         },
         {
-          "name": "Castello della Bella Addormentata",
-          "address": "Le Château de la Belle au Bois Dormant, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Castello%20della%20Bella%20Addormentata%20Le%20Ch%C3%A2teau%20de%20la%20Belle%20au%20Bois%20Dormant%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Castello%20della%20Bella%20Addormentata%20Le%20Ch%C3%A2teau%20de%20la%20Belle%20au%20Bois%20Dormant%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Castello%20della%20Bella%20Addormentata%20Le%20Ch%C3%A2teau%20de%20la%20Belle%20au%20Bois%20Dormant%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Castello%20della%20Bella%20Addormentata&endaddress=Le%20Ch%C3%A2teau%20de%20la%20Belle%20au%20Bois%20Dormant%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Castello della Bella Addormentata Le Château de la Belle au Bois Dormant, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-5",
-          "time": "10:40",
-          "description": "Galleria con arazzi e vetrate; drago animatronico sotto il castello.",
-          "weather": "mixed",
-          "status": "planned",
-          "durationMinutes": 40,
-          "timeStatus": "indicative"
+          "id": "d2-s05",
+          "time_label": "Pranzo",
+          "title": "Panini",
+          "transport_mode": null,
+          "details": "Pausa breve, con eventuale spettacolo compatibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Panini%2C%20Paris%2C%20France"
         },
         {
-          "name": "Pirates of the Caribbean",
-          "address": "Pirates of the Caribbean, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Pirates%20of%20the%20Caribbean%20Pirates%20of%20the%20Caribbean%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Pirates%20of%20the%20Caribbean%20Pirates%20of%20the%20Caribbean%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Pirates%20of%20the%20Caribbean%20Pirates%20of%20the%20Caribbean%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Pirates%20of%20the%20Caribbean&endaddress=Pirates%20of%20the%20Caribbean%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Pirates of the Caribbean Pirates of the Caribbean, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-6",
-          "time": "11:30",
-          "description": "Barca tra pirati e scenografie; piccole discese.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d2-s06",
+          "time_label": "Pomeriggio",
+          "title": "Frontierland → Discoveryland",
+          "transport_mode": "PIEDI",
+          "details": "A piedi nel parco, circa 5–15 min fra le zone. Phantom Manor, Buzz, Star Tours, Nautilus.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Pizzeria Bella Notte",
-          "address": "Pizzeria Bella Notte, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Pizzeria%20Bella%20Notte%20Pizzeria%20Bella%20Notte%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Pizzeria%20Bella%20Notte%20Pizzeria%20Bella%20Notte%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Pizzeria%20Bella%20Notte%20Pizzeria%20Bella%20Notte%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Pizzeria%20Bella%20Notte&endaddress=Pizzeria%20Bella%20Notte%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Pizzeria Bella Notte Pizzeria Bella Notte, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-7",
-          "time": "12:30",
-          "description": "Pranzo a tema Lilli e il Vagabondo; alternativa Casa de Coco.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d2-s07",
+          "time_label": "Sera",
+          "title": "Main Street e spettacoli",
+          "transport_mode": null,
+          "details": "Liberty/Discovery Arcade, albero, Let’s Sing Christmas!, parate, Disney Tales of Magic.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Main%20Street%20e%20spettacoli%2C%20Paris%2C%20France"
         },
         {
-          "name": "Phantom Manor",
-          "address": "Phantom Manor, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Phantom%20Manor%20Phantom%20Manor%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Phantom%20Manor%20Phantom%20Manor%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Phantom%20Manor%20Phantom%20Manor%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Phantom%20Manor&endaddress=Phantom%20Manor%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Phantom Manor Phantom Manor, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-8",
-          "time": "13:30",
-          "description": "Dimora gotica, movimento tranquillo ma atmosfera inquietante.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 40,
-          "timeStatus": "indicative"
+          "id": "d2-s08",
+          "time_label": "Dopo",
+          "title": "Disney Village",
+          "transport_mode": "PIEDI",
+          "details": "Dall’uscita del parco 5–10 min a piedi. LEGO Store e passaporto LEGO, McDonald’s; chiusura store alle 23 da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Disney%20Village%2C%20Paris%2C%20France"
         },
         {
-          "name": "Buzz Lightyear Laser Blast",
-          "address": "Buzz Lightyear Laser Blast, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Buzz%20Lightyear%20Laser%20Blast%20Buzz%20Lightyear%20Laser%20Blast%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Buzz%20Lightyear%20Laser%20Blast%20Buzz%20Lightyear%20Laser%20Blast%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Buzz%20Lightyear%20Laser%20Blast%20Buzz%20Lightyear%20Laser%20Blast%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Buzz%20Lightyear%20Laser%20Blast&endaddress=Buzz%20Lightyear%20Laser%20Blast%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Buzz Lightyear Laser Blast Buzz Lightyear Laser Blast, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-9",
-          "time": "15:00",
-          "description": "Sfida di coppia a bersagli laser.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
-        },
-        {
-          "name": "Main Street USA",
-          "address": "Main Street USA, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Main%20Street%20USA%20Main%20Street%20USA%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Main%20Street%20USA%20Main%20Street%20USA%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Main%20Street%20USA%20Main%20Street%20USA%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Main%20Street%20USA&endaddress=Main%20Street%20USA%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Main Street USA Main Street USA, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-10",
-          "time": "16:00",
-          "description": "Merenda, negozi, albero, fotografie. Parata secondo app ufficiale, non questo orario fisso.",
-          "weather": "mixed",
-          "status": "planned",
-          "durationMinutes": 60,
-          "timeStatus": "indicative"
-        },
-        {
-          "name": "Spettacolo finale Disney",
-          "address": "Central Plaza, Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Spettacolo%20finale%20Disney%20Central%20Plaza%2C%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Spettacolo%20finale%20Disney%20Central%20Plaza%2C%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Spettacolo%20finale%20Disney%20Central%20Plaza%2C%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Spettacolo%20finale%20Disney&endaddress=Central%20Plaza%2C%20Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Spettacolo finale Disney Central Plaza, Disneyland Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-11",
-          "time": "20:15",
-          "description": "Posizionarsi prima dello spettacolo; orario indicativo, verificare programma.",
-          "weather": "outdoor",
-          "status": "planned",
-          "durationMinutes": 60,
-          "timeStatus": "indicative"
-        },
-        {
-          "name": "LEGO Store",
-          "address": "LEGO Store Disney Village, Chessy",
-          "maps": "https://www.google.com/maps/search/?api=1&query=LEGO%20Store%20LEGO%20Store%20Disney%20Village%2C%20Chessy",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=LEGO%20Store%20LEGO%20Store%20Disney%20Village%2C%20Chessy&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=LEGO%20Store%20LEGO%20Store%20Disney%20Village%2C%20Chessy&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=LEGO%20Store&endaddress=LEGO%20Store%20Disney%20Village%2C%20Chessy",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "LEGO Store LEGO Store Disney Village, Chessy",
-            "url": null,
-            "license": null
-          },
-          "id": "d2-12",
-          "time": "21:30",
-          "description": "Passaporto e timbro; chiedere eventuale timbro natalizio. Verificare chiusura prima di entrare al parco.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d2-s09",
+          "time_label": "Tardi",
+          "title": "Rientro in hotel",
+          "transport_mode": "RER A + METRO 12",
+          "details": "RER A da Chessy verso Parigi → Auber. Collegamento a Saint-Lazare, metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. 75–90 min. Controllare ultimo RER e ultima metro prima dello spettacolo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "Metro 12 Mairie d’Issy fino a Saint-Lazare, collegamento pedonale Auber, RER A direzione Marne-la-Vallée–Chessy; ritorno inverso, verificare ultimo treno e ramo corretto.",
-      "rain": {
-        "light": "Attrazioni interne e parata se attiva",
-        "heavy": "Peter Pan, Pirates, Buzz, galleria, drago, spettacoli interni se attivi; parata/finale non garantiti"
-      },
-      "nearby": [
-        {
-          "name": "Le Passage Enchanté d’Aladdin",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Le%20Passage%20Enchant%C3%A9%20d%E2%80%99Aladdin%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Le%20Passage%20Enchant%C3%A9%20d%E2%80%99Aladdin%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Le%20Passage%20Enchant%C3%A9%20d%E2%80%99Aladdin%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Le%20Passage%20Enchant%C3%A9%20d%E2%80%99Aladdin&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Le Passage Enchanté d’Aladdin Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Le Pays des Contes de Fées",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Le%20Pays%20des%20Contes%20de%20F%C3%A9es%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Le%20Pays%20des%20Contes%20de%20F%C3%A9es%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Le%20Pays%20des%20Contes%20de%20F%C3%A9es%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Le%20Pays%20des%20Contes%20de%20F%C3%A9es&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Le Pays des Contes de Fées Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Alice’s Curious Labyrinth",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Alice%E2%80%99s%20Curious%20Labyrinth%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Alice%E2%80%99s%20Curious%20Labyrinth%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Alice%E2%80%99s%20Curious%20Labyrinth%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Alice%E2%80%99s%20Curious%20Labyrinth&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Alice’s Curious Labyrinth Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Les Voyages de Pinocchio",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Les%20Voyages%20de%20Pinocchio%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Les%20Voyages%20de%20Pinocchio%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Les%20Voyages%20de%20Pinocchio%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Les%20Voyages%20de%20Pinocchio&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Les Voyages de Pinocchio Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Blanche-Neige",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Blanche-Neige%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Blanche-Neige%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Blanche-Neige%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Blanche-Neige&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Blanche-Neige Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Thunder Mesa Riverboat",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Thunder%20Mesa%20Riverboat%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Thunder%20Mesa%20Riverboat%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Thunder%20Mesa%20Riverboat%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Thunder%20Mesa%20Riverboat&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Thunder Mesa Riverboat Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "La Cabane des Robinson",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=La%20Cabane%20des%20Robinson%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=La%20Cabane%20des%20Robinson%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=La%20Cabane%20des%20Robinson%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=La%20Cabane%20des%20Robinson&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "La Cabane des Robinson Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Rhythms of the Pride Lands",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Rhythms%20of%20the%20Pride%20Lands%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Rhythms%20of%20the%20Pride%20Lands%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Rhythms%20of%20the%20Pride%20Lands%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Rhythms%20of%20the%20Pride%20Lands&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Rhythms of the Pride Lands Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Let’s Sing Christmas",
-          "address": "Disneyland Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Let%E2%80%99s%20Sing%20Christmas%20Disneyland%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Let%E2%80%99s%20Sing%20Christmas%20Disneyland%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Let%E2%80%99s%20Sing%20Christmas%20Disneyland%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Let%E2%80%99s%20Sing%20Christmas&endaddress=Disneyland%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Let’s Sing Christmas Disneyland Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "Orari parate e chiusure nell’app Disney. Esclusi Meet Mickey, Disneyland Railroad e PhilharMagic."
       ],
-      "foodIdeas": [
-        "Bella Notte, Casa de Coco, Hakuna Matata: 12–22 € a persona",
-        "Victoria’s Home-Style: 8–15 € a persona, merenda",
-        "Captain Jack’s: 45–65 € a persona, extra con prenotazione"
-      ]
+      "meals": {
+        "lunch": "Panini",
+        "dinner": "McDonald’s Disney Village",
+        "snack": "Libera"
+      }
     },
     {
+      "id": "d3",
       "date": "2026-12-09",
-      "title": "Parigi medievale e Senna",
-      "activities": [
+      "stops": [
         {
-          "name": "Sainte-Chapelle",
-          "address": "10 Boulevard du Palais, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Sainte-Chapelle%2010%20Boulevard%20du%20Palais%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Sainte-Chapelle%2010%20Boulevard%20du%20Palais%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Sainte-Chapelle%2010%20Boulevard%20du%20Palais%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Sainte-Chapelle&endaddress=10%20Boulevard%20du%20Palais%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Sainte-Chapelle 10 Boulevard du Palais, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-1",
-          "time": "09:30",
-          "description": "Cappella gotica di Luigi IX; vetrate e rosone. Arrivare 30 min prima.",
-          "weather": "indoor",
-          "status": "booked_time_unknown",
-          "durationMinutes": 60,
-          "timeStatus": "indicative"
+          "id": "d3-s01",
+          "time_label": "08:15",
+          "title": "Hotel → Sainte-Chapelle",
+          "transport_mode": "METRO 4",
+          "details": "A piedi 8 min a Simplon. Metro 4 direzione Bagneux–Lucie Aubrac → Cité. Poi 5 min a piedi verso 10 Boulevard du Palais. 35–45 min complessivi; Saint-Michel chiusa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Notre-Dame",
-          "address": "6 Parvis Notre-Dame, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Notre-Dame%206%20Parvis%20Notre-Dame%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Notre-Dame%206%20Parvis%20Notre-Dame%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Notre-Dame%206%20Parvis%20Notre-Dame%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Notre-Dame&endaddress=6%20Parvis%20Notre-Dame%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Notre-Dame 6 Parvis Notre-Dame, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-2",
-          "time": "11:00",
-          "description": "Cattedrale gotica; visita interna gratuita, prenotazione gratuita facoltativa da verificare.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 50,
-          "timeStatus": "indicative"
+          "id": "d3-s02",
+          "time_label": "09:30",
+          "title": "Sainte-Chapelle",
+          "transport_mode": null,
+          "details": "Prenotata; cappella inferiore e superiore.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sainte-Chapelle%2C%20Paris%2C%20France"
         },
         {
-          "name": "Mercatino Notre-Dame",
-          "address": "Square René Viviani, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mercatino%20Notre-Dame%20Square%20Ren%C3%A9%20Viviani%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Notre-Dame%20Square%20Ren%C3%A9%20Viviani%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Notre-Dame%20Square%20Ren%C3%A9%20Viviani%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mercatino%20Notre-Dame&endaddress=Square%20Ren%C3%A9%20Viviani%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Mercatino Notre-Dame Square René Viviani, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-3",
-          "time": "12:00",
-          "description": "Artigianato e gastronomia natalizia; date specifiche da verificare.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d3-s03",
+          "time_label": "11:00",
+          "title": "Notre-Dame",
+          "transport_mode": "PIEDI",
+          "details": "Da Sainte-Chapelle 7–10 min, lungo Boulevard du Palais e Rue de Lutèce. Ingresso gratuito, prenotazione facoltativa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Notre-Dame%2C%20Paris%2C%20France"
         },
         {
-          "name": "Pranzo",
-          "address": "Quartier Latin, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Pranzo%20Quartier%20Latin%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Pranzo%20Quartier%20Latin%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Pranzo%20Quartier%20Latin%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Pranzo&endaddress=Quartier%20Latin%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Pranzo Quartier Latin, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-4",
-          "time": "12:30",
-          "description": "Mercatino oppure pranzo al chiuso; falafel nel Marais se si anticipa la passeggiata.",
-          "weather": "mixed",
-          "status": "optional",
-          "durationMinutes": 60,
-          "timeStatus": "indicative"
+          "id": "d3-s04",
+          "time_label": "11:45",
+          "title": "Shakespeare and Company",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare Petit Pont verso Rue de la Bûcherie, 3–6 min. 37 Rue de la Bûcherie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Shakespeare%20and%20Company%2C%20Paris%2C%20France"
         },
         {
-          "name": "Île Saint-Louis",
-          "address": "Rue Saint-Louis en l’Île, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=%C3%8Ele%20Saint-Louis%20Rue%20Saint-Louis%20en%20l%E2%80%99%C3%8Ele%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=%C3%8Ele%20Saint-Louis%20Rue%20Saint-Louis%20en%20l%E2%80%99%C3%8Ele%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=%C3%8Ele%20Saint-Louis%20Rue%20Saint-Louis%20en%20l%E2%80%99%C3%8Ele%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=%C3%8Ele%20Saint-Louis&endaddress=Rue%20Saint-Louis%20en%20l%E2%80%99%C3%8Ele%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Île Saint-Louis Rue Saint-Louis en l’Île, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-5",
-          "time": "13:30",
-          "description": "Botteghe e scorci della Senna.",
-          "weather": "outdoor",
-          "status": "planned",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d3-s05",
+          "time_label": "12:15",
+          "title": "Square René Viviani",
+          "transport_mode": "PIEDI",
+          "details": "Accanto alla libreria, 1–3 min. Mercatino e pranzo verso le 12:30.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Square%20Ren%C3%A9%20Viviani%2C%20Paris%2C%20France"
         },
         {
-          "name": "Aux Merveilleux de Fred",
-          "address": "24 Rue du Pont Louis-Philippe, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Aux%20Merveilleux%20de%20Fred%2024%20Rue%20du%20Pont%20Louis-Philippe%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Aux%20Merveilleux%20de%20Fred%2024%20Rue%20du%20Pont%20Louis-Philippe%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Aux%20Merveilleux%20de%20Fred%2024%20Rue%20du%20Pont%20Louis-Philippe%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Aux%20Merveilleux%20de%20Fred&endaddress=24%20Rue%20du%20Pont%20Louis-Philippe%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Aux Merveilleux de Fred 24 Rue du Pont Louis-Philippe, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-6",
-          "time": "14:00",
-          "description": "Cramique al cioccolato e mini merveilleux; sede da riconfermare.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 20,
-          "timeStatus": "indicative"
+          "id": "d3-s06",
+          "time_label": "13:30",
+          "title": "Île Saint-Louis",
+          "transport_mode": "PIEDI",
+          "details": "Raggiungere Pont de l’Archevêché e Pont Saint-Louis, 10–15 min. Passeggiata sull’isola.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=%C3%8Ele%20Saint-Louis%2C%20Paris%2C%20France"
         },
         {
-          "name": "Rue François-Miron",
-          "address": "11 Rue François-Miron, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Rue%20Fran%C3%A7ois-Miron%2011%20Rue%20Fran%C3%A7ois-Miron%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Rue%20Fran%C3%A7ois-Miron%2011%20Rue%20Fran%C3%A7ois-Miron%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Rue%20Fran%C3%A7ois-Miron%2011%20Rue%20Fran%C3%A7ois-Miron%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Rue%20Fran%C3%A7ois-Miron&endaddress=11%20Rue%20Fran%C3%A7ois-Miron%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Rue François-Miron 11 Rue François-Miron, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-7",
-          "time": "14:30",
-          "description": "Case a graticcio ai civici 11 e 13.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d3-s07",
+          "time_label": "14:00",
+          "title": "Aux Merveilleux de Fred",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare Pont Louis-Philippe verso 24 Rue du Pont Louis-Philippe, 5–10 min dall’isola. Cramique al cioccolato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Aux%20Merveilleux%20de%20Fred%2C%20Paris%2C%20France"
         },
         {
-          "name": "Rue des Rosiers",
-          "address": "Rue des Rosiers, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Rue%20des%20Rosiers%20Rue%20des%20Rosiers%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Rue%20des%20Rosiers%20Rue%20des%20Rosiers%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Rue%20des%20Rosiers%20Rue%20des%20Rosiers%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Rue%20des%20Rosiers&endaddress=Rue%20des%20Rosiers%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Rue des Rosiers Rue des Rosiers, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-8",
-          "time": "15:00",
-          "description": "Quartiere ebraico, falafel e boutique.",
-          "weather": "mixed",
-          "status": "planned",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d3-s08",
+          "time_label": "14:30",
+          "title": "Rue François-Miron",
+          "transport_mode": "PIEDI",
+          "details": "Da Fred 3–5 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20Fran%C3%A7ois-Miron%2C%20Paris%2C%20France"
         },
         {
-          "name": "Place des Vosges",
-          "address": "Place des Vosges, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20des%20Vosges%20Place%20des%20Vosges%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20des%20Vosges%20Place%20des%20Vosges%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20des%20Vosges%20Place%20des%20Vosges%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20des%20Vosges&endaddress=Place%20des%20Vosges%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place des Vosges Place des Vosges, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-9",
-          "time": "16:00",
-          "description": "Piazza seicentesca con portici riparati.",
-          "weather": "mixed",
-          "status": "optional",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d3-s09",
+          "time_label": "15:00",
+          "title": "Rue des Rosiers",
+          "transport_mode": "PIEDI",
+          "details": "Da Rue François-Miron 5–10 min. Passeggiata nel Marais.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20des%20Rosiers%2C%20Paris%2C%20France"
         },
         {
-          "name": "Hôtel de Ville",
-          "address": "Place de l’Hôtel de Ville, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20de%20Ville%20Place%20de%20l%E2%80%99H%C3%B4tel%20de%20Ville%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20de%20Ville%20Place%20de%20l%E2%80%99H%C3%B4tel%20de%20Ville%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20de%20Ville%20Place%20de%20l%E2%80%99H%C3%B4tel%20de%20Ville%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=H%C3%B4tel%20de%20Ville&endaddress=Place%20de%20l%E2%80%99H%C3%B4tel%20de%20Ville%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Hôtel de Ville Place de l’Hôtel de Ville, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-10",
-          "time": "17:00",
-          "description": "Municipio monumentale; decorazioni da verificare.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d3-s10",
+          "time_label": "16:00",
+          "title": "Place des Vosges",
+          "transport_mode": "PIEDI",
+          "details": "Da Rue des Rosiers 8–12 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20des%20Vosges%2C%20Paris%2C%20France"
         },
         {
-          "name": "Crociera Pont Neuf",
-          "address": "Square du Vert-Galant, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Crociera%20Pont%20Neuf%20Square%20du%20Vert-Galant%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Crociera%20Pont%20Neuf%20Square%20du%20Vert-Galant%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Crociera%20Pont%20Neuf%20Square%20du%20Vert-Galant%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Crociera%20Pont%20Neuf&endaddress=Square%20du%20Vert-Galant%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Crociera Pont Neuf Square du Vert-Galant, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-11",
-          "time": "18:15",
-          "description": "Presentarsi all’imbarco; partenza confermata 18:45. Rientro stimato 19:45.",
-          "weather": "mixed",
-          "status": "confirmed",
-          "durationMinutes": 90,
-          "timeStatus": "user_confirmed"
+          "id": "d3-s11",
+          "time_label": "17:00",
+          "title": "Hôtel de Ville",
+          "transport_mode": "PIEDI",
+          "details": "Da Place des Vosges 15–20 min. Villaggio natalizio se operativo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20de%20Ville%2C%20Paris%2C%20France"
         },
         {
-          "name": "Cena e jazz",
-          "address": "Rue des Lombards, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Cena%20e%20jazz%20Rue%20des%20Lombards%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Cena%20e%20jazz%20Rue%20des%20Lombards%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Cena%20e%20jazz%20Rue%20des%20Lombards%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Cena%20e%20jazz&endaddress=Rue%20des%20Lombards%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Cena e jazz Rue des Lombards, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d3-12",
-          "time": "20:00",
-          "description": "Cena con calma, jazz seduti se compatibile. Sunside o Caveau de la Huchette; programma da verificare.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 120,
-          "timeStatus": "indicative"
+          "id": "d3-s12",
+          "time_label": "18:15",
+          "title": "Imbarco Pont Neuf",
+          "transport_mode": "PIEDI",
+          "details": "Da Hôtel de Ville 15–20 min fino a Square du Vert-Galant. Seguire il punto d’imbarco del biglietto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Imbarco%20Pont%20Neuf%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s13",
+          "time_label": "18:45",
+          "title": "Crociera sulla Senna",
+          "transport_mode": null,
+          "details": "Prenotata; fine prevista 19:45.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Crociera%20sulla%20Senna%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s14",
+          "time_label": "21:00",
+          "title": "Peppe Pizzeria Étienne Marcel",
+          "transport_mode": "PIEDI",
+          "details": "Da Pont Neuf circa 1–1,3 km / 15–20 min a piedi. 11 Rue Étienne Marcel. Prenotata, orario di riferimento 21:00.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Peppe%20Pizzeria%20%C3%89tienne%20Marcel%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s15",
+          "time_label": "Dopo",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 4",
+          "details": "Metro 4 da Étienne Marcel direzione Porte de Clignancourt → Simplon. Poi circa 8 min a piedi. 25–35 min complessivi. Jazz escluso.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "Metro 12 Mairie d’Issy fino a Concorde, metro 1 Château de Vincennes fino a Châtelet, poi a piedi. Rientro da Châtelet via Concorde.",
-      "rain": {
-        "light": "Portici Marais, pause al caldo",
-        "heavy": "Sainte-Chapelle, Notre-Dame, Conciergerie o Maison de Victor Hugo (verificare), crociera se operativa e coperta"
-      },
-      "nearby": [
-        {
-          "name": "Conciergerie",
-          "address": "2 Boulevard du Palais, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Conciergerie%202%20Boulevard%20du%20Palais%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Conciergerie%202%20Boulevard%20du%20Palais%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Conciergerie%202%20Boulevard%20du%20Palais%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Conciergerie&endaddress=2%20Boulevard%20du%20Palais%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Conciergerie 2 Boulevard du Palais, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Place Dauphine",
-          "address": "Place Dauphine, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20Dauphine%20Place%20Dauphine%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dauphine%20Place%20Dauphine%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dauphine%20Place%20Dauphine%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20Dauphine&endaddress=Place%20Dauphine%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place Dauphine Place Dauphine, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Shakespeare and Company",
-          "address": "37 Rue de la Bûcherie, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Shakespeare%20and%20Company%2037%20Rue%20de%20la%20B%C3%BBcherie%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Shakespeare%20and%20Company%2037%20Rue%20de%20la%20B%C3%BBcherie%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Shakespeare%20and%20Company%2037%20Rue%20de%20la%20B%C3%BBcherie%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Shakespeare%20and%20Company&endaddress=37%20Rue%20de%20la%20B%C3%BBcherie%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Shakespeare and Company 37 Rue de la Bûcherie, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Maison de Victor Hugo",
-          "address": "6 Place des Vosges, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Maison%20de%20Victor%20Hugo%206%20Place%20des%20Vosges%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Maison%20de%20Victor%20Hugo%206%20Place%20des%20Vosges%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Maison%20de%20Victor%20Hugo%206%20Place%20des%20Vosges%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Maison%20de%20Victor%20Hugo&endaddress=6%20Place%20des%20Vosges%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Maison de Victor Hugo 6 Place des Vosges, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Galerie Vivienne",
-          "address": "4 Rue des Petits Champs, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Galerie%20Vivienne&endaddress=4%20Rue%20des%20Petits%20Champs%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Galerie Vivienne 4 Rue des Petits Champs, Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "In caso di pioggia: tenete i monumenti del mattino e accorciate la passeggiata del Marais.",
+        "La stazione Saint-Michel della linea 4 è chiusa fino al 19 dicembre incluso. Cité e Simplon sono le fermate previste."
       ],
-      "foodIdeas": [
-        "Mercatino: 20–36 € in due",
-        "L’As du Fallafel o Miznon: 20–44 € in due",
-        "Fred: 6–12 € in due",
-        "Cena zona Pont Neuf/Lombards: 30–50 €; jazz extra 28–65 €"
-      ]
+      "meals": {
+        "lunch": "Mercatino René Viviani",
+        "dinner": "Peppe Pizzeria",
+        "snack": "Fred: cramique al cioccolato"
+      }
     },
     {
+      "id": "d4",
       "date": "2026-12-10",
-      "title": "Monet e Torre Eiffel",
-      "activities": [
+      "stops": [
         {
-          "name": "Musée de l’Orangerie",
-          "address": "Jardin des Tuileries, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%20Jardin%20des%20Tuileries%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%20Jardin%20des%20Tuileries%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%20Jardin%20des%20Tuileries%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mus%C3%A9e%20de%20l%E2%80%99Orangerie&endaddress=Jardin%20des%20Tuileries%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Musée de l’Orangerie Jardin des Tuileries, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-1",
-          "time": "09:00",
-          "description": "Ninfee di Monet nelle due sale ovali; priorità della coppia.",
-          "weather": "indoor",
-          "status": "booked_time_unknown",
-          "durationMinutes": 75,
-          "timeStatus": "indicative"
+          "id": "d4-s01",
+          "time_label": "08:00",
+          "title": "Hotel → Orangerie",
+          "transport_mode": "METRO 12",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Uscire verso Jardin des Tuileries e camminare 5–8 min. 30–40 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Musée d’Orsay",
-          "address": "1 Rue de la Légion d’Honneur, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%E2%80%99Orsay%201%20Rue%20de%20la%20L%C3%A9gion%20d%E2%80%99Honneur%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20d%E2%80%99Orsay%201%20Rue%20de%20la%20L%C3%A9gion%20d%E2%80%99Honneur%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20d%E2%80%99Orsay%201%20Rue%20de%20la%20L%C3%A9gion%20d%E2%80%99Honneur%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mus%C3%A9e%20d%E2%80%99Orsay&endaddress=1%20Rue%20de%20la%20L%C3%A9gion%20d%E2%80%99Honneur%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Musée d’Orsay 1 Rue de la Légion d’Honneur, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-2",
-          "time": "11:00",
-          "description": "Ex stazione, impressionismo; grande orologio. Opere esposte da verificare.",
-          "weather": "indoor",
-          "status": "booked_time_unknown",
-          "durationMinutes": 120,
-          "timeStatus": "indicative"
+          "id": "d4-s02",
+          "time_label": "09:00",
+          "title": "Musée de l’Orangerie",
+          "transport_mode": null,
+          "details": "Prenotato. Otto Ninfee, centenario Monet, archivi, altri artisti. Realtà virtuale esclusa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%2C%20Paris%2C%20France"
         },
         {
-          "name": "Galette Café",
-          "address": "2 Rue de l’Université, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Galette%20Caf%C3%A9%202%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Galette%20Caf%C3%A9%202%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Galette%20Caf%C3%A9%202%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Galette%20Caf%C3%A9&endaddress=2%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Galette Café 2 Rue de l’Université, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-3",
-          "time": "13:00",
-          "description": "Galette bretone; indirizzo e menu da verificare. Alternative Café Campana e ristorante Orsay.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 65,
-          "timeStatus": "indicative"
+          "id": "d4-s03",
+          "time_label": "10:35",
+          "title": "Orangerie → Orsay",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare la Senna sulla Passerelle Léopold-Sédar-Senghor; circa 600–800 m / 10–15 min. Prevedere margine per i controlli all’ingresso.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Rue de l’Université",
-          "address": "223 Rue de l’Université, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Universit%C3%A9%20223%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Rue%20de%20l%E2%80%99Universit%C3%A9%20223%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Rue%20de%20l%E2%80%99Universit%C3%A9%20223%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Rue%20de%20l%E2%80%99Universit%C3%A9&endaddress=223%20Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Rue de l’Université 223 Rue de l’Université, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-4",
-          "time": "14:45",
-          "description": "Scorcio fotografico della Torre Eiffel.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d4-s04",
+          "time_label": "11:00",
+          "title": "Musée d’Orsay",
+          "transport_mode": null,
+          "details": "Prenotato, fino alle 13 circa. Livelli 5, 2, 0; orologio, Van Gogh e impressionisti.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%E2%80%99Orsay%2C%20Paris%2C%20France"
         },
         {
-          "name": "Champ de Mars",
-          "address": "Champ de Mars, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Champ%20de%20Mars%20Champ%20de%20Mars%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Champ%20de%20Mars%20Champ%20de%20Mars%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Champ%20de%20Mars%20Champ%20de%20Mars%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Champ%20de%20Mars&endaddress=Champ%20de%20Mars%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Champ de Mars Champ de Mars, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-5",
-          "time": "15:15",
-          "description": "Vista esterna della torre; nessuna salita.",
-          "weather": "outdoor",
-          "status": "planned",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d4-s05",
+          "time_label": "13:00",
+          "title": "Supermercato e pranzo",
+          "transport_mode": null,
+          "details": "Sede da scegliere lungo il tragitto; nessun ristorante prenotato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Supermercato%20e%20pranzo%2C%20Paris%2C%20France"
         },
         {
-          "name": "Trocadéro",
-          "address": "Place du Trocadéro, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Trocad%C3%A9ro%20Place%20du%20Trocad%C3%A9ro%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Trocad%C3%A9ro%20Place%20du%20Trocad%C3%A9ro%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Trocad%C3%A9ro%20Place%20du%20Trocad%C3%A9ro%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Trocad%C3%A9ro&endaddress=Place%20du%20Trocad%C3%A9ro%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Trocadéro Place du Trocadéro, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-6",
-          "time": "16:00",
-          "description": "Attraversare Pont d’Iéna se accessibile; tramonto e scintillio delle 17 o 18 se attivo.",
-          "weather": "outdoor",
-          "status": "planned",
-          "durationMinutes": 75,
-          "timeStatus": "indicative"
+          "id": "d4-s06",
+          "time_label": "14:30",
+          "title": "Rue de l’Université",
+          "transport_mode": "PIEDI / RER C",
+          "details": "Da Orsay 2–2,5 km / 30–35 min a piedi. Alternativa: RER C da Musée d’Orsay verso Invalides, scendere a Pont de l’Alma solo su treni che vi fermano; poi 10–15 min a piedi. Punto foto presso Avenue de la Bourdonnais. Controllare RER C sul momento.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris%2C%20France"
         },
         {
-          "name": "Avenue Montaigne",
-          "address": "30 Avenue Montaigne, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Avenue%20Montaigne%2030%20Avenue%20Montaigne%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Avenue%20Montaigne%2030%20Avenue%20Montaigne%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Avenue%20Montaigne%2030%20Avenue%20Montaigne%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Avenue%20Montaigne&endaddress=30%20Avenue%20Montaigne%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Avenue Montaigne 30 Avenue Montaigne, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-7",
-          "time": "18:00",
-          "description": "Vetrine Dior e Plaza Athénée; luminarie.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 40,
-          "timeStatus": "indicative"
+          "id": "d4-s07",
+          "time_label": "14:45",
+          "title": "Musée du Quai Branly",
+          "transport_mode": "PIEDI",
+          "details": "Dal punto foto Rue de l’Université circa 5–10 min. Solo esterno, parete vegetale.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Quai%20Branly%2C%20Paris%2C%20France"
         },
         {
-          "name": "Mercatino Champs-Élysées",
-          "address": "Rond-point des Champs-Élysées, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mercatino%20Champs-%C3%89lys%C3%A9es%20Rond-point%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Champs-%C3%89lys%C3%A9es%20Rond-point%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Champs-%C3%89lys%C3%A9es%20Rond-point%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mercatino%20Champs-%C3%89lys%C3%A9es&endaddress=Rond-point%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Mercatino Champs-Élysées Rond-point des Champs-Élysées, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-8",
-          "time": "18:45",
-          "description": "Mercatino confermato dal Comune; cena street food o bistrot.",
-          "weather": "outdoor",
-          "status": "planned",
-          "durationMinutes": 90,
-          "timeStatus": "indicative"
+          "id": "d4-s08",
+          "time_label": "15:00",
+          "title": "Champ de Mars e Torre Eiffel",
+          "transport_mode": "PIEDI",
+          "details": "Da Quai Branly circa 5–15 min; passeggiare nel giardino e ai piedi della torre. Nessuna salita prevista.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Champ%20de%20Mars%20e%20Torre%20Eiffel%2C%20Paris%2C%20France"
         },
         {
-          "name": "Arc de Triomphe",
-          "address": "Place Charles de Gaulle, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%20Place%20Charles%20de%20Gaulle%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Arc%20de%20Triomphe%20Place%20Charles%20de%20Gaulle%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Arc%20de%20Triomphe%20Place%20Charles%20de%20Gaulle%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Arc%20de%20Triomphe&endaddress=Place%20Charles%20de%20Gaulle%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Arc de Triomphe Place Charles de Gaulle, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d4-9",
-          "time": "20:30",
-          "description": "Esterno, facoltativo; metro 1 per evitare lunga camminata.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 20,
-          "timeStatus": "indicative"
+          "id": "d4-s09",
+          "time_label": "15:30",
+          "title": "Pont de Bir-Hakeim",
+          "transport_mode": "PIEDI",
+          "details": "Dalla Torre Eiffel circa 1 km / 12–18 min lungo la Senna. Foto tra le colonne del ponte.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Pont%20de%20Bir-Hakeim%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s10",
+          "time_label": "15:45",
+          "title": "Île aux Cygnes → Statua della Libertà",
+          "transport_mode": "PIEDI",
+          "details": "Scendere dal ponte sull’isola e percorrere circa 850 m / 12–15 min verso Pont de Grenelle. Tappa inserita; decidete sul posto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s11",
+          "time_label": "16:15",
+          "title": "Statua → Trocadéro",
+          "transport_mode": "PIEDI / METRO 6",
+          "details": "Opzione semplice: attraversare Pont de Grenelle verso riva destra e risalire verso Trocadéro, 25–35 min a piedi. Alternativa: tornare a Bir-Hakeim (12–15 min), metro 6 direzione Charles de Gaulle–Étoile → Trocadéro. Totale circa 25–35 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s12",
+          "time_label": "16:50",
+          "title": "Trocadéro",
+          "transport_mode": null,
+          "details": "Tramonto indicativo, scintillio possibile alle 17:00. Pausa libera.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Trocad%C3%A9ro%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s13",
+          "time_label": "18:00",
+          "title": "Trocadéro → Arco di Trionfo",
+          "transport_mode": "METRO 6",
+          "details": "Metro 6 direzione Charles de Gaulle–Étoile → capolinea. 10–20 min inclusi accessi e attesa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s14",
+          "time_label": "18:15",
+          "title": "Arco di Trionfo",
+          "transport_mode": null,
+          "details": "Solo esterno; utilizzare i passaggi pedonali autorizzati.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Arco%20di%20Trionfo%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s15",
+          "time_label": "18:30",
+          "title": "Champs-Élysées",
+          "transport_mode": "PIEDI",
+          "details": "Scendere lungo il viale verso Rond-Point des Champs-Élysées: circa 15–25 min. Luminarie e vetrine.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Champs-%C3%89lys%C3%A9es%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s16",
+          "time_label": "19:00",
+          "title": "Avenue Montaigne",
+          "transport_mode": "PIEDI",
+          "details": "Da Rond-Point circa 5–10 min. Vetrine natalizie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Avenue%20Montaigne%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s17",
+          "time_label": "19:30",
+          "title": "Mercatino Champs-Élysées",
+          "transport_mode": "PIEDI",
+          "details": "Tornare verso il viale; posizione esatta dei chalet da verificare. Passeggiata e specialità natalizie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20Champs-%C3%89lys%C3%A9es%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s18",
+          "time_label": "Sera",
+          "title": "La Crêperie Française",
+          "transport_mode": null,
+          "details": "Cena prevista. Indirizzo preciso non recuperato: non è possibile indicare un percorso affidabile fino al locale.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=La%20Cr%C3%AAperie%20Fran%C3%A7aise%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s19",
+          "time_label": "Dopo",
+          "title": "Rientro verso hotel",
+          "transport_mode": "METRO 12 (se Concorde)",
+          "details": "Se finite in zona Concorde: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin; 3–5 min a piedi. Se finite altrove, verificare il percorso dalla sede del ristorante.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20verso%20hotel%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "Metro 12 fino a Concorde; a piedi Orsay. RER C verso Champ de Mars–Tour Eiffel se in servizio oppure mezzi indicati da Citymapper. Metro 9 Trocadéro–Alma-Marceau, rientro da Concorde metro 12.",
-      "rain": {
-        "light": "Solo punti fotografici essenziali e metro",
-        "heavy": "Orsay più lungo, Le Bon Marché e Grande Épicerie; recupero Eiffel venerdì se possibile"
-      },
-      "nearby": [
-        {
-          "name": "Pont Alexandre III",
-          "address": "Pont Alexandre III, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Pont%20Alexandre%20III%20Pont%20Alexandre%20III%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Pont%20Alexandre%20III%20Pont%20Alexandre%20III%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Pont%20Alexandre%20III%20Pont%20Alexandre%20III%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Pont%20Alexandre%20III&endaddress=Pont%20Alexandre%20III%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Pont Alexandre III Pont Alexandre III, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Palais de Tokyo",
-          "address": "13 Avenue du Président Wilson, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Palais%20de%20Tokyo%2013%20Avenue%20du%20Pr%C3%A9sident%20Wilson%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Palais%20de%20Tokyo%2013%20Avenue%20du%20Pr%C3%A9sident%20Wilson%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Palais%20de%20Tokyo%2013%20Avenue%20du%20Pr%C3%A9sident%20Wilson%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Palais%20de%20Tokyo&endaddress=13%20Avenue%20du%20Pr%C3%A9sident%20Wilson%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Palais de Tokyo 13 Avenue du Président Wilson, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Le Bon Marché",
-          "address": "24 Rue de Sèvres, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Le%20Bon%20March%C3%A9%2024%20Rue%20de%20S%C3%A8vres%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Le%20Bon%20March%C3%A9%2024%20Rue%20de%20S%C3%A8vres%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Le%20Bon%20March%C3%A9%2024%20Rue%20de%20S%C3%A8vres%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Le%20Bon%20March%C3%A9&endaddress=24%20Rue%20de%20S%C3%A8vres%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Le Bon Marché 24 Rue de Sèvres, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Grande Épicerie",
-          "address": "38 Rue de Sèvres, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Grande%20%C3%89picerie%2038%20Rue%20de%20S%C3%A8vres%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Grande%20%C3%89picerie%2038%20Rue%20de%20S%C3%A8vres%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Grande%20%C3%89picerie%2038%20Rue%20de%20S%C3%A8vres%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Grande%20%C3%89picerie&endaddress=38%20Rue%20de%20S%C3%A8vres%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Grande Épicerie 38 Rue de Sèvres, Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "Se i musei richiedono più tempo, non sacrificare l’ingresso prenotato a Orsay. Il pomeriggio è flessibile.",
+        "Se siete in ritardo, dal Pont de Bir-Hakeim prendete subito la metro 6 verso Trocadéro; oppure dalla Torre attraversate Pont d’Iéna. La statua resta facoltativa.",
+        "Carette non è una merenda programmata. Se piove forte, mantenere i musei e valutare Le Bon Marché / Grande Épicerie come alternativa al pomeriggio."
       ],
-      "foodIdeas": [
-        "Galette Café: 24–40 € in due",
-        "Café Campana: 30–50 €",
-        "Restaurant Orsay: 60–90 €",
-        "Mercatino: 20–35 € oppure bistrot 40–60 €"
-      ]
+      "meals": {
+        "lunch": "Supermercato da individuare",
+        "dinner": "La Crêperie Française, sede da confermare",
+        "snack": "Libera, non Carette"
+      }
     },
     {
+      "id": "d5",
       "date": "2026-12-11",
-      "title": "Arte ed eleganza",
-      "activities": [
+      "stops": [
         {
-          "name": "Musée du Louvre",
-          "address": "Rue de Rivoli, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%20Rue%20de%20Rivoli%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20du%20Louvre%20Rue%20de%20Rivoli%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20du%20Louvre%20Rue%20de%20Rivoli%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mus%C3%A9e%20du%20Louvre&endaddress=Rue%20de%20Rivoli%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Musée du Louvre Rue de Rivoli, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-1",
-          "time": "09:00",
-          "description": "Gioconda, Nozze di Cana, Vittoria, Canova; appartamenti Napoleone III se aperti.",
-          "weather": "indoor",
-          "status": "booked_time_unknown",
-          "durationMinutes": 195,
-          "timeStatus": "indicative"
+          "id": "d5-s01",
+          "time_label": "08:00",
+          "title": "Hotel → Louvre",
+          "transport_mode": "METRO 12 + 1",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Cambio metro 1 direzione Château de Vincennes → Palais Royal–Musée du Louvre. 35–45 min con accessi. Bo&Mie solo se lungo il percorso e con tempo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Mercatino Tuileries",
-          "address": "Jardin des Tuileries, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mercatino%20Tuileries%20Jardin%20des%20Tuileries%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Tuileries%20Jardin%20des%20Tuileries%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mercatino%20Tuileries%20Jardin%20des%20Tuileries%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mercatino%20Tuileries&endaddress=Jardin%20des%20Tuileries%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Mercatino Tuileries Jardin des Tuileries, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-2",
-          "time": "12:15",
-          "description": "Pranzo e giro facoltativo; verificare edizione.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 75,
-          "timeStatus": "indicative"
+          "id": "d5-s02",
+          "time_label": "09:00",
+          "title": "Louvre",
+          "transport_mode": null,
+          "details": "Prenotato; guida separata, livelli −1, 0, 1, 2. Uscita prevista 12:15.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Louvre%2C%20Paris%2C%20France"
         },
         {
-          "name": "Place Vendôme",
-          "address": "Place Vendôme, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20Vend%C3%B4me%20Place%20Vend%C3%B4me%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20Vend%C3%B4me%20Place%20Vend%C3%B4me%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20Vend%C3%B4me%20Place%20Vend%C3%B4me%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20Vend%C3%B4me&endaddress=Place%20Vend%C3%B4me%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place Vendôme Place Vendôme, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-3",
-          "time": "13:45",
-          "description": "Piazza elegante con colonna monumentale; passaggio facoltativo.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d5-s03",
+          "time_label": "12:15",
+          "title": "Mercatino delle Tuileries",
+          "transport_mode": "PIEDI",
+          "details": "Dal Louvre verso Jardin des Tuileries, circa 5–15 min. Pranzo e chalet.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20delle%20Tuileries%2C%20Paris%2C%20France"
         },
         {
-          "name": "Opéra Garnier",
-          "address": "Place de l’Opéra, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Op%C3%A9ra%20Garnier%20Place%20de%20l%E2%80%99Op%C3%A9ra%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Op%C3%A9ra%20Garnier%20Place%20de%20l%E2%80%99Op%C3%A9ra%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Op%C3%A9ra%20Garnier%20Place%20de%20l%E2%80%99Op%C3%A9ra%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Op%C3%A9ra%20Garnier&endaddress=Place%20de%20l%E2%80%99Op%C3%A9ra%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Opéra Garnier Place de l’Opéra, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-4",
-          "time": "14:30",
-          "description": "Scalinata, Grand Foyer, sala se accessibile; prenotare visita.",
-          "weather": "indoor",
-          "status": "to_book",
-          "durationMinutes": 90,
-          "timeStatus": "indicative"
+          "id": "d5-s04",
+          "time_label": "13:30",
+          "title": "Bibliothèque nationale – Salle Ovale",
+          "transport_mode": "PIEDI",
+          "details": "Dal mercatino verso Rue de Rivoli, Palais Royal e Rue de Richelieu: circa 15–25 min. 58 Rue de Richelieu. Visita 14:00–14:20; gratuita senza prenotazione.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Biblioth%C3%A8que%20nationale%20%E2%80%93%20Salle%20Ovale%2C%20Paris%2C%20France"
         },
         {
-          "name": "Galeries Lafayette",
-          "address": "40 Boulevard Haussmann, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%2040%20Boulevard%20Haussmann%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Galeries%20Lafayette%2040%20Boulevard%20Haussmann%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Galeries%20Lafayette%2040%20Boulevard%20Haussmann%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Galeries%20Lafayette&endaddress=40%20Boulevard%20Haussmann%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Galeries Lafayette 40 Boulevard Haussmann, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-5",
-          "time": "16:00",
-          "description": "Cupola, albero e vetrine natalizie; terrazza se aperta.",
-          "weather": "mixed",
-          "status": "planned",
-          "durationMinutes": 75,
-          "timeStatus": "indicative"
+          "id": "d5-s05",
+          "time_label": "14:35",
+          "title": "Place Vendôme",
+          "transport_mode": "PIEDI",
+          "details": "Dalla biblioteca circa 10–15 min. Passaggio breve, sacrificabile se in ritardo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20Vend%C3%B4me%2C%20Paris%2C%20France"
         },
         {
-          "name": "Printemps Haussmann",
-          "address": "64 Boulevard Haussmann, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Printemps%20Haussmann%2064%20Boulevard%20Haussmann%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Printemps%20Haussmann%2064%20Boulevard%20Haussmann%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Printemps%20Haussmann%2064%20Boulevard%20Haussmann%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Printemps%20Haussmann&endaddress=64%20Boulevard%20Haussmann%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Printemps Haussmann 64 Boulevard Haussmann, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-6",
-          "time": "17:15",
-          "description": "Vetrine e decorazioni; terrazza facoltativa.",
-          "weather": "mixed",
-          "status": "optional",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d5-s06",
+          "time_label": "15:00",
+          "title": "Opéra Garnier",
+          "transport_mode": "PIEDI",
+          "details": "Da Place Vendôme circa 5–10 min a piedi. Prenotata; grande scalinata, Grand Foyer, saloni e teatro se accessibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Op%C3%A9ra%20Garnier%2C%20Paris%2C%20France"
         },
         {
-          "name": "Galeries Lafayette Gourmet",
-          "address": "35 Boulevard Haussmann, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%20Gourmet%2035%20Boulevard%20Haussmann%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Galeries%20Lafayette%20Gourmet%2035%20Boulevard%20Haussmann%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Galeries%20Lafayette%20Gourmet%2035%20Boulevard%20Haussmann%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Galeries%20Lafayette%20Gourmet&endaddress=35%20Boulevard%20Haussmann%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Galeries Lafayette Gourmet 35 Boulevard Haussmann, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-7",
-          "time": "18:00",
-          "description": "Macarons, pasticceria e dolci natalizi.",
-          "weather": "indoor",
-          "status": "optional",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d5-s07",
+          "time_label": "16:20",
+          "title": "Galeries Lafayette",
+          "transport_mode": "PIEDI",
+          "details": "Dall’Opéra circa 5 min a piedi. Cupola, albero, terrazza se aperta.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%2C%20Paris%2C%20France"
         },
         {
-          "name": "Jungle Palace",
-          "address": "12 Rue de la Fidélité, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Jungle%20Palace%2012%20Rue%20de%20la%20Fid%C3%A9lit%C3%A9%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Jungle%20Palace%2012%20Rue%20de%20la%20Fid%C3%A9lit%C3%A9%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Jungle%20Palace%2012%20Rue%20de%20la%20Fid%C3%A9lit%C3%A9%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Jungle%20Palace&endaddress=12%20Rue%20de%20la%20Fid%C3%A9lit%C3%A9%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Jungle Palace 12 Rue de la Fidélité, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d5-8",
-          "time": "20:00",
-          "description": "Cena immersiva a tema giungla; prenotazione da fare, prezzi da verificare.",
-          "weather": "indoor",
-          "status": "to_book",
-          "durationMinutes": 90,
-          "timeStatus": "indicative"
+          "id": "d5-s08",
+          "time_label": "18:00",
+          "title": "Printemps Haussmann",
+          "transport_mode": "PIEDI",
+          "details": "Da Galeries Lafayette circa 3–5 min. Vetrine e allestimenti.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Printemps%20Haussmann%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s09",
+          "time_label": "19:00",
+          "title": "Merenda e tempo libero",
+          "transport_mode": null,
+          "details": "Eventuale Lafayette Gourmet, shopping e luminarie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Merenda%20e%20tempo%20libero%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s10",
+          "time_label": "20:45",
+          "title": "Trasferimento Jungle Palace",
+          "transport_mode": "METRO 7",
+          "details": "A piedi verso Chaussée d’Antin–La Fayette. Metro 7 direzione La Courneuve–8 Mai 1945 → Gare de l’Est. Poi 4–5 min a piedi. 15–25 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Trasferimento%20Jungle%20Palace%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s11",
+          "time_label": "21:30",
+          "title": "Jungle Palace",
+          "transport_mode": null,
+          "details": "Prenotato per due, 12 Rue de la Fidélité.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Jungle%20Palace%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s12",
+          "time_label": "23:30",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 4 (o 4 + 12)",
+          "details": "Gare de l’Est: metro 4 direzione Porte de Clignancourt → Simplon; poi circa 8 min a piedi. Alternativa: scendere a Marcadet–Poissonniers, cambio metro 12 direzione Mairie d’Issy → Jules Joffrin; poi 3–5 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "Metro 12 fino a Concorde, metro 1 fino a Palais Royal–Musée du Louvre; poi a piedi verso Opéra. Verso Jungle Palace usare Citymapper, possibile metro 7 Opéra–Poissonnière e passeggiata.",
-      "rain": {
-        "light": "Salta mercatino, visita grandi magazzini",
-        "heavy": "Louvre, Opéra, grandi magazzini, cena; se recupero Eiffel alle 18 taglia Printemps"
-      },
-      "nearby": [
-        {
-          "name": "Palais Royal",
-          "address": "Place du Palais Royal, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Palais%20Royal%20Place%20du%20Palais%20Royal%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Palais%20Royal%20Place%20du%20Palais%20Royal%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Palais%20Royal%20Place%20du%20Palais%20Royal%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Palais%20Royal&endaddress=Place%20du%20Palais%20Royal%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Palais Royal Place du Palais Royal, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Galerie Vivienne",
-          "address": "4 Rue des Petits Champs, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Galerie%20Vivienne%204%20Rue%20des%20Petits%20Champs%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Galerie%20Vivienne&endaddress=4%20Rue%20des%20Petits%20Champs%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Galerie Vivienne 4 Rue des Petits Champs, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Olympia",
-          "address": "28 Boulevard des Capucines, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Olympia%2028%20Boulevard%20des%20Capucines%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Olympia%2028%20Boulevard%20des%20Capucines%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Olympia%2028%20Boulevard%20des%20Capucines%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Olympia&endaddress=28%20Boulevard%20des%20Capucines%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Olympia 28 Boulevard des Capucines, Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "Puntate ad arrivare all’Opéra 10–15 min prima: se c’è coda in biblioteca, riducete la visita o andate direttamente all’Opéra.",
+        "Calcolare 25–40 min per il rientro. Uber/Bolt diretto se preferite evitare il tragitto a piedi di notte. Controllare gli ultimi treni."
       ],
-      "foodIdeas": [
-        "Le Petit Vendôme, 8 Rue des Capucines: 15–25 € in due",
-        "Angelina, 226 Rue de Rivoli: pausa facoltativa",
-        "Jungle Palace: 40–75 € in due; burger, tacos, dessert, mocktail"
-      ]
+      "meals": {
+        "lunch": "Mercatino Tuileries",
+        "dinner": "Jungle Palace",
+        "snack": "Lafayette Gourmet facoltativo"
+      }
     },
     {
+      "id": "d6",
       "date": "2026-12-12",
-      "title": "Arrivederci Parigi",
-      "activities": [
+      "stops": [
         {
-          "name": "Colazione Montmartre",
-          "address": "Rue Ordener, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Colazione%20Montmartre%20Rue%20Ordener%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Colazione%20Montmartre%20Rue%20Ordener%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Colazione%20Montmartre%20Rue%20Ordener%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Colazione%20Montmartre&endaddress=Rue%20Ordener%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Colazione Montmartre Rue Ordener, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-1",
-          "time": "08:00",
-          "description": "Ultima colazione seduti; check-out e deposito bagagli da confermare.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d6-s01",
+          "time_label": "08:00",
+          "title": "Colazione e check-out",
+          "transport_mode": null,
+          "details": "Boulangerie vicino all’hotel; alle 08:45 deposito bagagli da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Colazione%20e%20check-out%2C%20Paris%2C%20France"
         },
         {
-          "name": "Villa Léandre",
-          "address": "Villa Léandre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Villa%20L%C3%A9andre%20Villa%20L%C3%A9andre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Villa%20L%C3%A9andre&endaddress=Villa%20L%C3%A9andre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Villa Léandre Villa Léandre, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-2",
-          "time": "09:00",
-          "description": "Casette in stile inglese, strada residenziale.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d6-s02",
+          "time_label": "09:00",
+          "title": "Villa Léandre",
+          "transport_mode": "PIEDI",
+          "details": "Dall’hotel 10–15 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%2C%20Paris%2C%20France"
         },
         {
-          "name": "Place Dalida",
-          "address": "Place Dalida, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20Dalida%20Place%20Dalida%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dalida%20Place%20Dalida%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20Dalida%20Place%20Dalida%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20Dalida&endaddress=Place%20Dalida%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place Dalida Place Dalida, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-3",
-          "time": "09:20",
-          "description": "Recupero foto e rue de l’Abreuvoir.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 15,
-          "timeStatus": "indicative"
+          "id": "d6-s03",
+          "time_label": "09:20",
+          "title": "Place Dalida → Maison Rose",
+          "transport_mode": "PIEDI",
+          "details": "Villa Léandre–Dalida 3–5 min; Rue de l’Abreuvoir–Maison Rose altri 3–5 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "La Maison Rose",
-          "address": "2 Rue de l’Abreuvoir, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=La%20Maison%20Rose%202%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=La%20Maison%20Rose&endaddress=2%20Rue%20de%20l%E2%80%99Abreuvoir%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "La Maison Rose 2 Rue de l’Abreuvoir, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-4",
-          "time": "09:35",
-          "description": "Foto alla luce del mattino.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 10,
-          "timeStatus": "indicative"
+          "id": "d6-s04",
+          "time_label": "09:45",
+          "title": "Sacro Cuore e Place du Tertre",
+          "transport_mode": "PIEDI",
+          "details": "Maison Rose–basilica 8–12 min; basilica–piazza 3–5 min. Artisti e possibile ritratto di coppia.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sacro%20Cuore%20e%20Place%20du%20Tertre%2C%20Paris%2C%20France"
         },
         {
-          "name": "Sacré-Cœur",
-          "address": "35 Rue du Chevalier de la Barre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Sacr%C3%A9-C%C5%93ur%2035%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Sacr%C3%A9-C%C5%93ur&endaddress=35%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Sacré-Cœur 35 Rue du Chevalier de la Barre, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-5",
-          "time": "09:45",
-          "description": "Recupero eventuale visita e panorama.",
-          "weather": "mixed",
-          "status": "optional",
-          "durationMinutes": 30,
-          "timeStatus": "indicative"
+          "id": "d6-s05",
+          "time_label": "11:15",
+          "title": "Souvenir e supermercato",
+          "transport_mode": "PIEDI",
+          "details": "Au Singe qui lit in zona Place du Tertre; poi rientro verso Rue Ordener, 15–25 min. Supermercato vicino all’hotel da individuare. Pranzo da asporto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Souvenir%20e%20supermercato%2C%20Paris%2C%20France"
         },
         {
-          "name": "Place du Tertre",
-          "address": "Place du Tertre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Place%20du%20Tertre%20Place%20du%20Tertre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Place%20du%20Tertre&endaddress=Place%20du%20Tertre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Place du Tertre Place du Tertre, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-6",
-          "time": "10:15",
-          "description": "Piazza degli artisti; ritratto solo con prezzo e durata concordati.",
-          "weather": "outdoor",
-          "status": "optional",
-          "durationMinutes": 40,
-          "timeStatus": "indicative"
+          "id": "d6-s06",
+          "time_label": "11:40",
+          "title": "Recupero bagagli",
+          "transport_mode": null,
+          "details": "Non aggiungere visite lontane.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Recupero%20bagagli%2C%20Paris%2C%20France"
         },
         {
-          "name": "Hôtel Jardins de Montmartre",
-          "address": "131 Rue Ordener, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel%20Jardins%20de%20Montmartre%20131%20Rue%20Ordener%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=H%C3%B4tel%20Jardins%20de%20Montmartre&endaddress=131%20Rue%20Ordener%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Hôtel Jardins de Montmartre 131 Rue Ordener, Paris",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-7",
-          "time": "11:15",
-          "description": "Pranzo da asporto e recupero bagagli entro 11:40.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 45,
-          "timeStatus": "indicative"
+          "id": "d6-s07",
+          "time_label": "12:00",
+          "title": "Hotel → Orly",
+          "transport_mode": "METRO 12 + 14",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Madeleine. Cambio metro 14 direzione Aéroport d’Orly → capolinea. 75–90 min complessivi, incluso cammino e attese. Arrivo previsto 13:15–13:30.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": null
         },
         {
-          "name": "Trasferimento Orly",
-          "address": "Aéroport Paris-Orly, France",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Trasferimento%20Orly%20A%C3%A9roport%20Paris-Orly%2C%20France",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Trasferimento%20Orly%20A%C3%A9roport%20Paris-Orly%2C%20France&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Trasferimento%20Orly%20A%C3%A9roport%20Paris-Orly%2C%20France&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Trasferimento%20Orly&endaddress=A%C3%A9roport%20Paris-Orly%2C%20France",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Trasferimento Orly Aéroport Paris-Orly, France",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-8",
-          "time": "12:00",
-          "description": "Metro 12 Jules Joffrin–Madeleine, metro 14 Orly. Arrivo stimato 13:15–13:30; terminal da verificare.",
-          "weather": "indoor",
-          "status": "planned",
-          "durationMinutes": 90,
-          "timeStatus": "indicative"
-        },
-        {
-          "name": "Volo Wizz Air",
-          "address": "Aéroport Paris-Orly, France",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Volo%20Wizz%20Air%20A%C3%A9roport%20Paris-Orly%2C%20France",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Volo%20Wizz%20Air%20A%C3%A9roport%20Paris-Orly%2C%20France&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Volo%20Wizz%20Air%20A%C3%A9roport%20Paris-Orly%2C%20France&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Volo%20Wizz%20Air&endaddress=A%C3%A9roport%20Paris-Orly%2C%20France",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Volo Wizz Air Aéroport Paris-Orly, France",
-            "url": null,
-            "license": null
-          },
-          "id": "d6-9",
-          "time": "16:40",
-          "description": "Volo di ritorno; orario riferito dall’utente.",
-          "weather": "mixed",
-          "status": "confirmed",
-          "durationMinutes": 0,
-          "timeStatus": "user_confirmed"
+          "id": "d6-s08",
+          "time_label": "16:40",
+          "title": "Volo Wizz Air per Roma",
+          "transport_mode": null,
+          "details": "Successivo treno verso Napoli; orario e aeroporto romano da recuperare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Volo%20Wizz%20Air%20per%20Roma%2C%20Paris%2C%20France"
         }
       ],
-      "transport": "Metro 12 Jules Joffrin verso Mairie d’Issy fino a Madeleine, metro 14 verso Aéroport d’Orly.",
-      "rain": {
-        "light": "Sacro Cuore e caffè",
-        "heavy": "Colazione e negozi vicini, anticipo aeroporto"
-      },
-      "nearby": [
-        {
-          "name": "Square Marcel Bleustein Blanchet",
-          "address": "Rue du Chevalier de la Barre, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Square%20Marcel%20Bleustein%20Blanchet%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Square%20Marcel%20Bleustein%20Blanchet%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Square%20Marcel%20Bleustein%20Blanchet%20Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Square%20Marcel%20Bleustein%20Blanchet&endaddress=Rue%20du%20Chevalier%20de%20la%20Barre%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Square Marcel Bleustein Blanchet Rue du Chevalier de la Barre, Paris",
-            "url": null,
-            "license": null
-          }
-        },
-        {
-          "name": "Musée de Montmartre",
-          "address": "12 Rue Cortot, Paris",
-          "maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris",
-          "transit": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris&travelmode=transit",
-          "walking": "https://www.google.com/maps/dir/?api=1&destination=Mus%C3%A9e%20de%20Montmartre%2012%20Rue%20Cortot%2C%20Paris&travelmode=walking",
-          "citymapper": "https://citymapper.com/directions?endname=Mus%C3%A9e%20de%20Montmartre&endaddress=12%20Rue%20Cortot%2C%20Paris",
-          "coordinates": null,
-          "photo": {
-            "status": "to_source",
-            "search": "Musée de Montmartre 12 Rue Cortot, Paris",
-            "url": null,
-            "license": null
-          }
-        }
+      "notes": [
+        "Controllare terminal e accesso aeroportuale del titolo di trasporto. Se piove, colazione e acquisti vicino all’hotel."
       ],
-      "foodIdeas": [
-        "Boulangerie Rue Ordener: colazione 12–22 € e panini 10–18 € in due"
-      ]
+      "meals": {
+        "lunch": "Da asporto, supermercato vicino hotel",
+        "dinner": "In viaggio",
+        "snack": "Libera"
+      }
     }
-  ]
+  ],
+  "bookings": [
+    {
+      "name": "Navetta Beauvais",
+      "date": "2026-12-07",
+      "time_reference": "15:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    },
+    {
+      "name": "Disneyland Park",
+      "date": "2026-12-08",
+      "time_reference": null,
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Sainte-Chapelle",
+      "date": "2026-12-09",
+      "time_reference": "09:30",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Crociera Senna",
+      "date": "2026-12-09",
+      "time_reference": "18:45",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    },
+    {
+      "name": "Peppe Pizzeria Étienne Marcel",
+      "date": "2026-12-09",
+      "time_reference": "21:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Orangerie",
+      "date": "2026-12-10",
+      "time_reference": "09:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Orsay",
+      "date": "2026-12-10",
+      "time_reference": "11:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Louvre",
+      "date": "2026-12-11",
+      "time_reference": "09:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Opéra Garnier",
+      "date": "2026-12-11",
+      "time_reference": "15:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Jungle Palace",
+      "date": "2026-12-11",
+      "time_reference": "21:30",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    }
+  ],
+  "museums": [
+    {
+      "id": "orangerie",
+      "pdf": "guide/Orangerie_percorso_schematico_aggiornato.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nORIENTAMENTO\n\n\nPrima Monet, poi gli altri\nSeguite le tappe numerate. I livelli sono 0, −1 e −2; non ci sono piani\nsuperiori da visitare.\n\n\n   0 | Tappa 1 — Le due sale ovali\n   Ingresso → rotonda → sala 1 → sala 2. Tutte le otto Ninfee, senza\n   eccezioni.\n\n\n   −1 | Solo passaggio\n   Usate le scale o l’ascensore verso il livello −2. Nessuna sosta\n   programmata; realtà virtuale esclusa.\n\n\n   −2 | Tappa 2 — Mostra del centenario\n   Cercate «Monet, peindre le temps». Percorrete l’intera esposizione:\n   solo Monet.\n\n\n   −2 | Tappa 3 — Focus\n   «Monet à l’œuvre»: lettere, fotografie e documenti familiari.\n\n\n   −2 | Tappa 4 — Altri artisti\n   Collezione Walter-Guillaume / Les Arts à Paris. Poi risalite al livello\n   0 e seguite Sortie.\n\nPriorità: Ninfee e mostra completa. Avete Orsay alle 11:00: uscita consigliata\n10:35–10:40. Focus e altri pittori secondo il tempo rimasto.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                  11"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nPERCORSO 01 • PIANO 0\n\nLe due sale ovali\nAll’ingresso passate l’accoglienza e andate dritto verso la piccola\nrotonda. Le due sale sono consecutive.\n\n\n\n\n                                 Les Deux Saules\n\n           Le Matin aux saules     SALA 2\n                                             Le Matin clair aux saules\n\n\n                           Reflets d’arbres\n\n\n\n                                 Reflets verts\n\n           Les Nuages              SALA 1\n                                             Matin\n\n\n                           Soleil couchant\n\n\n\n                                  Piccola rotonda\n\n\n                                                                          Scale\n                                 Accueil / ingresso                      −1 / −2\n\n\nDopo la sala 2 tornate alla rotonda e all’area di accoglienza. Guardando\nverso le Ninfee, le scale per i piani inferiori sono sulla destra. Schema\norientativo, non in scala.\n\n\nORANGERIE • GUIDA DI VISITA                                                        1 2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nPERCORSO 02 • PIANO −2\n\nDove andare dopo\nScendete al −2. Qui ci sono tre ambienti distinti: mostra del\ncentenario, sala Focus e collezione permanente.\n\n\n\n\n                            COLLEZIONE\n                           Les Arts à Paris\n                             Altri pittori\n\n\n\n\n                                                                Scale\n                         FOCUS                                da 0 / −1\n                         Archivi\n\n\n\n\n                                                             Ascensore\n          MOSTRA TEMPORANEA\n          Monet, peindre le temps\n\n\n\n\n1. Dalle scale cercate Exposition temporaire. 2. Finita la mostra, cercate\nFocus. 3. Proseguite nella zona Les Arts à Paris. Per uscire tornate alle\nscale. Le frecce indicano l’ordine di visita, non i singoli corridoi.\n\n\nORANGERIE • GUIDA DI VISITA                                               2 3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / LIVELLO −2\n\n\nMonet: città e natura\nDopo le Ninfee scendete al −2. Entrate nell’esposizione temporanea.\nLe lettere A–C indicano gruppi tematici, non numeri di stanze.\n\n\n   A | Accélération et modernité\n   Stazioni, treni e ponti.\n   □ Le Pont de l’Europe. Gare Saint-Lazare\n   □ La Gare Saint-Lazare (Londra)*\n   □ La Gare Saint-Lazare (Orsay)*\n   □ Train dans la campagne*\n   □ Le Pont du chemin de fer à Argenteuil*\n   □ La Promenade d’Argenteuil*\n\n\n   B | Séries et instantanés / Les Peupliers\n   Scogliere, ghiaccio e pioppi.\n   □ Étretat, la Manneporte, reflets sur l’eau*\n   □ Les Glaçons / Débâcle sur la Seine*\n   □ Les Peupliers au bord de l’Epte\n   □ Effet de vent, série des peupliers*\n\n\n   C | Les Meules — I covoni\n   □ Meules, fin de l’été\n   □ Meule, effet de neige, soleil\n   □ Meule au soleil*\n   □ Meules, derniers rayons de soleil*\n\n* Titoli già raccolti nei materiali della guida precedente, presenza da verificare. Non\nè un inventario certificato: osservate anche le tele non elencate.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                    24"
+        },
+        {
+          "page": 5,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / CONTINUA\n\n\nMonet: luce e nebbia\nRimanete nella mostra temporanea. Seguite i pannelli francesi e\nconfrontate lo stesso soggetto nelle diverse condizioni di luce.\n\n\n   D | Les Cathédrales — Rouen\n   □ Le Portail, soleil matinal. Harmonie bleue\n   □ Cathédrale de Rouen, effet de soleil, fin de journée\n   □ Le Portail, brouillard matinal\n   □ Le Portail et la tour Saint-Romain, effet du matin*\n   □ Le Portail, temps gris. Harmonie grise*\n   □ Le Portail et la tour Saint-Romain, plein soleil*\n\n\n   E | Les Parlements — Londra\n   □ Le Parlement de Londres, effet de brouillard\n   □ Londres, le Parlement. Trouée de soleil dans le brouillard*\n   □ Londres, le Parlement, reflets sur la Tamise*\n   □ Charing Cross Bridge, fumées dans le brouillard, impression\n\n\n   F | Les Matinées sur la Seine\n   □ Matin sur la Seine près de Giverny\n   □ Bras de Seine près de Giverny*\n\n* Presenza da verificare. Proseguite verso Giverny senza uscire dall’esposizione.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                     35"
+        },
+        {
+          "page": 6,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / ULTIMA PARTE\n\n\nMonet: il giardino\nQueste tele non sono le otto composizioni monumentali già viste al\npiano 0. Osservatele tutte.\n\n\n   G | Cycle et durée / Un pont emblématique\n   □ Le Bassin aux nymphéas, harmonie verte\n   □ Bassin aux nymphéas, le pont\n   □ Le Pont japonais (1918–19, Marmottan 5177)\n   □ Le Pont japonais (1918–24, Marmottan 5094)*\n   □ Le Pont japonais (1918–24, Larock-Granoff)*\n   □ Le Pont japonais (1918–24, collezione privata)\n\n\n   H | Les Nymphéas / Monumentalité et enveloppement\n   □ Nymphéas avec reflets de hautes herbes*\n   □ Nymphéas bleus\n   □ Nymphéas (1914–17, Marmottan 6085)\n   □ Nymphéas (1914–17, Marmottan 5085)*\n   □ Iris et nymphéas\n   □ Glycines\n   □ L’Allée de rosiers\n\n\n   Dove andare dopo\n   Terminata l’intera mostra, cercate il cartello FOCUS per gli archivi\n   di Monet.\n\n* Presenza da verificare. I temi seguono il percorso ufficiale; la posizione esatta di\nogni tela non è pubblicata.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                     46"
+        },
+        {
+          "page": 7,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 3 E 4 / LIVELLO −2\n\n\nArchivi e altri pittori\nDopo la mostra, visitate il Focus e la collezione permanente. Sono\nambienti separati dalla mostra del centenario.\n\n\n  3 | Focus — Monet à l’œuvre\n  Lettere, fotografie storiche e documenti familiari. Non è una sala di\n  dipinti. Cercate il ritratto di Monet di Nadar, se esposto.\n\n\n  4A | Grandi moderni — Walter-Guillaume\n  Rousseau: La Noce; La Carriole du père Junier.\n  Picasso: Femme au tambourin; Grande Baigneuse.\n  Derain: Arlequin et Pierrot.\n  Modigliani: Paul Guillaume, Novo Pilota; Antonia.\n  Matisse: Odalisque à la culotte rouge; Les Trois Sœurs.\n\n\n  4B | Sale dedicate ai pittori\n  Renoir: Jeunes filles au piano; Claude Renoir en clown; Gabrielle et\n  Jean.\n  Cézanne: Pommes et biscuits; Portrait de Madame Cézanne; Le\n  Rocher rouge.\n\n\n  4C | Altre opere, se c’è tempo\n  Soutine: Le Petit Pâtissier. Utrillo: La Maison Bernot.\n  Laurencin: Portrait de Mademoiselle Chanel.\n  Monet: Argenteuil, se esposto.\n\n4A–C sono gruppi orientativi, non sale numerate. Esposizione delle singole opere da\nverificare. Risalite al piano 0 e seguite Sortie.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                               57"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    },
+    {
+      "id": "orsay",
+      "pdf": "guide/Orsay_guida_finale.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nORIENTAMENTO\n\nPrima in alto, poi giù\n11:00–13:00 circa. Monet è già la priorità all’Orangerie.\n\n\n\n   0 | Ingresso\n   Seguite Impressionnisme / Niveau 5 e salite subito.\n\n\n   5 | Prima tappa\n   Orologio, impressionisti, Degas, Van Gogh. Sale 28–36.\n\n\n   4 e 3 | Facoltativi\n   Arti decorative e Art Nouveau nel Pavillon Amont.\n\n\n   2 | Seconda tappa\n   Salone delle feste, terrazze e sculture.\n\n\n   0 | Ultima tappa\n   Pittura, grande navata, orologio dorato e uscita.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture       1"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA 1 / LIVELLO 5\n\nOrologio e impressionisti\nSeguite la galleria dal Salon de l’horloge verso le sale numerate.\n\n\n\n   28 | Orologio panoramico\n   Foto davanti al quadrante. Secondo orologio vicino al Café Campana.\n\n\n   29–35 | Impressionisti\n   Cézanne, Manet, Morisot, Pissarro e Renoir. Monet: solo Papaveri, Gazza\n   e Donne in giardino se esposti, senza ripetere le serie.\n\n\n   31 | Degas\n   La Classe de danse; Danseuses montant un escalier; Dans un café\n   (presenza da controllare).\n\n\n   32 | Degas\n   Petite danseuse de quatorze ans: osservate postura e tutù. Sala indicata\n   dalla scheda ufficiale.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                         2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA 1 / LIVELLO 5\n\nVan Gogh e altri artisti\nProseguite verso la sala 36. Non tornate indietro per completare Monet.\n\n\n\n   36 | Van Gogh\n   Autoritratto, Camera ad Arles, Dottor Gachet, L’Italienne, Eugène Boch:\n   cercate i titoli, se esposti.\n\n\n   37–40 | Facoltative\n   Neoimpressionismo: Seurat e Signac.\n\n\n   43–47 | Facoltative\n   Pont-Aven, Gauguin, Redon, Nabis, Chat noir e cinema delle origini.\n\n\n   Opere da non cercare\n   Piallatori di parquet: non esposto secondo la scheda attuale. Notte stellata\n   sul Rodano, Spigolatrici e Arearea risultavano in prestito; Bal du moulin de\n   la Galette non esposto nella verifica precedente.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                             3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPE 2 E 3 / LIVELLI 2 E 0\n\nBelle Époque e stazione\nScendete direttamente al 2, oppure passate dai livelli 4 e 3 se avete tempo.\n\n\n\n   2 / 51 | Salone delle feste\n   Specchi, dorature e lampadari dell’antico hotel, se accessibile.\n\n\n   2 | Terrazza Rodin\n   Cercate la Porta dell’Inferno, grande composizione ispirata a Dante;\n   posizione precisa da chiedere.\n\n\n   2 / 61–72 | Facoltative\n   Art Nouveau, Toulouse-Lautrec e Nabis.\n\n\n   0 / 14 | Manet\n   Olympia e Colazione sull’erba, se esposte.\n\n\n   0 / 3, 5, 6–7 | Pittura\n   Cabanel: Nascita di Venere (3); Millet: Angelus (5); Courbet: Atelier (7).\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                           4"
+        },
+        {
+          "page": 5,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA FINALE\n\nNavata e uscita\nAl livello 0 ammirate la volta della stazione, le sculture e l’orologio dorato.\nSeguite Sortie.\n\n\n\n   Priorità se avete poco tempo\n   Orologio, Degas, Van Gogh, salone delle feste, Manet, navata. Le\n   aggiunte sono soste brevi, non obblighi.\n\n\n   Fonti e verifica\n   Numeri ereditati dalla guida precedente; le nuove sale 3, 5 e 32 sono\n   indicate nelle schede ufficiali. Gli allestimenti possono cambiare.\n\n\n   Piantina e opere\n   www.musee-orsay.fr/fr/visite — cercate la piantina aggiornata. Schede\n   ufficiali: petite-danseuse-de-quatorze-ans-961, naissance-de-venus-98,\n   langelus-345, porte-de-lenfer-15645.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                             5"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    },
+    {
+      "id": "louvre",
+      "pdf": "guide/Louvre_elenco_opere_completo.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livelli −1 e 0\n\n\n\n  1     LIVELLO −1\nSala 102 • Richelieu — Cour Marly\n    Cavalli di Marly — Guillaume Coustou\n    Corte monumentale e sculture francesi\n\nSala 133 • Sully — facoltativa\n    Fortezza medievale: mura e fossato\n\n\n\n  2     LIVELLO 0\nSala 227 • Richelieu\n    Codice di Hammurabi\n\nSala 229 • Richelieu\n    Palazzo assiro di Khorsabad e tori alati\n\nSala 345 • Sully\n    Venere di Milo\n\nSala 403 • Denon — Galleria Michelangelo\n    Schiavo morente — Michelangelo\n    Schiavo ribelle — Michelangelo\n    Amore e Psiche — Antonio Canova\n\nPoi salite al livello 1. Chiedete al personale il passaggio per la sala 403 se le sale adiacenti sono chiuse.\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                          1"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livello 1\n\n\n\n  3     LIVELLO 1 — prima parte\nSale 544–545 • Richelieu\n    Appartamenti di Napoleone III: Grand Salon\n    Salone-teatro e grande sala da pranzo\n\nSala 635 • Sully — facoltativa\n    Scriba seduto\n\nSala 663 • Sully — facoltativa\n    Sarcofago degli sposi\n\nSala 700 • Denon — CHIUSA\n    La Libertà che guida il popolo — Eugène Delacroix\n    La Zattera della Medusa — Théodore Géricault\n\nSala 700 chiusa dal 1 al 15 dicembre 2026. Non cercate le opere lì: chiedete se sono ricollocate.\n\nSala 702 • Denon\n    Incoronazione di Napoleone — Jacques-Louis David\n    Giuramento degli Orazi — Jacques-Louis David\n    Le Sabine — Jacques-Louis David\n    La grande odalisca — Jean-Auguste-Dominique Ingres\n\nSala 703 • Denon\n    Vittoria (Nike) di Samotracia e scalone Daru\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                    2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livello 1 (continua)\n\n\n\n  3     LIVELLO 1 — seconda parte\nSala 705 • Denon — Galleria di Apollo\n    Soffitto dorato e decorazioni reali\n    Apollo vincitore del serpente Pitone — Delacroix\n\nSala 708 • Denon\n    Salon Carré: ambiente monumentale (di passaggio)\n\nSala 710 • Denon — Grande Galerie\n    Vergine delle rocce — Leonardo da Vinci\n    Sant’Anna, la Vergine e il Bambino — Leonardo da Vinci\n    San Giovanni Battista — Leonardo da Vinci\n    Belle Ferronnière — Leonardo da Vinci (verificare presenza)\n    La Belle Jardinière — Raffaello\n\nSala 711 • Denon — Salle des États\n    Gioconda — Leonardo da Vinci\n    Nozze di Cana — Paolo Veronese\n\nOgni opera ha una casella separata. Le sale indicano il riferimento del catalogo, non garantiscono la\npresenza il giorno della visita.\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                        3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nUltima tappa • livello 2\n\n\n\n  4     LIVELLO 2\nSala 837 • Richelieu\n    La merlettaia — Johannes Vermeer\n    L’Astronomo — Johannes Vermeer\n\nSala 912 • Sully — extra, se resta tempo\n    Il baro con l’asso di quadri — Georges de La Tour\n\nSala 940 • Sully — extra, se resta tempo\n    Il bagno turco — Jean-Auguste-Dominique Ingres\n\nIl livello 2 è facoltativo se siete in ritardo: avete appuntamento all’Opéra nel pomeriggio. Uscita\nobiettivo 12:15.\n\n\n\n\n  CONTROLLI PRIMA DELLA VISITA\nLe sale e le opere possono cambiare. Le opere tratte dalla vostra lista sono tutte riportate, anche\nquelle non accessibili. Gli extra non devono compromettere le tappe principali. Non è stato verificato\nindividualmente ogni dipinto per l’11 dicembre.\n\n\nCalendario ufficiale delle aperture\n\nCatalogo e mappa delle sale\n\nSelezione ufficiale dei capolavori\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                         4"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    }
+  ],
+  "budget": {
+    "currency": "EUR",
+    "target_min": 400,
+    "target_max": 500,
+    "for_two": true,
+    "exclude_already_paid": true,
+    "scenario_previous": {
+      "daily": [
+        45,
+        70,
+        80,
+        75,
+        95,
+        25
+      ],
+      "transport": 64.8,
+      "total": 454.8
+    },
+    "status": "scenario storico, non preventivo aggiornato; tariffa pass da verificare"
+  },
+  "excluded": [
+    "Jazz",
+    "Parc Floral",
+    "Maison du Danemark",
+    "Realtà virtuale Monet",
+    "Carette come merenda",
+    "Meet Mickey",
+    "Disneyland Railroad",
+    "Mickey’s PhilharMagic",
+    "Secondo parco Disney",
+    "Boulangerie Marinette",
+    "Maison Louvard"
+  ],
+  "pending": [
+    "Notre-Dame ingresso gratuito facoltativo",
+    "Navigo settimanale e copertura aeroporti",
+    "Orari biglietti musei e Peppe",
+    "Sede Crêperie Française",
+    "Supermercati e Bo&Mie",
+    "Mercatini effettivi",
+    "Disney orari parate, chiusure, LEGO Store",
+    "Treno Roma–Napoli",
+    "Meteo e lavori rete",
+    "Coordinate e foto con licenze",
+    "Verifica opere e sale musei"
+  ],
+  "disneyland": {
+    "date": "2026-12-08",
+    "zones": {
+      "Fantasyland": [
+        "Peter Pan’s Flight",
+        "Biancaneve",
+        "Pinocchio",
+        "Alice’s Curious Labyrinth",
+        "Casey Jr.",
+        "Le Pays des Contes de Fées",
+        "Castello della Bella Addormentata (interno e galleria)",
+        "La Tanière du Dragon"
+      ],
+      "Adventureland": [
+        "Pirates of the Caribbean",
+        "Adventure Isle",
+        "La Cabane des Robinson",
+        "Le Passage Enchanté d’Aladdin",
+        "La Plage des Pirates (se accessibile)"
+      ],
+      "Frontierland": [
+        "Phantom Manor"
+      ],
+      "Discoveryland": [
+        "Buzz Lightyear Laser Blast",
+        "Star Tours",
+        "Les Mystères du Nautilus"
+      ],
+      "Main Street": [
+        "Liberty Arcade",
+        "Discovery Arcade",
+        "Passeggiata"
+      ],
+      "Spettacoli": [
+        "Accensione albero",
+        "Let’s Sing Christmas!",
+        "Mickey’s Dazzling Christmas Parade",
+        "Disney Tales of Magic"
+      ],
+      "Disney Village": [
+        "LEGO Store",
+        "Passaporto LEGO",
+        "McDonald’s"
+      ]
+    },
+    "schedule_status": "orari specifici da verificare",
+    "optional_candidates": [
+      "Disney Princess Holiday Season Celebration",
+      "orchestra filarmonica (da chiarire)"
+    ],
+    "priority": "Peter Pan subito, Adventure Isle e Cabane prima delle chiusure"
+  }
 }

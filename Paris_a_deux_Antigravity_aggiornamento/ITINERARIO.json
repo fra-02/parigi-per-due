@@ -1,0 +1,1243 @@
+{
+  "schema_version": "2.0",
+  "revision": "2026-12-05",
+  "name": "Paris à deux",
+  "subtitle": "Six jours, deux cœurs, mille souvenirs.",
+  "travelers": 2,
+  "hotel": {
+    "name": "Hôtel Les Jardins de Montmartre",
+    "address": "131 Rue Ordener, Paris, France",
+    "stations": [
+      {
+        "name": "Jules Joffrin",
+        "line": "12",
+        "walk_min": "3–5"
+      },
+      {
+        "name": "Simplon",
+        "line": "4",
+        "walk_min": "8"
+      }
+    ]
+  },
+  "flights": {
+    "arrival": {
+      "date": "2026-12-07",
+      "time": "12:50",
+      "airport": "Beauvais"
+    },
+    "departure": {
+      "date": "2026-12-12",
+      "time": "16:40",
+      "airport": "Orly",
+      "destination": "Roma",
+      "airline": "Wizz Air",
+      "onward": "Treno verso Napoli, dettagli mancanti"
+    }
+  },
+  "days": [
+    {
+      "id": "d1",
+      "date": "2026-12-07",
+      "stops": [
+        {
+          "id": "d1-s01",
+          "time_label": "12:50",
+          "title": "Atterraggio a Beauvais",
+          "transport_mode": null,
+          "details": "Pranzo in aeroporto: pollo o altro pasto veloce.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Atterraggio%20a%20Beauvais%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s02",
+          "time_label": "15:00",
+          "title": "Navetta Aérobus A01",
+          "transport_mode": "NAVETTA",
+          "details": "Beauvais → Paris Porte Maillot. Circa 75–100 min, traffico permettendo. Prenotata; possibilità di anticiparla da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Navetta%20A%C3%A9robus%20A01%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s03",
+          "time_label": "16:30+",
+          "title": "Porte Maillot → Hotel",
+          "transport_mode": "METRO 1 + 12",
+          "details": "Metro 1 direzione Château de Vincennes → Concorde. Cambio: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 35–55 min dal terminal; hotel 131 Rue Ordener.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d1-s04",
+          "time_label": "Dopo",
+          "title": "Villa Léandre",
+          "transport_mode": "PIEDI",
+          "details": "Dall’hotel circa 10–15 min, in salita. Se è già buio, recuperabile sabato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s05",
+          "time_label": "↓",
+          "title": "Place Dalida",
+          "transport_mode": "PIEDI",
+          "details": "Da Villa Léandre circa 3–5 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20Dalida%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s06",
+          "time_label": "↓",
+          "title": "Rue de l’Abreuvoir e Maison Rose",
+          "transport_mode": "PIEDI",
+          "details": "Da Place Dalida circa 3–5 min lungo Rue de l’Abreuvoir.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Abreuvoir%20e%20Maison%20Rose%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s07",
+          "time_label": "↓",
+          "title": "Place du Tertre",
+          "transport_mode": "PIEDI",
+          "details": "Dalla Maison Rose circa 5–8 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20du%20Tertre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s08",
+          "time_label": "↓",
+          "title": "Sacré-Cœur",
+          "transport_mode": "PIEDI",
+          "details": "Dalla piazza circa 3–5 min. Basilica e panorama.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=1",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s09",
+          "time_label": "18:30",
+          "title": "Moulin de la Galette",
+          "transport_mode": "PIEDI",
+          "details": "Dal Sacré-Cœur circa 10–15 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Moulin%20de%20la%20Galette%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s10",
+          "time_label": "↓",
+          "title": "Rue Lepic e Rue des Abbesses",
+          "transport_mode": "PIEDI",
+          "details": "Dal mulino scendere lungo Rue Lepic e raggiungere Abbesses, 10–15 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20Lepic%20e%20Rue%20des%20Abbesses%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s11",
+          "time_label": "Sera",
+          "title": "Mercatino di Montmartre",
+          "transport_mode": "PIEDI",
+          "details": "Zona Place des Abbesses, se aperto. Apertura da riconfermare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20di%20Montmartre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s12",
+          "time_label": "19:30",
+          "title": "Moulin Rouge",
+          "transport_mode": "PIEDI",
+          "details": "Da Place des Abbesses circa 10–15 min a piedi. Foto dall’esterno.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Moulin%20Rouge%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s13",
+          "time_label": "20:00",
+          "title": "KFC Pigalle",
+          "transport_mode": "PIEDI",
+          "details": "Dal Moulin Rouge verso Place Pigalle, circa 5–10 min. Colonel Original, patatine e bibita.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=KFC%20Pigalle%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d1-s14",
+          "time_label": "22:00",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 12",
+          "details": "Da KFC raggiungere Pigalle. Metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. Poi 3–5 min a piedi. 15–25 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=2",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "Non correre per recuperare un ritardo della navetta. La passeggiata prosegue nella pagina seguente.",
+        "Pioggia: basilica e cena, recuperate le stradine sabato. Muro dei Ti Amo e Fred a Montmartre esclusi."
+      ],
+      "meals": {
+        "lunch": "Aeroporto Beauvais",
+        "dinner": "KFC Pigalle",
+        "snack": "Libera"
+      }
+    },
+    {
+      "id": "d2",
+      "date": "2026-12-08",
+      "stops": [
+        {
+          "id": "d2-s01",
+          "time_label": "07:00",
+          "title": "Hotel → Disneyland",
+          "transport_mode": "METRO 12 + RER A",
+          "details": "Jules Joffrin: metro 12 direzione Mairie d’Issy → Saint-Lazare. Seguire collegamento pedonale per Auber. RER A direzione Marne-la-Vallée–Chessy, fino al capolinea. 75–90 min complessivi. Non salire sui treni per Boissy-Saint-Léger.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d2-s02",
+          "time_label": "08:30",
+          "title": "Arrivo e controlli",
+          "transport_mode": "PIEDI",
+          "details": "Dalla stazione Chessy all’ingresso Disneyland Park: 5–10 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Arrivo%20e%20controlli%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s03",
+          "time_label": "09:00",
+          "title": "Fantasyland",
+          "transport_mode": "PIEDI",
+          "details": "Da Main Street verso il castello: Peter Pan per primo. Biancaneve, Pinocchio, Alice, Casey Jr., Pays des Contes de Fées, castello e drago.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Fantasyland%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s04",
+          "time_label": "Mattina",
+          "title": "Adventureland",
+          "transport_mode": "PIEDI",
+          "details": "Da Fantasyland 5–10 min. Pirates, Adventure Isle, Cabane des Robinson, Aladdin, Plage des Pirates se accessibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Adventureland%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s05",
+          "time_label": "Pranzo",
+          "title": "Panini",
+          "transport_mode": null,
+          "details": "Pausa breve, con eventuale spettacolo compatibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Panini%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s06",
+          "time_label": "Pomeriggio",
+          "title": "Frontierland → Discoveryland",
+          "transport_mode": "PIEDI",
+          "details": "A piedi nel parco, circa 5–15 min fra le zone. Phantom Manor, Buzz, Star Tours, Nautilus.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d2-s07",
+          "time_label": "Sera",
+          "title": "Main Street e spettacoli",
+          "transport_mode": null,
+          "details": "Liberty/Discovery Arcade, albero, Let’s Sing Christmas!, parate, Disney Tales of Magic.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Main%20Street%20e%20spettacoli%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s08",
+          "time_label": "Dopo",
+          "title": "Disney Village",
+          "transport_mode": "PIEDI",
+          "details": "Dall’uscita del parco 5–10 min a piedi. LEGO Store e passaporto LEGO, McDonald’s; chiusura store alle 23 da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Disney%20Village%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d2-s09",
+          "time_label": "Tardi",
+          "title": "Rientro in hotel",
+          "transport_mode": "RER A + METRO 12",
+          "details": "RER A da Chessy verso Parigi → Auber. Collegamento a Saint-Lazare, metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin. 75–90 min. Controllare ultimo RER e ultima metro prima dello spettacolo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=3",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "Orari parate e chiusure nell’app Disney. Esclusi Meet Mickey, Disneyland Railroad e PhilharMagic."
+      ],
+      "meals": {
+        "lunch": "Panini",
+        "dinner": "McDonald’s Disney Village",
+        "snack": "Libera"
+      }
+    },
+    {
+      "id": "d3",
+      "date": "2026-12-09",
+      "stops": [
+        {
+          "id": "d3-s01",
+          "time_label": "08:15",
+          "title": "Hotel → Sainte-Chapelle",
+          "transport_mode": "METRO 4",
+          "details": "A piedi 8 min a Simplon. Metro 4 direzione Bagneux–Lucie Aubrac → Cité. Poi 5 min a piedi verso 10 Boulevard du Palais. 35–45 min complessivi; Saint-Michel chiusa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d3-s02",
+          "time_label": "09:30",
+          "title": "Sainte-Chapelle",
+          "transport_mode": null,
+          "details": "Prenotata; cappella inferiore e superiore.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sainte-Chapelle%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s03",
+          "time_label": "11:00",
+          "title": "Notre-Dame",
+          "transport_mode": "PIEDI",
+          "details": "Da Sainte-Chapelle 7–10 min, lungo Boulevard du Palais e Rue de Lutèce. Ingresso gratuito, prenotazione facoltativa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Notre-Dame%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s04",
+          "time_label": "11:45",
+          "title": "Shakespeare and Company",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare Petit Pont verso Rue de la Bûcherie, 3–6 min. 37 Rue de la Bûcherie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Shakespeare%20and%20Company%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s05",
+          "time_label": "12:15",
+          "title": "Square René Viviani",
+          "transport_mode": "PIEDI",
+          "details": "Accanto alla libreria, 1–3 min. Mercatino e pranzo verso le 12:30.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Square%20Ren%C3%A9%20Viviani%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s06",
+          "time_label": "13:30",
+          "title": "Île Saint-Louis",
+          "transport_mode": "PIEDI",
+          "details": "Raggiungere Pont de l’Archevêché e Pont Saint-Louis, 10–15 min. Passeggiata sull’isola.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=%C3%8Ele%20Saint-Louis%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s07",
+          "time_label": "14:00",
+          "title": "Aux Merveilleux de Fred",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare Pont Louis-Philippe verso 24 Rue du Pont Louis-Philippe, 5–10 min dall’isola. Cramique al cioccolato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=4",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Aux%20Merveilleux%20de%20Fred%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s08",
+          "time_label": "14:30",
+          "title": "Rue François-Miron",
+          "transport_mode": "PIEDI",
+          "details": "Da Fred 3–5 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20Fran%C3%A7ois-Miron%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s09",
+          "time_label": "15:00",
+          "title": "Rue des Rosiers",
+          "transport_mode": "PIEDI",
+          "details": "Da Rue François-Miron 5–10 min. Passeggiata nel Marais.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20des%20Rosiers%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s10",
+          "time_label": "16:00",
+          "title": "Place des Vosges",
+          "transport_mode": "PIEDI",
+          "details": "Da Rue des Rosiers 8–12 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20des%20Vosges%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s11",
+          "time_label": "17:00",
+          "title": "Hôtel de Ville",
+          "transport_mode": "PIEDI",
+          "details": "Da Place des Vosges 15–20 min. Villaggio natalizio se operativo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20de%20Ville%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s12",
+          "time_label": "18:15",
+          "title": "Imbarco Pont Neuf",
+          "transport_mode": "PIEDI",
+          "details": "Da Hôtel de Ville 15–20 min fino a Square du Vert-Galant. Seguire il punto d’imbarco del biglietto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Imbarco%20Pont%20Neuf%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s13",
+          "time_label": "18:45",
+          "title": "Crociera sulla Senna",
+          "transport_mode": null,
+          "details": "Prenotata; fine prevista 19:45.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Crociera%20sulla%20Senna%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s14",
+          "time_label": "21:00",
+          "title": "Peppe Pizzeria Étienne Marcel",
+          "transport_mode": "PIEDI",
+          "details": "Da Pont Neuf circa 1–1,3 km / 15–20 min a piedi. 11 Rue Étienne Marcel. Prenotata, orario di riferimento 21:00.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Peppe%20Pizzeria%20%C3%89tienne%20Marcel%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d3-s15",
+          "time_label": "Dopo",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 4",
+          "details": "Metro 4 da Étienne Marcel direzione Porte de Clignancourt → Simplon. Poi circa 8 min a piedi. 25–35 min complessivi. Jazz escluso.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=5",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "In caso di pioggia: tenete i monumenti del mattino e accorciate la passeggiata del Marais.",
+        "La stazione Saint-Michel della linea 4 è chiusa fino al 19 dicembre incluso. Cité e Simplon sono le fermate previste."
+      ],
+      "meals": {
+        "lunch": "Mercatino René Viviani",
+        "dinner": "Peppe Pizzeria",
+        "snack": "Fred: cramique al cioccolato"
+      }
+    },
+    {
+      "id": "d4",
+      "date": "2026-12-10",
+      "stops": [
+        {
+          "id": "d4-s01",
+          "time_label": "08:00",
+          "title": "Hotel → Orangerie",
+          "transport_mode": "METRO 12",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Uscire verso Jardin des Tuileries e camminare 5–8 min. 30–40 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s02",
+          "time_label": "09:00",
+          "title": "Musée de l’Orangerie",
+          "transport_mode": null,
+          "details": "Prenotato. Otto Ninfee, centenario Monet, archivi, altri artisti. Realtà virtuale esclusa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%E2%80%99Orangerie%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s03",
+          "time_label": "10:35",
+          "title": "Orangerie → Orsay",
+          "transport_mode": "PIEDI",
+          "details": "Attraversare la Senna sulla Passerelle Léopold-Sédar-Senghor; circa 600–800 m / 10–15 min. Prevedere margine per i controlli all’ingresso.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s04",
+          "time_label": "11:00",
+          "title": "Musée d’Orsay",
+          "transport_mode": null,
+          "details": "Prenotato, fino alle 13 circa. Livelli 5, 2, 0; orologio, Van Gogh e impressionisti.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%E2%80%99Orsay%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s05",
+          "time_label": "13:00",
+          "title": "Supermercato e pranzo",
+          "transport_mode": null,
+          "details": "Sede da scegliere lungo il tragitto; nessun ristorante prenotato.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Supermercato%20e%20pranzo%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s06",
+          "time_label": "14:30",
+          "title": "Rue de l’Université",
+          "transport_mode": "PIEDI / RER C",
+          "details": "Da Orsay 2–2,5 km / 30–35 min a piedi. Alternativa: RER C da Musée d’Orsay verso Invalides, scendere a Pont de l’Alma solo su treni che vi fermano; poi 10–15 min a piedi. Punto foto presso Avenue de la Bourdonnais. Controllare RER C sul momento.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=6",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rue%20de%20l%E2%80%99Universit%C3%A9%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s07",
+          "time_label": "14:45",
+          "title": "Musée du Quai Branly",
+          "transport_mode": "PIEDI",
+          "details": "Dal punto foto Rue de l’Université circa 5–10 min. Solo esterno, parete vegetale.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Quai%20Branly%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s08",
+          "time_label": "15:00",
+          "title": "Champ de Mars e Torre Eiffel",
+          "transport_mode": "PIEDI",
+          "details": "Da Quai Branly circa 5–15 min; passeggiare nel giardino e ai piedi della torre. Nessuna salita prevista.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Champ%20de%20Mars%20e%20Torre%20Eiffel%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s09",
+          "time_label": "15:30",
+          "title": "Pont de Bir-Hakeim",
+          "transport_mode": "PIEDI",
+          "details": "Dalla Torre Eiffel circa 1 km / 12–18 min lungo la Senna. Foto tra le colonne del ponte.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Pont%20de%20Bir-Hakeim%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s10",
+          "time_label": "15:45",
+          "title": "Île aux Cygnes → Statua della Libertà",
+          "transport_mode": "PIEDI",
+          "details": "Scendere dal ponte sull’isola e percorrere circa 850 m / 12–15 min verso Pont de Grenelle. Tappa inserita; decidete sul posto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s11",
+          "time_label": "16:15",
+          "title": "Statua → Trocadéro",
+          "transport_mode": "PIEDI / METRO 6",
+          "details": "Opzione semplice: attraversare Pont de Grenelle verso riva destra e risalire verso Trocadéro, 25–35 min a piedi. Alternativa: tornare a Bir-Hakeim (12–15 min), metro 6 direzione Charles de Gaulle–Étoile → Trocadéro. Totale circa 25–35 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s12",
+          "time_label": "16:50",
+          "title": "Trocadéro",
+          "transport_mode": null,
+          "details": "Tramonto indicativo, scintillio possibile alle 17:00. Pausa libera.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=7",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Trocad%C3%A9ro%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s13",
+          "time_label": "18:00",
+          "title": "Trocadéro → Arco di Trionfo",
+          "transport_mode": "METRO 6",
+          "details": "Metro 6 direzione Charles de Gaulle–Étoile → capolinea. 10–20 min inclusi accessi e attesa.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d4-s14",
+          "time_label": "18:15",
+          "title": "Arco di Trionfo",
+          "transport_mode": null,
+          "details": "Solo esterno; utilizzare i passaggi pedonali autorizzati.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Arco%20di%20Trionfo%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s15",
+          "time_label": "18:30",
+          "title": "Champs-Élysées",
+          "transport_mode": "PIEDI",
+          "details": "Scendere lungo il viale verso Rond-Point des Champs-Élysées: circa 15–25 min. Luminarie e vetrine.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Champs-%C3%89lys%C3%A9es%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s16",
+          "time_label": "19:00",
+          "title": "Avenue Montaigne",
+          "transport_mode": "PIEDI",
+          "details": "Da Rond-Point circa 5–10 min. Vetrine natalizie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Avenue%20Montaigne%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s17",
+          "time_label": "19:30",
+          "title": "Mercatino Champs-Élysées",
+          "transport_mode": "PIEDI",
+          "details": "Tornare verso il viale; posizione esatta dei chalet da verificare. Passeggiata e specialità natalizie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20Champs-%C3%89lys%C3%A9es%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s18",
+          "time_label": "Sera",
+          "title": "La Crêperie Française",
+          "transport_mode": null,
+          "details": "Cena prevista. Indirizzo preciso non recuperato: non è possibile indicare un percorso affidabile fino al locale.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=La%20Cr%C3%AAperie%20Fran%C3%A7aise%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d4-s19",
+          "time_label": "Dopo",
+          "title": "Rientro verso hotel",
+          "transport_mode": "METRO 12 (se Concorde)",
+          "details": "Se finite in zona Concorde: metro 12 direzione Mairie d’Aubervilliers → Jules Joffrin; 3–5 min a piedi. Se finite altrove, verificare il percorso dalla sede del ristorante.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=8",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20verso%20hotel%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "Se i musei richiedono più tempo, non sacrificare l’ingresso prenotato a Orsay. Il pomeriggio è flessibile.",
+        "Se siete in ritardo, dal Pont de Bir-Hakeim prendete subito la metro 6 verso Trocadéro; oppure dalla Torre attraversate Pont d’Iéna. La statua resta facoltativa.",
+        "Carette non è una merenda programmata. Se piove forte, mantenere i musei e valutare Le Bon Marché / Grande Épicerie come alternativa al pomeriggio."
+      ],
+      "meals": {
+        "lunch": "Supermercato da individuare",
+        "dinner": "La Crêperie Française, sede da confermare",
+        "snack": "Libera, non Carette"
+      }
+    },
+    {
+      "id": "d5",
+      "date": "2026-12-11",
+      "stops": [
+        {
+          "id": "d5-s01",
+          "time_label": "08:00",
+          "title": "Hotel → Louvre",
+          "transport_mode": "METRO 12 + 1",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Concorde. Cambio metro 1 direzione Château de Vincennes → Palais Royal–Musée du Louvre. 35–45 min con accessi. Bo&Mie solo se lungo il percorso e con tempo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d5-s02",
+          "time_label": "09:00",
+          "title": "Louvre",
+          "transport_mode": null,
+          "details": "Prenotato; guida separata, livelli −1, 0, 1, 2. Uscita prevista 12:15.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Louvre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s03",
+          "time_label": "12:15",
+          "title": "Mercatino delle Tuileries",
+          "transport_mode": "PIEDI",
+          "details": "Dal Louvre verso Jardin des Tuileries, circa 5–15 min. Pranzo e chalet.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Mercatino%20delle%20Tuileries%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s04",
+          "time_label": "13:30",
+          "title": "Bibliothèque nationale – Salle Ovale",
+          "transport_mode": "PIEDI",
+          "details": "Dal mercatino verso Rue de Rivoli, Palais Royal e Rue de Richelieu: circa 15–25 min. 58 Rue de Richelieu. Visita 14:00–14:20; gratuita senza prenotazione.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Biblioth%C3%A8que%20nationale%20%E2%80%93%20Salle%20Ovale%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s05",
+          "time_label": "14:35",
+          "title": "Place Vendôme",
+          "transport_mode": "PIEDI",
+          "details": "Dalla biblioteca circa 10–15 min. Passaggio breve, sacrificabile se in ritardo.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Place%20Vend%C3%B4me%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s06",
+          "time_label": "15:00",
+          "title": "Opéra Garnier",
+          "transport_mode": "PIEDI",
+          "details": "Da Place Vendôme circa 5–10 min a piedi. Prenotata; grande scalinata, Grand Foyer, saloni e teatro se accessibile.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=9",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Op%C3%A9ra%20Garnier%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s07",
+          "time_label": "16:20",
+          "title": "Galeries Lafayette",
+          "transport_mode": "PIEDI",
+          "details": "Dall’Opéra circa 5 min a piedi. Cupola, albero, terrazza se aperta.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s08",
+          "time_label": "18:00",
+          "title": "Printemps Haussmann",
+          "transport_mode": "PIEDI",
+          "details": "Da Galeries Lafayette circa 3–5 min. Vetrine e allestimenti.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Printemps%20Haussmann%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s09",
+          "time_label": "19:00",
+          "title": "Merenda e tempo libero",
+          "transport_mode": null,
+          "details": "Eventuale Lafayette Gourmet, shopping e luminarie.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Merenda%20e%20tempo%20libero%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s10",
+          "time_label": "20:45",
+          "title": "Trasferimento Jungle Palace",
+          "transport_mode": "METRO 7",
+          "details": "A piedi verso Chaussée d’Antin–La Fayette. Metro 7 direzione La Courneuve–8 Mai 1945 → Gare de l’Est. Poi 4–5 min a piedi. 15–25 min complessivi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Trasferimento%20Jungle%20Palace%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s11",
+          "time_label": "21:30",
+          "title": "Jungle Palace",
+          "transport_mode": null,
+          "details": "Prenotato per due, 12 Rue de la Fidélité.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Jungle%20Palace%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d5-s12",
+          "time_label": "23:30",
+          "title": "Rientro in hotel",
+          "transport_mode": "METRO 4 (o 4 + 12)",
+          "details": "Gare de l’Est: metro 4 direzione Porte de Clignancourt → Simplon; poi circa 8 min a piedi. Alternativa: scendere a Marcadet–Poissonniers, cambio metro 12 direzione Mairie d’Issy → Jules Joffrin; poi 3–5 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=10",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Rientro%20in%20hotel%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "Puntate ad arrivare all’Opéra 10–15 min prima: se c’è coda in biblioteca, riducete la visita o andate direttamente all’Opéra.",
+        "Calcolare 25–40 min per il rientro. Uber/Bolt diretto se preferite evitare il tragitto a piedi di notte. Controllare gli ultimi treni."
+      ],
+      "meals": {
+        "lunch": "Mercatino Tuileries",
+        "dinner": "Jungle Palace",
+        "snack": "Lafayette Gourmet facoltativo"
+      }
+    },
+    {
+      "id": "d6",
+      "date": "2026-12-12",
+      "stops": [
+        {
+          "id": "d6-s01",
+          "time_label": "08:00",
+          "title": "Colazione e check-out",
+          "transport_mode": null,
+          "details": "Boulangerie vicino all’hotel; alle 08:45 deposito bagagli da verificare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Colazione%20e%20check-out%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d6-s02",
+          "time_label": "09:00",
+          "title": "Villa Léandre",
+          "transport_mode": "PIEDI",
+          "details": "Dall’hotel 10–15 min a piedi.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Villa%20L%C3%A9andre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d6-s03",
+          "time_label": "09:20",
+          "title": "Place Dalida → Maison Rose",
+          "transport_mode": "PIEDI",
+          "details": "Villa Léandre–Dalida 3–5 min; Rue de l’Abreuvoir–Maison Rose altri 3–5 min.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d6-s04",
+          "time_label": "09:45",
+          "title": "Sacro Cuore e Place du Tertre",
+          "transport_mode": "PIEDI",
+          "details": "Maison Rose–basilica 8–12 min; basilica–piazza 3–5 min. Artisti e possibile ritratto di coppia.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Sacro%20Cuore%20e%20Place%20du%20Tertre%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d6-s05",
+          "time_label": "11:15",
+          "title": "Souvenir e supermercato",
+          "transport_mode": "PIEDI",
+          "details": "Au Singe qui lit in zona Place du Tertre; poi rientro verso Rue Ordener, 15–25 min. Supermercato vicino all’hotel da individuare. Pranzo da asporto.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Souvenir%20e%20supermercato%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d6-s06",
+          "time_label": "11:40",
+          "title": "Recupero bagagli",
+          "transport_mode": null,
+          "details": "Non aggiungere visite lontane.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Recupero%20bagagli%2C%20Paris%2C%20France"
+        },
+        {
+          "id": "d6-s07",
+          "time_label": "12:00",
+          "title": "Hotel → Orly",
+          "transport_mode": "METRO 12 + 14",
+          "details": "Metro 12 da Jules Joffrin direzione Mairie d’Issy → Madeleine. Cambio metro 14 direzione Aéroport d’Orly → capolinea. 75–90 min complessivi, incluso cammino e attese. Arrivo previsto 13:15–13:30.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": null
+        },
+        {
+          "id": "d6-s08",
+          "time_label": "16:40",
+          "title": "Volo Wizz Air per Roma",
+          "transport_mode": null,
+          "details": "Successivo treno verso Napoli; orario e aeroporto romano da recuperare.",
+          "timing_status": "indicativo",
+          "source": "guide/Paris_a_deux_trasporti_dettagliati.pdf#page=11",
+          "navigation_status": "da_verificare",
+          "maps_search": "https://www.google.com/maps/search/?api=1&query=Volo%20Wizz%20Air%20per%20Roma%2C%20Paris%2C%20France"
+        }
+      ],
+      "notes": [
+        "Controllare terminal e accesso aeroportuale del titolo di trasporto. Se piove, colazione e acquisti vicino all’hotel."
+      ],
+      "meals": {
+        "lunch": "Da asporto, supermercato vicino hotel",
+        "dinner": "In viaggio",
+        "snack": "Libera"
+      }
+    }
+  ],
+  "bookings": [
+    {
+      "name": "Navetta Beauvais",
+      "date": "2026-12-07",
+      "time_reference": "15:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    },
+    {
+      "name": "Disneyland Park",
+      "date": "2026-12-08",
+      "time_reference": null,
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Sainte-Chapelle",
+      "date": "2026-12-09",
+      "time_reference": "09:30",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Crociera Senna",
+      "date": "2026-12-09",
+      "time_reference": "18:45",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    },
+    {
+      "name": "Peppe Pizzeria Étienne Marcel",
+      "date": "2026-12-09",
+      "time_reference": "21:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Orangerie",
+      "date": "2026-12-10",
+      "time_reference": "09:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Orsay",
+      "date": "2026-12-10",
+      "time_reference": "11:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Louvre",
+      "date": "2026-12-11",
+      "time_reference": "09:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Opéra Garnier",
+      "date": "2026-12-11",
+      "time_reference": "15:00",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": false,
+      "ticket_reference": null
+    },
+    {
+      "name": "Jungle Palace",
+      "date": "2026-12-11",
+      "time_reference": "21:30",
+      "booking_status": "confermata_dall_utente",
+      "time_confirmed": true,
+      "ticket_reference": null
+    }
+  ],
+  "museums": [
+    {
+      "id": "orangerie",
+      "pdf": "guide/Orangerie_percorso_schematico_aggiornato.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nORIENTAMENTO\n\n\nPrima Monet, poi gli altri\nSeguite le tappe numerate. I livelli sono 0, −1 e −2; non ci sono piani\nsuperiori da visitare.\n\n\n   0 | Tappa 1 — Le due sale ovali\n   Ingresso → rotonda → sala 1 → sala 2. Tutte le otto Ninfee, senza\n   eccezioni.\n\n\n   −1 | Solo passaggio\n   Usate le scale o l’ascensore verso il livello −2. Nessuna sosta\n   programmata; realtà virtuale esclusa.\n\n\n   −2 | Tappa 2 — Mostra del centenario\n   Cercate «Monet, peindre le temps». Percorrete l’intera esposizione:\n   solo Monet.\n\n\n   −2 | Tappa 3 — Focus\n   «Monet à l’œuvre»: lettere, fotografie e documenti familiari.\n\n\n   −2 | Tappa 4 — Altri artisti\n   Collezione Walter-Guillaume / Les Arts à Paris. Poi risalite al livello\n   0 e seguite Sortie.\n\nPriorità: Ninfee e mostra completa. Avete Orsay alle 11:00: uscita consigliata\n10:35–10:40. Focus e altri pittori secondo il tempo rimasto.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                  11"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nPERCORSO 01 • PIANO 0\n\nLe due sale ovali\nAll’ingresso passate l’accoglienza e andate dritto verso la piccola\nrotonda. Le due sale sono consecutive.\n\n\n\n\n                                 Les Deux Saules\n\n           Le Matin aux saules     SALA 2\n                                             Le Matin clair aux saules\n\n\n                           Reflets d’arbres\n\n\n\n                                 Reflets verts\n\n           Les Nuages              SALA 1\n                                             Matin\n\n\n                           Soleil couchant\n\n\n\n                                  Piccola rotonda\n\n\n                                                                          Scale\n                                 Accueil / ingresso                      −1 / −2\n\n\nDopo la sala 2 tornate alla rotonda e all’area di accoglienza. Guardando\nverso le Ninfee, le scale per i piani inferiori sono sulla destra. Schema\norientativo, non in scala.\n\n\nORANGERIE • GUIDA DI VISITA                                                        1 2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nPERCORSO 02 • PIANO −2\n\nDove andare dopo\nScendete al −2. Qui ci sono tre ambienti distinti: mostra del\ncentenario, sala Focus e collezione permanente.\n\n\n\n\n                            COLLEZIONE\n                           Les Arts à Paris\n                             Altri pittori\n\n\n\n\n                                                                Scale\n                         FOCUS                                da 0 / −1\n                         Archivi\n\n\n\n\n                                                             Ascensore\n          MOSTRA TEMPORANEA\n          Monet, peindre le temps\n\n\n\n\n1. Dalle scale cercate Exposition temporaire. 2. Finita la mostra, cercate\nFocus. 3. Proseguite nella zona Les Arts à Paris. Per uscire tornate alle\nscale. Le frecce indicano l’ordine di visita, non i singoli corridoi.\n\n\nORANGERIE • GUIDA DI VISITA                                               2 3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / LIVELLO −2\n\n\nMonet: città e natura\nDopo le Ninfee scendete al −2. Entrate nell’esposizione temporanea.\nLe lettere A–C indicano gruppi tematici, non numeri di stanze.\n\n\n   A | Accélération et modernité\n   Stazioni, treni e ponti.\n   □ Le Pont de l’Europe. Gare Saint-Lazare\n   □ La Gare Saint-Lazare (Londra)*\n   □ La Gare Saint-Lazare (Orsay)*\n   □ Train dans la campagne*\n   □ Le Pont du chemin de fer à Argenteuil*\n   □ La Promenade d’Argenteuil*\n\n\n   B | Séries et instantanés / Les Peupliers\n   Scogliere, ghiaccio e pioppi.\n   □ Étretat, la Manneporte, reflets sur l’eau*\n   □ Les Glaçons / Débâcle sur la Seine*\n   □ Les Peupliers au bord de l’Epte\n   □ Effet de vent, série des peupliers*\n\n\n   C | Les Meules — I covoni\n   □ Meules, fin de l’été\n   □ Meule, effet de neige, soleil\n   □ Meule au soleil*\n   □ Meules, derniers rayons de soleil*\n\n* Titoli già raccolti nei materiali della guida precedente, presenza da verificare. Non\nè un inventario certificato: osservate anche le tele non elencate.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                    24"
+        },
+        {
+          "page": 5,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / CONTINUA\n\n\nMonet: luce e nebbia\nRimanete nella mostra temporanea. Seguite i pannelli francesi e\nconfrontate lo stesso soggetto nelle diverse condizioni di luce.\n\n\n   D | Les Cathédrales — Rouen\n   □ Le Portail, soleil matinal. Harmonie bleue\n   □ Cathédrale de Rouen, effet de soleil, fin de journée\n   □ Le Portail, brouillard matinal\n   □ Le Portail et la tour Saint-Romain, effet du matin*\n   □ Le Portail, temps gris. Harmonie grise*\n   □ Le Portail et la tour Saint-Romain, plein soleil*\n\n\n   E | Les Parlements — Londra\n   □ Le Parlement de Londres, effet de brouillard\n   □ Londres, le Parlement. Trouée de soleil dans le brouillard*\n   □ Londres, le Parlement, reflets sur la Tamise*\n   □ Charing Cross Bridge, fumées dans le brouillard, impression\n\n\n   F | Les Matinées sur la Seine\n   □ Matin sur la Seine près de Giverny\n   □ Bras de Seine près de Giverny*\n\n* Presenza da verificare. Proseguite verso Giverny senza uscire dall’esposizione.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                     35"
+        },
+        {
+          "page": 6,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 2 / ULTIMA PARTE\n\n\nMonet: il giardino\nQueste tele non sono le otto composizioni monumentali già viste al\npiano 0. Osservatele tutte.\n\n\n   G | Cycle et durée / Un pont emblématique\n   □ Le Bassin aux nymphéas, harmonie verte\n   □ Bassin aux nymphéas, le pont\n   □ Le Pont japonais (1918–19, Marmottan 5177)\n   □ Le Pont japonais (1918–24, Marmottan 5094)*\n   □ Le Pont japonais (1918–24, Larock-Granoff)*\n   □ Le Pont japonais (1918–24, collezione privata)\n\n\n   H | Les Nymphéas / Monumentalité et enveloppement\n   □ Nymphéas avec reflets de hautes herbes*\n   □ Nymphéas bleus\n   □ Nymphéas (1914–17, Marmottan 6085)\n   □ Nymphéas (1914–17, Marmottan 5085)*\n   □ Iris et nymphéas\n   □ Glycines\n   □ L’Allée de rosiers\n\n\n   Dove andare dopo\n   Terminata l’intera mostra, cercate il cartello FOCUS per gli archivi\n   di Monet.\n\n* Presenza da verificare. I temi seguono il percorso ufficiale; la posizione esatta di\nogni tela non è pubblicata.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                                     46"
+        },
+        {
+          "page": 7,
+          "text": "PARIS À DEUX / 10 DICEMBRE 2026\n\nTAPPA 3 E 4 / LIVELLO −2\n\n\nArchivi e altri pittori\nDopo la mostra, visitate il Focus e la collezione permanente. Sono\nambienti separati dalla mostra del centenario.\n\n\n  3 | Focus — Monet à l’œuvre\n  Lettere, fotografie storiche e documenti familiari. Non è una sala di\n  dipinti. Cercate il ritratto di Monet di Nadar, se esposto.\n\n\n  4A | Grandi moderni — Walter-Guillaume\n  Rousseau: La Noce; La Carriole du père Junier.\n  Picasso: Femme au tambourin; Grande Baigneuse.\n  Derain: Arlequin et Pierrot.\n  Modigliani: Paul Guillaume, Novo Pilota; Antonia.\n  Matisse: Odalisque à la culotte rouge; Les Trois Sœurs.\n\n\n  4B | Sale dedicate ai pittori\n  Renoir: Jeunes filles au piano; Claude Renoir en clown; Gabrielle et\n  Jean.\n  Cézanne: Pommes et biscuits; Portrait de Madame Cézanne; Le\n  Rocher rouge.\n\n\n  4C | Altre opere, se c’è tempo\n  Soutine: Le Petit Pâtissier. Utrillo: La Maison Bernot.\n  Laurencin: Portrait de Mademoiselle Chanel.\n  Monet: Argenteuil, se esposto.\n\n4A–C sono gruppi orientativi, non sale numerate. Esposizione delle singole opere da\nverificare. Risalite al piano 0 e seguite Sortie.\n\n\n\n\nORANGERIE / 09:00 — 10:35 circa                                               57"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    },
+    {
+      "id": "orsay",
+      "pdf": "guide/Orsay_guida_finale.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nORIENTAMENTO\n\nPrima in alto, poi giù\n11:00–13:00 circa. Monet è già la priorità all’Orangerie.\n\n\n\n   0 | Ingresso\n   Seguite Impressionnisme / Niveau 5 e salite subito.\n\n\n   5 | Prima tappa\n   Orologio, impressionisti, Degas, Van Gogh. Sale 28–36.\n\n\n   4 e 3 | Facoltativi\n   Arti decorative e Art Nouveau nel Pavillon Amont.\n\n\n   2 | Seconda tappa\n   Salone delle feste, terrazze e sculture.\n\n\n   0 | Ultima tappa\n   Pittura, grande navata, orologio dorato e uscita.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture       1"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA 1 / LIVELLO 5\n\nOrologio e impressionisti\nSeguite la galleria dal Salon de l’horloge verso le sale numerate.\n\n\n\n   28 | Orologio panoramico\n   Foto davanti al quadrante. Secondo orologio vicino al Café Campana.\n\n\n   29–35 | Impressionisti\n   Cézanne, Manet, Morisot, Pissarro e Renoir. Monet: solo Papaveri, Gazza\n   e Donne in giardino se esposti, senza ripetere le serie.\n\n\n   31 | Degas\n   La Classe de danse; Danseuses montant un escalier; Dans un café\n   (presenza da controllare).\n\n\n   32 | Degas\n   Petite danseuse de quatorze ans: osservate postura e tutù. Sala indicata\n   dalla scheda ufficiale.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                         2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA 1 / LIVELLO 5\n\nVan Gogh e altri artisti\nProseguite verso la sala 36. Non tornate indietro per completare Monet.\n\n\n\n   36 | Van Gogh\n   Autoritratto, Camera ad Arles, Dottor Gachet, L’Italienne, Eugène Boch:\n   cercate i titoli, se esposti.\n\n\n   37–40 | Facoltative\n   Neoimpressionismo: Seurat e Signac.\n\n\n   43–47 | Facoltative\n   Pont-Aven, Gauguin, Redon, Nabis, Chat noir e cinema delle origini.\n\n\n   Opere da non cercare\n   Piallatori di parquet: non esposto secondo la scheda attuale. Notte stellata\n   sul Rodano, Spigolatrici e Arearea risultavano in prestito; Bal du moulin de\n   la Galette non esposto nella verifica precedente.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                             3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPE 2 E 3 / LIVELLI 2 E 0\n\nBelle Époque e stazione\nScendete direttamente al 2, oppure passate dai livelli 4 e 3 se avete tempo.\n\n\n\n   2 / 51 | Salone delle feste\n   Specchi, dorature e lampadari dell’antico hotel, se accessibile.\n\n\n   2 | Terrazza Rodin\n   Cercate la Porta dell’Inferno, grande composizione ispirata a Dante;\n   posizione precisa da chiedere.\n\n\n   2 / 61–72 | Facoltative\n   Art Nouveau, Toulouse-Lautrec e Nabis.\n\n\n   0 / 14 | Manet\n   Olympia e Colazione sull’erba, se esposte.\n\n\n   0 / 3, 5, 6–7 | Pittura\n   Cabanel: Nascita di Venere (3); Millet: Angelus (5); Courbet: Atelier (7).\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                           4"
+        },
+        {
+          "page": 5,
+          "text": "PARIS À DEUX / ORSAY / 10 DICEMBRE\n\n\nTAPPA FINALE\n\nNavata e uscita\nAl livello 0 ammirate la volta della stazione, le sculture e l’orologio dorato.\nSeguite Sortie.\n\n\n\n   Priorità se avete poco tempo\n   Orologio, Degas, Van Gogh, salone delle feste, Manet, navata. Le\n   aggiunte sono soste brevi, non obblighi.\n\n\n   Fonti e verifica\n   Numeri ereditati dalla guida precedente; le nuove sale 3, 5 e 32 sono\n   indicate nelle schede ufficiali. Gli allestimenti possono cambiare.\n\n\n   Piantina e opere\n   www.musee-orsay.fr/fr/visite — cercate la piantina aggiornata. Schede\n   ufficiali: petite-danseuse-de-quatorze-ans-961, naissance-de-venus-98,\n   langelus-345, porte-de-lenfer-15645.\n\n\n\n\nPercorso orientativo • verificare cartelli e aperture                             5"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    },
+    {
+      "id": "louvre",
+      "pdf": "guide/Louvre_elenco_opere_completo.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livelli −1 e 0\n\n\n\n  1     LIVELLO −1\nSala 102 • Richelieu — Cour Marly\n    Cavalli di Marly — Guillaume Coustou\n    Corte monumentale e sculture francesi\n\nSala 133 • Sully — facoltativa\n    Fortezza medievale: mura e fossato\n\n\n\n  2     LIVELLO 0\nSala 227 • Richelieu\n    Codice di Hammurabi\n\nSala 229 • Richelieu\n    Palazzo assiro di Khorsabad e tori alati\n\nSala 345 • Sully\n    Venere di Milo\n\nSala 403 • Denon — Galleria Michelangelo\n    Schiavo morente — Michelangelo\n    Schiavo ribelle — Michelangelo\n    Amore e Psiche — Antonio Canova\n\nPoi salite al livello 1. Chiedete al personale il passaggio per la sala 403 se le sale adiacenti sono chiuse.\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                          1"
+        },
+        {
+          "page": 2,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livello 1\n\n\n\n  3     LIVELLO 1 — prima parte\nSale 544–545 • Richelieu\n    Appartamenti di Napoleone III: Grand Salon\n    Salone-teatro e grande sala da pranzo\n\nSala 635 • Sully — facoltativa\n    Scriba seduto\n\nSala 663 • Sully — facoltativa\n    Sarcofago degli sposi\n\nSala 700 • Denon — CHIUSA\n    La Libertà che guida il popolo — Eugène Delacroix\n    La Zattera della Medusa — Théodore Géricault\n\nSala 700 chiusa dal 1 al 15 dicembre 2026. Non cercate le opere lì: chiedete se sono ricollocate.\n\nSala 702 • Denon\n    Incoronazione di Napoleone — Jacques-Louis David\n    Giuramento degli Orazi — Jacques-Louis David\n    Le Sabine — Jacques-Louis David\n    La grande odalisca — Jean-Auguste-Dominique Ingres\n\nSala 703 • Denon\n    Vittoria (Nike) di Samotracia e scalone Daru\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                    2"
+        },
+        {
+          "page": 3,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nPercorso in ordine di visita • livello 1 (continua)\n\n\n\n  3     LIVELLO 1 — seconda parte\nSala 705 • Denon — Galleria di Apollo\n    Soffitto dorato e decorazioni reali\n    Apollo vincitore del serpente Pitone — Delacroix\n\nSala 708 • Denon\n    Salon Carré: ambiente monumentale (di passaggio)\n\nSala 710 • Denon — Grande Galerie\n    Vergine delle rocce — Leonardo da Vinci\n    Sant’Anna, la Vergine e il Bambino — Leonardo da Vinci\n    San Giovanni Battista — Leonardo da Vinci\n    Belle Ferronnière — Leonardo da Vinci (verificare presenza)\n    La Belle Jardinière — Raffaello\n\nSala 711 • Denon — Salle des États\n    Gioconda — Leonardo da Vinci\n    Nozze di Cana — Paolo Veronese\n\nOgni opera ha una casella separata. Le sale indicano il riferimento del catalogo, non garantiscono la\npresenza il giorno della visita.\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                        3"
+        },
+        {
+          "page": 4,
+          "text": "PARIS À DEUX / 11 DICEMBRE 2026\n\n\n\nLouvre\nUltima tappa • livello 2\n\n\n\n  4     LIVELLO 2\nSala 837 • Richelieu\n    La merlettaia — Johannes Vermeer\n    L’Astronomo — Johannes Vermeer\n\nSala 912 • Sully — extra, se resta tempo\n    Il baro con l’asso di quadri — Georges de La Tour\n\nSala 940 • Sully — extra, se resta tempo\n    Il bagno turco — Jean-Auguste-Dominique Ingres\n\nIl livello 2 è facoltativo se siete in ritardo: avete appuntamento all’Opéra nel pomeriggio. Uscita\nobiettivo 12:15.\n\n\n\n\n  CONTROLLI PRIMA DELLA VISITA\nLe sale e le opere possono cambiare. Le opere tratte dalla vostra lista sono tutte riportate, anche\nquelle non accessibili. Gli extra non devono compromettere le tappe principali. Non è stato verificato\nindividualmente ogni dipinto per l’11 dicembre.\n\n\nCalendario ufficiale delle aperture\n\nCatalogo e mappa delle sale\n\nSelezione ufficiale dei capolavori\n\n\n\n\n09:00–12:15 • Percorso di visita                                                                         4"
+        }
+      ],
+      "status": "guida precedente; verificare esposizione e sale, non inventare"
+    }
+  ],
+  "budget": {
+    "currency": "EUR",
+    "target_min": 400,
+    "target_max": 500,
+    "for_two": true,
+    "exclude_already_paid": true,
+    "scenario_previous": {
+      "daily": [
+        45,
+        70,
+        80,
+        75,
+        95,
+        25
+      ],
+      "transport": 64.8,
+      "total": 454.8
+    },
+    "status": "scenario storico, non preventivo aggiornato; tariffa pass da verificare"
+  },
+  "excluded": [
+    "Jazz",
+    "Parc Floral",
+    "Maison du Danemark",
+    "Realtà virtuale Monet",
+    "Carette come merenda",
+    "Meet Mickey",
+    "Disneyland Railroad",
+    "Mickey’s PhilharMagic",
+    "Secondo parco Disney",
+    "Boulangerie Marinette",
+    "Maison Louvard"
+  ],
+  "pending": [
+    "Notre-Dame ingresso gratuito facoltativo",
+    "Navigo settimanale e copertura aeroporti",
+    "Orari biglietti musei e Peppe",
+    "Sede Crêperie Française",
+    "Supermercati e Bo&Mie",
+    "Mercatini effettivi",
+    "Disney orari parate, chiusure, LEGO Store",
+    "Treno Roma–Napoli",
+    "Meteo e lavori rete",
+    "Coordinate e foto con licenze",
+    "Verifica opere e sale musei"
+  ],
+  "disneyland": {
+    "date": "2026-12-08",
+    "zones": {
+      "Fantasyland": [
+        "Peter Pan’s Flight",
+        "Biancaneve",
+        "Pinocchio",
+        "Alice’s Curious Labyrinth",
+        "Casey Jr.",
+        "Le Pays des Contes de Fées",
+        "Castello della Bella Addormentata (interno e galleria)",
+        "La Tanière du Dragon"
+      ],
+      "Adventureland": [
+        "Pirates of the Caribbean",
+        "Adventure Isle",
+        "La Cabane des Robinson",
+        "Le Passage Enchanté d’Aladdin",
+        "La Plage des Pirates (se accessibile)"
+      ],
+      "Frontierland": [
+        "Phantom Manor"
+      ],
+      "Discoveryland": [
+        "Buzz Lightyear Laser Blast",
+        "Star Tours",
+        "Les Mystères du Nautilus"
+      ],
+      "Main Street": [
+        "Liberty Arcade",
+        "Discovery Arcade",
+        "Passeggiata"
+      ],
+      "Spettacoli": [
+        "Accensione albero",
+        "Let’s Sing Christmas!",
+        "Mickey’s Dazzling Christmas Parade",
+        "Disney Tales of Magic"
+      ],
+      "Disney Village": [
+        "LEGO Store",
+        "Passaporto LEGO",
+        "McDonald’s"
+      ]
+    },
+    "schedule_status": "orari specifici da verificare",
+    "optional_candidates": [
+      "Disney Princess Holiday Season Celebration",
+      "orchestra filarmonica (da chiarire)"
+    ],
+    "priority": "Peter Pan subito, Adventure Isle e Cabane prima delle chiusure"
+  }
+}

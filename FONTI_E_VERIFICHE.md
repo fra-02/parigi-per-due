@@ -1,28 +1,25 @@
-# Registro fonti — 24 novembre 2026
-## Verificato in questa sessione
-- https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-semaine — 32,40 € per tutte le zone, settimana lunedì–domenica; acquisto settimana successiva dal venerdì. Due pass 64,80 €. Verificare supporti individuali e copertura precisa tragitti aeroportuali; Beauvais navetta separata.
-- https://www.disneylandparis.com/it-it/le-stagioni/natale-a-disneyland-paris — stagione 7 novembre–6 gennaio, due parate al giorno, albero Town Square, orari variabili, spettacoli modificabili o cancellabili per maltempo. Non conferma gli orari del giorno 8.
-- https://www.paris.fr/evenements/marche-de-noel-des-champs-elysees-126815 — 22 novembre–4 gennaio, accesso gratis, giovedì 10–22, tra Concorde e Rond-Point.
-- https://ws-paris-v4.paris.fr/pages/les-champs-elysees-a-l-heure-des-illuminations-25395 — luci dalle 17 fino al 4 gennaio.
-- https://www.paris.fr/evenements/marches-de-noel-2026-le-calendrier-complet-126813 — calendario comunale da usare per gli altri mercatini.
-## Dati forniti dalla coppia
-Voli 7 dicembre Beauvais 12:50 e 12 dicembre Orly 16:40 Wizz Air; navetta 15; hotel Jardins de Montmartre; Disneyland Park 8; Sainte-Chapelle, crociera 9 alle 18:45, Orangerie, Orsay e Louvre prenotati. Nessun voucher acquisito. Orari dei musei indicativi; nessun QR o numero prenotazione disponibile.
-## Fonti da consultare e attività aperte (non verificate in questa sessione)
-- https://www.aeroportparisbeauvais.com/ — voucher, fermata A01, possibilità corsa precedente.
-- https://www.ratp.fr/ e https://www.iledefrance-mobilites.fr/ — percorsi, lavori 7–12 dicembre, RER A serale e Orly linea 14.
-- https://www.disneylandparis.com/ — orari 8 dicembre, chiusure attrazioni, finale, ristoranti e spettacoli; orari proposti 09–21 non confermati.
-- https://www.lego.com/ — store Disney Village, orario, passaporto e timbri; non garantire disponibilità.
-- https://www.sainte-chapelle.fr/ e https://www.notredamedeparis.fr/ — ingresso, controlli, prenotazioni.
-- https://www.vedettesdupontneuf.com/ — confrontare operatore sul voucher, battello coperto, durata, molo.
-- https://auxmerveilleux.com/ — sede Fred, orari e prezzi.
-- https://www.sunset-sunside.com/ e https://www.caveaudelahuchette.fr/ — concerto 9 dicembre, orari, posti seduti, prezzo e bevande.
-- https://www.musee-orangerie.fr/ e https://www.musee-orsay.fr/ — opere esposte, orari e caffè.
-- https://www.toureiffel.paris/ — luci/scintillio e accessibilità; 17 non garantito.
-- https://www.louvre.fr/ — sale aperte l'11, appartamenti Napoleone III, opere.
-- https://www.operadeparis.fr/ — disponibilità visita 14:30, tariffe età/residenza, accesso sala.
-- https://haussmann.galerieslafayette.com/ e https://www.printemps.com/ — decorazioni 2026, orari/terrazze/pattinaggio.
-- https://www.ephemera-group.com/ — Jungle Palace menu e disponibilità 11 dicembre 20:00.
-- https://wizzair.com/ — check-in, terminal sul biglietto e bagagli; hotel: checkout e deposito.
-- https://meteofrance.com/ — meteo da ricontrollare vicino alla partenza; nessuna previsione a lunga distanza va trattata come certezza.
-## Limiti e regole
-Le precedenti risposte contenevano dettagli non riconfermati; non ereditarli come verificati. Tutti i prezzi gastronomici, tempi a piedi, indirizzi non controllati, orari delle proposte e immagini sono da validare. In particolare Galette Café e Alexine: controllare indirizzo prima dell'uso. Mur des Je t’aime escluso per possibile chiusura, verificare solo se si vuole recuperarlo. Niente disponibilità ristoranti controllata live; nessuna prenotazione effettuata. Nessuna foto scaricata, nessuna coordinata verificata; i link Citymapper provvisori richiedono completamento e test, Maps usa query per indirizzo. Il documento è base dati e brief, non app già funzionante. Antigravity deve mantenere stati separati per fatto verificato, dato utente, stima e ipotesi, conservare fonte e data per campo.
+# Registro fonti e verifiche — 5 dicembre 2026
+## Provenienza
+Questo aggiornamento deriva dalla conversazione e dai PDF più recenti, non da una nuova ricerca live. Le guide originali sono incluse in guide/. Il PDF trasporti è datato 2 dicembre; le informazioni operative possono cambiare. Il JSON conserva le righe e le istruzioni originali. Prenotazioni confermate dall'utente, non accesso diretto ai biglietti. Non confondere conferma dell'attività con orario verificato.
+## Fonti da consultare prima della pubblicazione
+| Ambito | Fonte ufficiale | Controllo |
+|---|---|---|
+| Trasporti | https://www.ratp.fr/travaux ; https://www.ratp.fr/itineraires | Saint-Michel M4 chiusa fino al 19/12 secondo PDF; lavori, ultime corse, direzioni e stazioni; validare tutti i tragitti |
+| Navigo | https://www.iledefrance-mobilites.fr/ | prezzo settimanale, supporto, copertura RER A e Orly; 32,40 €/persona è dato storico |
+| Beauvais | https://www.aerobus.fr/ | destinazione effettiva del biglietto (Porte Maillot nel PDF), anticipo navetta, durata |
+| Disneyland | https://www.disneylandparis.com/ | orari dell'8, spettacoli, chiusure attrazioni, LEGO Store 23:00 indicativo, ultimo RER |
+| Notre-Dame | https://www.notredamedeparis.fr/ | ingresso libero, prenotazione facoltativa, fasce e accessibilità |
+| Sainte-Chapelle | https://www.sainte-chapelle.fr/ | ingresso e controlli |
+| Libreria | https://www.shakespeareandcompany.com/ | orari e coda, 37 Rue de la Bûcherie |
+| BnF | https://www.bnf.fr/ | Salle Ovale, 58 Rue de Richelieu, gratuita senza prenotazione secondo piano precedente; orari |
+| Orangerie | https://www.musee-orangerie.fr/ | mostra centenario, lista opere e allestimento, Focus, collezione; non inventare stanze |
+| Orsay | https://www.musee-orsay.fr/fr/visite | sale, prestiti, orologio, opere realmente esposte; controllare Rodin e livello Van Gogh |
+| Louvre | https://www.louvre.fr/ ; https://collections.louvre.fr/ | calendario 11/12, sala 700 indicata chiusa 1–15/12, ricollocazioni, singole opere |
+| Opéra | https://www.operadeparis.fr/ | visita, accesso auditorium, orario biglietto |
+| Mercatini | https://www.paris.fr/ | Montmartre, René Viviani, Hôtel de Ville, Champs-Élysées (non assumere esistenza), Tuileries |
+| Meteo | https://meteofrance.com/ | pioggia, vento e temperature per 7–12 dicembre |
+| Ristoranti | siti ufficiali dei singoli locali | Peppe 11 Rue Étienne Marcel, Jungle Palace 12 Rue de la Fidélité, KFC, McDonald's; sede Crêperie Française, supermercati, Bo&Mie, menu e prezzi |
+## Regole evidenza
+Per ogni verifica salvare URL effettivo, data di consultazione, data di validità, esito e campo modificato. Se fonte indisponibile o contraddittoria, lasciare dato da confermare e mostrare avviso. Non cambiare prenotazioni, pasti scelti o esclusioni senza conferma utente. Foto/coordinate/link Citymapper ancora da acquisire e testare. Nessuna nuova verifica online è stata effettuata in questo pacchetto. Il PDF Disney aggiornato della vecchia chat non è disponibile qui: preservare eventuali dettagli già presenti nell'app.
+## Priorità
+Controllare prima navetta, Navigo, metro, orari effettivi biglietti, mercatini e Disney, quindi sedi dei pasti e guide. La Statua della Libertà resta nel percorso ma è flessibile; biblioteca e Opéra vanno conciliati con l'ingresso prenotato. Orangerie tutta Monet in 95 minuti è ambizioso: proteggere ingresso Orsay.

@@ -57,11 +57,37 @@ export interface NearbyPlace {
   verifiedAt?: string;
 }
 
+export type DayPeriod = 'mattina' | 'pranzo' | 'pomeriggio' | 'sera';
+
+export interface TransferLineBadge {
+  label: string;
+  bgColor: string;
+  textColor: string;
+}
+
+export interface TransferSegment {
+  mode: 'PIEDI' | 'METRO' | 'RER' | 'METRO_RER' | 'NAVETTA' | 'BUS' | 'DA_VERIFICARE';
+  modeLabel: string;
+  distanceLabel: string | null;
+  durationLabel: string | null;
+  departureStation?: string | null;
+  lines?: TransferLineBadge[];
+  direction?: string | null;
+  changes?: string | null;
+  arrivalStation?: string | null;
+  finalWalk?: string | null;
+  rawDetails: string;
+  isUncertain?: boolean;
+  mapsUrl?: string | null;
+  citymapperUrl?: string | null;
+}
+
 export interface Activity {
   id: string;
   dayDate: string;
   time: string;
   timeStatus: 'user_confirmed' | 'indicative';
+  period?: DayPeriod;
   durationMinutes: number;
   name: string;
   address: string;
@@ -80,6 +106,9 @@ export interface Activity {
   weather: WeatherSuitability;
   status: ActivityStatus;
   priority: 'alta' | 'media' | 'bassa';
+  isFlexibleSkip?: boolean;
+  navigationStatus?: 'verificato' | 'da_verificare';
+  transferFromPrev?: TransferSegment | null;
   nearby: NearbyPlace[];
   photo: PhotoMeta;
   maps: string;
@@ -90,18 +119,62 @@ export interface Activity {
   verifiedAt: string;
 }
 
+export interface DayMealsSummary {
+  lunch: string;
+  dinner: string;
+  snack: string;
+}
+
 export interface DayPlan {
   date: string;
   dayNumber: number;
   title: string;
   subtitle: string;
   transport: string;
+  meals?: DayMealsSummary;
+  notes?: string[];
   rain: {
     light: string;
     heavy: string;
   };
   foodIdeas: string[];
   activities: Activity[];
+}
+
+export interface MuseumArtwork {
+  id: string;
+  originalTitle: string;
+  italianTitle?: string;
+  artist?: string;
+  roomOrGroup?: string;
+  availability: 'esposta' | 'da_verificare' | 'chiusa_o_prestito' | 'facoltativa';
+  note?: string;
+}
+
+export interface MuseumRoomBlock {
+  id: string;
+  level: string;
+  wing?: string;
+  roomNumber?: string;
+  title: string;
+  nextEnvironment?: string;
+  status: 'aperta' | 'chiusa' | 'facoltativa' | 'passaggio';
+  description?: string;
+  artworks: MuseumArtwork[];
+}
+
+export interface MuseumGuide {
+  id: 'orangerie' | 'orsay' | 'louvre';
+  name: string;
+  dayDate: string;
+  timeWindow: string;
+  pdfPath: string;
+  officialUrl: string;
+  priorityNote: string;
+  routeSummary: { level: string; label: string; detail: string }[];
+  blocks: MuseumRoomBlock[];
+  doNotSearch?: { title: string; reason: string }[];
+  officialNote: string;
 }
 
 export interface MenuTranslationItem {
@@ -240,4 +313,5 @@ export interface AppBackupPayload {
     montmartreSaturday: boolean;
   };
   disneyPlan?: DisneyPlanItem[];
+  museumChecks?: Record<string, boolean>;
 }

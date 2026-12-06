@@ -1,9 +1,13 @@
-const CACHE_VERSION = 'paris-a-deux-v3';
+const CACHE_VERSION = 'paris-a-deux-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './eiffel.svg',
+  './guide/Paris_a_deux_trasporti_dettagliati.pdf',
+  './guide/Orangerie_percorso_schematico_aggiornato.pdf',
+  './guide/Orsay_guida_finale.pdf',
+  './guide/Louvre_elenco_opere_completo.pdf',
 ];
 
 self.addEventListener('install', (event) => {

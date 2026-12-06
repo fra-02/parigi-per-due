@@ -15,8 +15,13 @@ import {
   ExternalLink,
   Info,
   AlertCircle,
+  Home,
+  Landmark,
 } from 'lucide-react';
 import { Activity, StopCompletionState, WeatherMode } from '../types/travel';
+
+const HOTEL_CITYMAPPER_URL =
+  'https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre';
 
 interface StopDetailCardProps {
   activity: Activity;
@@ -25,6 +30,7 @@ interface StopDetailCardProps {
   weatherMode: WeatherMode;
   onSetCompletion: (id: string, state: StopCompletionState) => void;
   onToggleFavorite: (id: string) => void;
+  onOpenMuseumGuide?: (museumId: 'orangerie' | 'orsay' | 'louvre' | 'monuments') => void;
   defaultExpanded?: boolean;
 }
 
@@ -67,6 +73,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
   weatherMode,
   onSetCompletion,
   onToggleFavorite,
+  onOpenMuseumGuide,
   defaultExpanded = false,
 }) => {
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -102,13 +109,18 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                 {activity.time}
               </span>
               <span className="text-[11px] text-[#5C524D] font-medium">
-                {activity.timeStatus === 'user_confirmed' ? '(confermato)' : '(proposta)'}
+                {activity.timeStatus === 'user_confirmed' ? '(confermato)' : '(indicativo)'}
               </span>
               <span
                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badge.cls}`}
               >
                 {badge.label}
               </span>
+              {activity.isFlexibleSkip && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6EEDB] text-[#6E4F16] border border-[#DFC99B]">
+                  Flessibile · saltabile
+                </span>
+              )}
             </div>
 
             <h3
@@ -207,6 +219,39 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
             <TrainFront className="w-4 h-4" />
             Citymapper
           </a>
+
+          <a
+            href={HOTEL_CITYMAPPER_URL}
+            title="Torna all’hotel (131 Rue Ordener · M12 Jules Joffrin / M4 Simplon)"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#F6EEDB] text-[#6E4F16] border border-[#DFC99B] hover:bg-[#EFE2C6]"
+          >
+            <Home className="w-4 h-4" />
+            Torna in hotel
+          </a>
+
+          {onOpenMuseumGuide &&
+            (activity.id === 'd4-s02' ||
+              activity.id === 'd4-s04' ||
+              activity.id === 'd5-s02' ||
+              activity.id === 'd5-s06' ||
+              activity.id === 'd3-s02' ||
+              activity.id === 'd3-s03') && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (activity.id === 'd4-s02') onOpenMuseumGuide('orangerie');
+                  else if (activity.id === 'd4-s04') onOpenMuseumGuide('orsay');
+                  else if (activity.id === 'd5-s02') onOpenMuseumGuide('louvre');
+                  else onOpenMuseumGuide('monuments');
+                }}
+                className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#211B19] text-white hover:opacity-90"
+              >
+                <Landmark className="w-4 h-4 text-[#F6EEDB]" />
+                Guida percorso
+              </button>
+            )}
 
           <button
             type="button"

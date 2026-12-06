@@ -9,8 +9,17 @@ import {
   BookOpen,
   Navigation,
   ExternalLink,
+  Landmark,
+  Home,
+  Search,
+  Sun,
+  Coffee,
+  Sunset,
+  Moon,
+  FileDown,
 } from 'lucide-react';
 import {
+  DayPeriod,
   DayPlan,
   DisneyPlanItem,
   RestaurantCard,
@@ -18,8 +27,19 @@ import {
   WeatherMode,
 } from '../types/travel';
 import { StopDetailCard } from './StopDetailCard';
+import { TransferCard } from './TransferCard';
 import { DisneyParkPlanner } from './DisneyParkPlanner';
 import { DISNEY_SPECIAL_GUIDE, MENU_TRANSLATIONS } from '../data/staticGuides';
+
+const PERIOD_META: Record<DayPeriod, { label: string; icon: React.FC<{ className?: string }> }> = {
+  mattina: { label: 'Mattina', icon: Sun },
+  pranzo: { label: 'Pranzo', icon: Coffee },
+  pomeriggio: { label: 'Pomeriggio', icon: Sunset },
+  sera: { label: 'Sera', icon: Moon },
+};
+
+const HOTEL_RETURN_URL =
+  'https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre';
 
 interface DaysViewProps {
   days: DayPlan[];
@@ -35,6 +55,7 @@ interface DaysViewProps {
   onToggleFavorite: (id: string) => void;
   onSetWeather: (date: string, mode: WeatherMode) => void;
   onToggleRecovery: (key: 'eiffelFriday' | 'montmartreSaturday') => void;
+  onOpenMuseumGuide: (museumId: 'orangerie' | 'orsay' | 'louvre' | 'monuments') => void;
   disneyPlan: DisneyPlanItem[];
   onUpdateDisneyPlan: (next: DisneyPlanItem[]) => void;
 }
@@ -53,11 +74,13 @@ export const DaysView: React.FC<DaysViewProps> = ({
   onToggleFavorite,
   onSetWeather,
   onToggleRecovery,
+  onOpenMuseumGuide,
   disneyPlan,
   onUpdateDisneyPlan,
 }) => {
   const [subMode, setSubMode] = useState<'timeline' | 'food' | 'disney_planner'>('timeline');
   const [showTranslations, setShowTranslations] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const day = days.find((d) => d.date === selectedDate) ?? days[0];
   const weatherMode: WeatherMode = weatherByDay[day.date] ?? 'dry';
@@ -115,10 +138,64 @@ export const DaysView: React.FC<DaysViewProps> = ({
         {/* Transport summary */}
         <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 text-xs text-[#211B19] flex items-start gap-2">
           <TrainFront className="w-4 h-4 text-[#4A6652] shrink-0 mt-0.5" />
-          <div>
+          <div className="flex-1">
             <span className="font-semibold text-[#4A6652]">Metro & RER: </span>
             {day.transport}
           </div>
+        </div>
+
+        {/* Meals summary + Quick Hotel Return + PDF & Museum Guides */}
+        {day.meals && (
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+              <span className="font-bold text-[#7A1E2E] block">Pranzo</span>
+              <span className="text-[#211B19] line-clamp-2">{day.meals.lunch}</span>
+            </div>
+            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+              <span className="font-bold text-[#7A1E2E] block">Cena</span>
+              <span className="text-[#211B19] line-clamp-2">{day.meals.dinner}</span>
+            </div>
+            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] px-2.5 py-1.5">
+              <span className="font-bold text-[#4A6652] block">Merenda</span>
+              <span className="text-[#211B19] line-clamp-2">{day.meals.snack}</span>
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={HOTEL_RETURN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F6EEDB] border border-[#DFC99B] text-[#6E4F16] text-xs font-semibold hover:bg-[#EFE2C6]"
+          >
+            <Home className="w-3.5 h-3.5" /> Torna in hotel (131 Rue Ordener)
+          </a>
+          <a
+            href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] text-xs font-semibold hover:bg-[#F3ECE1]"
+          >
+            <FileDown className="w-3.5 h-3.5 text-[#7A1E2E]" /> PDF Trasporti
+          </a>
+          {(day.date === '2026-12-09' || day.date === '2026-12-10' || day.date === '2026-12-11') && (
+            <button
+              type="button"
+              onClick={() =>
+                onOpenMuseumGuide(
+                  day.date === '2026-12-10'
+                    ? 'orangerie'
+                    : day.date === '2026-12-11'
+                    ? 'louvre'
+                    : 'monuments'
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#211B19] text-white text-xs font-semibold hover:opacity-90"
+            >
+              <Landmark className="w-3.5 h-3.5 text-[#F6EEDB]" /> Guide Musei & PDF
+            </button>
+          )}
         </div>
 
         {/* Manual weather selector */}
@@ -290,18 +367,77 @@ export const DaysView: React.FC<DaysViewProps> = ({
         <DisneyParkPlanner items={disneyPlan} onChangeItems={onUpdateDisneyPlan} />
       ) : effectiveSubMode === 'timeline' ? (
         <div className="space-y-3">
-          {day.activities.map((act) => (
-            <StopDetailCard
-              key={act.id}
-              activity={act}
-              completionState={stopStates[act.id] ?? 'pending'}
-              isFavorite={favorites.includes(act.id)}
-              weatherMode={weatherMode}
-              onSetCompletion={onSetCompletion}
-              onToggleFavorite={onToggleFavorite}
-              defaultExpanded={highlightStopId === act.id}
+          {/* Quick filter inside day */}
+          <div className="relative">
+            <Search className="w-4 h-4 text-[#5C524D] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cerca tappa, stazione o via nella giornata..."
+              className="w-full rounded-xl bg-[#FFFDF9] border border-[#E5DCD0] pl-9 pr-3 py-2 text-xs text-[#211B19] placeholder:text-[#5C524D]/70"
             />
-          ))}
+          </div>
+
+          {day.notes && day.notes.length > 0 && (
+            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 text-xs text-[#5C524D] space-y-1">
+              <div className="font-bold text-[#7A1E2E] uppercase tracking-wider text-[11px]">
+                Da ricordare
+              </div>
+              {day.notes.map((n, i) => (
+                <p key={i}>• {n}</p>
+              ))}
+            </div>
+          )}
+
+          {day.activities
+            .filter((act) => {
+              if (!searchQuery.trim()) return true;
+              const q = searchQuery.toLowerCase();
+              return (
+                act.name.toLowerCase().includes(q) ||
+                act.description.toLowerCase().includes(q) ||
+                act.address.toLowerCase().includes(q)
+              );
+            })
+            .map((act, idx, arr) => {
+              const prevPeriod = idx > 0 ? arr[idx - 1].period : null;
+              const showPeriodHeader = act.period && act.period !== prevPeriod;
+              const periodInfo = act.period ? PERIOD_META[act.period] : null;
+              const PeriodIcon = periodInfo?.icon;
+
+              return (
+                <React.Fragment key={act.id}>
+                  {showPeriodHeader && periodInfo && PeriodIcon && (
+                    <div className="pt-2 pb-0.5 flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A1E2E] bg-[#F6EEDB] border border-[#DFC99B] px-3 py-1 rounded-full">
+                        <PeriodIcon className="w-3.5 h-3.5" />
+                        {periodInfo.label}
+                      </span>
+                      <div className="flex-1 h-px bg-[#E5DCD0]" />
+                    </div>
+                  )}
+
+                  {act.transferFromPrev && (
+                    <TransferCard
+                      transfer={act.transferFromPrev}
+                      destinationName={act.name}
+                    />
+                  )}
+
+                  <StopDetailCard
+                    activity={act}
+                    completionState={stopStates[act.id] ?? 'pending'}
+                    isFavorite={favorites.includes(act.id)}
+                    weatherMode={weatherMode}
+                    onSetCompletion={onSetCompletion}
+                    onToggleFavorite={onToggleFavorite}
+                    onOpenMuseumGuide={onOpenMuseumGuide}
+                    defaultExpanded={highlightStopId === act.id}
+                  />
+                </React.Fragment>
+              );
+            })}
         </div>
       ) : (
         <div className="space-y-3">
