@@ -1,3 +1,4 @@
+import { TicketPreview } from './TicketPreview';
 import React, { useState, useEffect } from 'react';
 import {
   Ticket,
@@ -318,15 +319,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                       key={att.id}
                       className="flex items-center justify-between gap-2 rounded-xl bg-canvas border border-divider px-3 py-2 text-xs"
                     >
-                      <a
-                        href={att.dataUrl}
-                        download={att.fileName}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-sage underline truncate"
-                      >
-                        {att.fileName} ({Math.round(att.sizeBytes / 1024)} KB)
-                      </a>
+                      <TicketPreview file={att} label={att.fileName} className="touch-target min-w-0 truncate text-left font-semibold text-sage underline" />
                       <button
                         type="button"
                         onClick={() => onDeleteAttachment(att.id, bk.id)}

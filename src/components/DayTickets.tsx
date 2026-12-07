@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { TicketDocument } from './TicketPreview';
 import { Ticket } from 'lucide-react';
 import type { BookingRecord, DayPlan, TicketAttachment } from '../types/travel';
 import { voucherTime } from '../utils/bookingTimes';
@@ -42,14 +43,9 @@ export function DayTickets({ day, bookings, attachments, manage }: Props) {
       </div>
       {entry ? <>
         <p className="mb-2 break-words text-sm">{entry.file.fileName} · {index + 1}/{entries.length}</p>
-        {entry.file.mimeType.startsWith('image/')
-          ? <img className="mx-auto max-h-[58dvh] object-contain" src={entry.file.dataUrl} alt={entry.file.fileName} />
-          : <object type="application/pdf" data={entry.file.dataUrl} className="w-full h-[54dvh]">
-              <p>Apri il documento con il lettore PDF del telefono.</p>
-            </object>}
+        <TicketDocument key={entry.file.id} file={entry.file} />
         <div className="flex items-center justify-between gap-2 pt-2 text-sm text-primary">
           <button className="touch-target disabled:opacity-40" disabled={!index} onClick={() => setIndex(index - 1)}>Precedente</button>
-          <a download={entry.file.fileName} href={entry.file.dataUrl}>Scarica</a>
           <button className="touch-target disabled:opacity-40" disabled={index + 1 >= entries.length} onClick={() => setIndex(index + 1)}>Successivo</button>
         </div>
       </> : <p className="py-2">Nessun biglietto allegato per il {day.date.slice(8)}/12.</p>}

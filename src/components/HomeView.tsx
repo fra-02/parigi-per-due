@@ -1,3 +1,4 @@
+import { TicketPreview } from './TicketPreview';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Clock,
@@ -241,16 +242,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {nextTickets.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-x-4">
                 {nextTickets.map((ticket, index) => (
-                  <a
-                    key={ticket.id}
-                    href={ticket.dataUrl}
-                    download={ticket.fileName}
-                    title={ticket.fileName}
+                  <TicketPreview key={ticket.id} file={ticket}
+                    label={<><Ticket className="size-4" />{nextTickets.length === 1 ? 'Biglietto' : 'Biglietto ' + (index + 1)}</>}
                     className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <Ticket className="size-4" />
-                    {nextTickets.length === 1 ? 'Biglietto' : 'Biglietto ' + (index + 1)}
-                  </a>
+                  />
                 ))}
               </div>
             )}
