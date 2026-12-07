@@ -81,10 +81,10 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
       ref={articleRef}
       className={`scroll-mt-4 rounded-xl border transition-colors ${
         isCompleted
-          ? 'bg-[#EBF1EC]/55 border-[#BBD0C0]'
+          ? 'bg-sage-soft/55 border-[#BBD0C0]'
           : isSkipped
-          ? 'bg-[#F3ECE1]/60 border-[#DDD1C2] opacity-75'
-          : 'bg-[#FFFDF9] border-[#E5DCD0]'
+          ? 'bg-bg-muted/60 border-[#DDD1C2]'
+          : 'bg-bg-card border-border-warm'
       }`}
     >
       <h3>
@@ -94,74 +94,74 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
           aria-expanded={expanded}
           className="touch-target flex w-full items-start gap-3 px-3 py-3 text-left sm:px-4"
         >
-          <span className="w-16 shrink-0 pt-0.5 font-mono-tabular text-xs font-semibold text-[#7A1E2E]">
+          <span className="w-16 shrink-0 pt-0.5 font-mono-tabular text-xs font-semibold text-bordeaux">
             {activity.time}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-serif-editorial text-xl font-semibold leading-tight">
               {activity.name}
             </span>
-            {activity.departureTime && <span className="block text-xs text-[#5C524D]">Partenza alle {activity.departureTime}</span>}
-            {activity.arrivalTime && <span className="block text-xs text-[#5C524D]">Arrivo previsto alle {activity.arrivalTime}</span>}
+            {activity.departureTime && <span className="block text-xs text-ink-muted">Partenza alle {activity.departureTime}</span>}
+            {activity.arrivalTime && <span className="block text-xs text-ink-muted">Arrivo previsto alle {activity.arrivalTime}</span>}
             {(isCompleted || isSkipped || activity.status !== 'planned') && (
-              <span className="mt-1 block text-xs font-medium text-[#5C524D]">
+              <span className="mt-1 block text-xs font-medium text-ink-muted">
                 {isCompleted ? 'Completata' : isSkipped ? 'Saltata' : STATUS_LABEL[activity.status]}
               </span>
             )}
           </span>
           {expanded ? (
-            <ChevronUp aria-hidden="true" className="size-4 shrink-0 text-[#7A1E2E]" />
+            <ChevronUp aria-hidden="true" className="size-4 shrink-0 text-bordeaux" />
           ) : (
-            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#7A1E2E]" />
+            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-bordeaux" />
           )}
         </button>
       </h3>
 
       {expanded && (
-        <div className="space-y-3 border-t border-[#E5DCD0] px-4 py-3">
+        <div className="space-y-3 border-t border-border-warm px-4 py-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#5C524D]">
+              <p className="text-xs font-medium text-ink-muted">
                 {activity.timeStatus === 'user_confirmed' ? 'Orario confermato' : 'Orario indicativo'}
                 {activity.isFlexibleSkip && ' · Flessibile'}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#5C524D]">{activity.description}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{activity.description}</p>
             </div>
             <button
               type="button"
               onClick={() => onToggleFavorite(activity.id)}
               aria-label={isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
               aria-pressed={isFavorite}
-              className="touch-target flex shrink-0 items-center justify-center rounded-xl text-[#7A1E2E] hover:bg-[#F3ECE1]"
+              className="touch-target flex shrink-0 items-center justify-center rounded-xl text-bordeaux hover:bg-bg-muted"
             >
               <Heart className={isFavorite ? 'size-5 fill-current' : 'size-5'} />
             </button>
           </div>
 
           {/* Meta pills */}
-          <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-[#5C524D]">
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F3ECE1]">
-              <Clock className="w-3.5 h-3.5 text-[#7A1E2E]" />
+          <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-ink-muted">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-bg-muted">
+              <Clock className="w-3.5 h-3.5 text-bordeaux" />
               {activity.durationMinutes > 0 ? `${activity.durationMinutes} min` : 'Orario fisso'}
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F3ECE1]">
-              <Umbrella className="w-3.5 h-3.5 text-[#4A6652]" />
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-bg-muted">
+              <Umbrella className="w-3.5 h-3.5 text-sage" />
               {WEATHER_BADGE[activity.weather]}
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F3ECE1] capitalize">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-bg-muted capitalize">
               Priorità {activity.priority}
             </span>
           </div>
 
           {rainWarning && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#F6EEDB] border border-[#DFC99B] px-3 py-2 text-xs text-[#6E4F16]">
+            <div className="mt-3 flex items-center gap-2 rounded-xl bg-gold-soft border border-[#DFC99B] px-3 py-2 text-xs text-gold">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{rainWarning}</span>
             </div>
           )}
 
           {/* Completion and navigation actions */}
-          <div className="mt-3 pt-3 border-t border-[#E5DCD0]/70 flex flex-wrap items-center gap-2">
+          <div className="mt-3 pt-3 border-t border-border-warm/70 flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() =>
@@ -169,8 +169,8 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               }
               className={`touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 isCompleted
-                  ? 'bg-[#4A6652] text-white border-[#4A6652]'
-                  : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0] hover:bg-[#EBF1EC]'
+                  ? 'bg-sage text-white border-sage'
+                  : 'bg-bg-cream text-ink border-border-warm hover:bg-sage-soft'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -184,8 +184,8 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               }
               className={`touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 isSkipped
-                  ? 'bg-[#5C524D] text-white border-[#5C524D]'
-                  : 'bg-[#FAF7F2] text-[#5C524D] border-[#E5DCD0] hover:bg-[#F3ECE1]'
+                  ? 'bg-ink-muted text-white border-ink-muted'
+                  : 'bg-bg-cream text-ink-muted border-border-warm hover:bg-bg-muted'
               }`}
             >
               <SkipForward className="w-4 h-4" />
@@ -196,7 +196,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               href={activity.walking}
               target="_blank"
               rel="noopener noreferrer"
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#7A1E2E] text-white hover:bg-[#5E1522]"
+              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-bordeaux text-white hover:bg-bordeaux-dark"
             >
               <Navigation className="w-4 h-4" />
               A piedi
@@ -206,7 +206,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               href={activity.citymapper}
               target="_blank"
               rel="noopener noreferrer"
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#4A6652] text-white hover:opacity-90"
+              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sage text-white hover:opacity-90"
             >
               <TrainFront className="w-4 h-4" />
               Citymapper
@@ -217,7 +217,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               title="Torna all’hotel (131 Rue Ordener · M12 Jules Joffrin / M4 Simplon)"
               target="_blank"
               rel="noopener noreferrer"
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#F6EEDB] text-[#6E4F16] border border-[#DFC99B] hover:bg-[#EFE2C6]"
+              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gold-soft text-gold border border-[#DFC99B] hover:bg-[#EFE2C6]"
             >
               <Home className="w-4 h-4" />
               Torna in hotel
@@ -238,9 +238,9 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                     else if (activity.id === 'd5-s02') onOpenMuseumGuide('louvre');
                     else onOpenMuseumGuide('monuments');
                   }}
-                  className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#211B19] text-white hover:opacity-90"
+                  className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-ink text-white hover:opacity-90"
                 >
-                  <Landmark className="w-4 h-4 text-[#F6EEDB]" />
+                  <Landmark className="w-4 h-4 text-gold-soft" />
                   Guida percorso
                 </button>
               )}
@@ -249,14 +249,14 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
 
           {/* Authentic Photo or Explicit Placeholder */}
           {photoSrc ? (
-            <figure className="rounded-xl overflow-hidden border border-[#E5DCD0] bg-[#F3ECE1]">
+            <figure className="rounded-xl overflow-hidden border border-border-warm bg-bg-muted">
               <img
                 src={photoSrc}
                 alt={activity.name}
                 loading="lazy"
                 className="w-full h-48 object-cover"
               />
-              <figcaption className="px-3 py-1.5 text-[11px] text-[#5C524D] bg-[#FAF7F2] flex flex-wrap items-center justify-between gap-1">
+              <figcaption className="px-3 py-1.5 text-xs text-ink-muted bg-bg-cream flex flex-wrap items-center justify-between gap-1">
                 <span>
                   Foto: {activity.photo.author || 'Wikimedia Commons'} ·{' '}
                   {activity.photo.license || 'Licenza libera'}
@@ -266,7 +266,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                     href={activity.photo.commonsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline text-[#7A1E2E]"
+                    className="underline text-bordeaux"
                   >
                     Fonte
                   </a>
@@ -274,8 +274,8 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               </figcaption>
             </figure>
           ) : (
-            <div className="rounded-xl border border-dashed border-[#D6C9B8] bg-[#FAF7F2] p-3 text-xs text-[#5C524D] flex items-center gap-2">
-              <Camera className="w-4 h-4 text-[#9A7432] shrink-0" />
+            <div className="rounded-xl border border-dashed border-[#D6C9B8] bg-bg-cream p-3 text-xs text-ink-muted flex items-center gap-2">
+              <Camera className="w-4 h-4 text-gold shrink-0" />
               <span>
                 Nessuna foto autentica verificata disponibile offline per questa tappa (stato: da verificare).
               </span>
@@ -285,18 +285,18 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
           {/* History & Curiosities */}
           <div className="space-y-2.5 text-sm">
             <div>
-              <h4 className="font-semibold text-[#7A1E2E] text-xs uppercase tracking-wider mb-1">
+              <h4 className="font-semibold text-bordeaux text-xs uppercase tracking-wider mb-1">
                 Storia breve
               </h4>
-              <p className="text-[#211B19] leading-relaxed">{activity.shortHistory}</p>
+              <p className="text-ink leading-relaxed">{activity.shortHistory}</p>
             </div>
 
             {activity.whatToSee.length > 0 && (
               <div>
-                <h4 className="font-semibold text-[#7A1E2E] text-xs uppercase tracking-wider mb-1">
+                <h4 className="font-semibold text-bordeaux text-xs uppercase tracking-wider mb-1">
                   Cosa vedere
                 </h4>
-                <ul className="list-disc pl-5 space-y-1 text-[#211B19]">
+                <ul className="list-disc pl-5 space-y-1 text-ink">
                   {activity.whatToSee.map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
@@ -305,12 +305,12 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
             )}
 
             {activity.curiosities.length > 0 && (
-              <div className="rounded-xl bg-[#F3ECE1]/70 p-3">
-                <h4 className="font-semibold text-[#7A1E2E] text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <div className="rounded-xl bg-bg-muted/70 p-3">
+                <h4 className="font-semibold text-bordeaux text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   Curiosità
                 </h4>
-                <ul className="space-y-1 text-xs text-[#211B19]">
+                <ul className="space-y-1 text-xs text-ink">
                   {activity.curiosities.map((c, i) => (
                     <li key={i}>• {c}</li>
                   ))}
@@ -318,49 +318,49 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
               </div>
             )}
 
-            <div className="rounded-xl bg-[#F6EEDB]/70 border border-[#E5D5B2] p-3 text-xs">
-              <span className="font-semibold text-[#6E4F16]">Foto spot: </span>
-              <span className="text-[#211B19]">{activity.photoSpot}</span>
+            <div className="rounded-xl bg-gold-soft/70 border border-[#E5D5B2] p-3 text-xs">
+              <span className="font-semibold text-gold">Foto spot: </span>
+              <span className="text-ink">{activity.photoSpot}</span>
             </div>
           </div>
 
           {/* Practical Info Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3">
-              <div className="font-semibold text-[#5C524D] mb-0.5">Indirizzo</div>
-              <div className="text-[#211B19] font-medium">{activity.address}</div>
+            <div className="rounded-xl bg-bg-cream border border-border-warm p-3">
+              <div className="font-semibold text-ink-muted mb-0.5">Indirizzo</div>
+              <div className="text-ink font-medium">{activity.address}</div>
               {activity.coordinates && (
-                <div className="font-mono-tabular text-[11px] text-[#5C524D] mt-1">
+                <div className="font-mono-tabular text-xs text-ink-muted mt-1">
                   {activity.coordinates.lat}, {activity.coordinates.lon}
                 </div>
               )}
             </div>
 
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3">
-              <div className="font-semibold text-[#5C524D] mb-0.5">Ingresso e fascia prezzo</div>
-              <div className="text-[#211B19] font-medium">{activity.entryAndPrice}</div>
-              <div className="text-[11px] text-[#5C524D] mt-1">
+            <div className="rounded-xl bg-bg-cream border border-border-warm p-3">
+              <div className="font-semibold text-ink-muted mb-0.5">Ingresso e fascia prezzo</div>
+              <div className="text-ink font-medium">{activity.entryAndPrice}</div>
+              <div className="text-xs text-ink-muted mt-1">
                 Stato: {activity.priceStatus === 'verified' ? 'Verificato' : activity.priceStatus === 'estimate' ? 'Stima' : activity.priceStatus === 'user_confirmed' ? 'Dato coppia' : 'Da verificare'}
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3">
-              <div className="font-semibold text-[#5C524D] mb-0.5">Orari per la data</div>
-              <div className="text-[#211B19] font-medium">{activity.hoursForDate}</div>
-              <div className="text-[11px] text-[#5C524D] mt-1">
+            <div className="rounded-xl bg-bg-cream border border-border-warm p-3">
+              <div className="font-semibold text-ink-muted mb-0.5">Orari per la data</div>
+              <div className="text-ink font-medium">{activity.hoursForDate}</div>
+              <div className="text-xs text-ink-muted mt-1">
                 Stato: {activity.hoursStatus === 'verified' ? 'Verificato' : 'Da riconfermare'}
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#FAF7F2] border border-[#E5DCD0] p-3 flex flex-col justify-between">
+            <div className="rounded-xl bg-bg-cream border border-border-warm p-3 flex flex-col justify-between">
               <div>
-                <div className="font-semibold text-[#5C524D] mb-0.5">Navigazione & Sito</div>
+                <div className="font-semibold text-ink-muted mb-0.5">Navigazione & Sito</div>
                 <div className="flex flex-wrap gap-2 mt-1.5">
                   <a
                     href={activity.transit}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 underline text-[#7A1E2E] font-medium"
+                    className="inline-flex items-center gap-1 underline text-bordeaux font-medium"
                   >
                     <MapPin className="w-3.5 h-3.5" /> Maps Mezzi
                   </a>
@@ -369,14 +369,14 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                       href={activity.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 underline text-[#4A6652] font-medium"
+                      className="inline-flex items-center gap-1 underline text-sage font-medium"
                     >
                       <ExternalLink className="w-3.5 h-3.5" /> Sito ufficiale
                     </a>
                   )}
                 </div>
               </div>
-              <div className="text-[10px] text-[#5C524D] mt-2 flex items-center gap-1">
+              <div className="text-xs text-ink-muted mt-2 flex items-center gap-1">
                 <Info className="w-3 h-3" /> Fonte: {activity.source} ({activity.verifiedAt})
               </div>
             </div>
@@ -384,8 +384,8 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
 
           {/* Nearby POIs specific to this stop */}
           {activity.nearby.length > 0 && (
-            <div className="pt-2 border-t border-[#E5DCD0]">
-              <h4 className="font-semibold text-[#7A1E2E] text-xs uppercase tracking-wider mb-2">
+            <div className="pt-2 border-t border-border-warm">
+              <h4 className="font-semibold text-bordeaux text-xs uppercase tracking-wider mb-2">
                 Nei dintorni di questa tappa ({activity.nearby.length})
               </h4>
               <div className="space-y-2">
@@ -394,30 +394,30 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                   return (
                     <div
                       key={nb.id}
-                      className="flex items-start gap-3 rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] p-2.5"
+                      className="flex items-start gap-3 rounded-xl border border-border-warm bg-bg-cream p-2.5"
                     >
                       {nbImg ? (
                         <img
                           src={nbImg}
                           alt={nb.name}
                           loading="lazy"
-                          className="w-16 h-16 rounded-lg object-cover shrink-0 border border-[#E5DCD0]"
+                          className="w-16 h-16 rounded-lg object-cover shrink-0 border border-border-warm"
                         />
                       ) : (
-                        <div className="w-16 h-16 rounded-lg bg-[#F3ECE1] border border-[#E5DCD0] flex items-center justify-center shrink-0">
-                          <MapPin className="w-5 h-5 text-[#9A7432]" />
+                        <div className="w-16 h-16 rounded-lg bg-bg-muted border border-border-warm flex items-center justify-center shrink-0">
+                          <MapPin className="w-5 h-5 text-gold" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <h5 className="font-semibold text-sm text-[#211B19] truncate">
+                          <h5 className="font-semibold text-sm text-ink truncate">
                             {nb.name}
                           </h5>
-                          <span className="text-[11px] font-medium text-[#4A6652] shrink-0">
+                          <span className="text-xs font-medium text-sage shrink-0">
                             {nb.distanceLabel}
                           </span>
                         </div>
-                        <p className="text-xs text-[#5C524D] mt-0.5 line-clamp-2">
+                        <p className="text-xs text-ink-muted mt-0.5 line-clamp-2">
                           {nb.description}
                         </p>
                         <div className="flex flex-wrap gap-2 mt-1.5">
@@ -425,7 +425,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                             href={nb.walking}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] font-semibold text-[#7A1E2E] underline"
+                            className="text-xs font-semibold text-bordeaux underline"
                           >
                             Maps a piedi
                           </a>
@@ -433,7 +433,7 @@ export const StopDetailCard: React.FC<StopDetailCardProps> = ({
                             href={nb.citymapper}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] font-semibold text-[#4A6652] underline"
+                            className="text-xs font-semibold text-sage underline"
                           >
                             Citymapper
                           </a>

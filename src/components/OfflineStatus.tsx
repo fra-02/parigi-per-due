@@ -35,5 +35,5 @@ export function OfflineStatus() {
       navigator.serviceWorker.removeEventListener('controllerchange', check);
     };
   }, []);
-  return <p role="status" className="text-xs text-[#5C524D]">{status}</p>;
+  return <p role="status" className="text-xs text-ink-muted">{status}</p>;
 }

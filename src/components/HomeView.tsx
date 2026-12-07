@@ -177,12 +177,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="space-y-5">
       <header className="flex items-start justify-between gap-3 pt-2">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-[#7A1E2E]">7–12 dicembre 2026</p>
-          <h1 className="mt-1 font-serif-editorial text-4xl font-semibold leading-none text-[#211B19]">
+          <p className="text-xs font-semibold tracking-wide text-bordeaux">7–12 dicembre 2026</p>
+          <h1 className="mt-1 font-serif-editorial text-4xl font-semibold leading-none text-ink">
             Paris à deux
           </h1>
         </div>
-        <div className="flex max-w-[42%] flex-col items-end gap-1 pt-1 text-right text-xs text-[#5C524D]">
+        <div className="flex max-w-[42%] flex-col items-end gap-1 pt-1 text-right text-xs text-ink-muted">
           <span className="font-mono-tabular">Parigi · {parisNow.timeStr}</span>
           {liveWeather && <span>{liveWeather.temperatureC} °C · {liveWeather.descriptionIt}</span>}
           {!isOnline && (
@@ -191,26 +191,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </header>
 
-      <section className="rounded-3xl border border-[#E5DCD0] bg-[#FFFDF9] p-5 sm:p-6">
-        <p className="text-xs font-semibold text-[#5C524D]">
+      <section className="rounded-3xl border border-border-warm bg-bg-card p-5 sm:p-6">
+        <p className="text-xs font-semibold text-ink-muted">
           {isDuringTrip ? 'Oggi' : 'Itinerario'} · Giorno {activeDay.dayNumber} · {activeDay.date.slice(8)}/12
         </p>
-        <h2 className="mt-1 text-sm font-bold text-[#7A1E2E]">Prossima tappa</h2>
+        <h2 className="mt-1 text-sm font-bold text-bordeaux">Prossima tappa</h2>
 
         {nextStop ? (
           <div className="mt-3">
-            <p className="font-mono-tabular text-2xl font-semibold text-[#7A1E2E]">{nextStop.time}</p>
+            <p className="font-mono-tabular text-2xl font-semibold text-bordeaux">{nextStop.time}</p>
             {nextStop.departureTime && <p className="text-sm">Partenza alle {nextStop.departureTime}</p>}
             {nextStop.arrivalTime && <p className="text-sm">Presentarsi alle {nextStop.arrivalTime}</p>}
             <h3 className="mt-1 font-serif-editorial text-3xl font-semibold leading-tight">{nextStop.name}</h3>
-            <p className="mt-1 text-sm text-[#5C524D]">{nextStop.address}</p>
+            <p className="mt-1 text-sm text-ink-muted">{nextStop.address}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
               <a
                 href={nextStop.citymapper}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="touch-target inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1E2E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5E1522]"
+                className="touch-target inline-flex items-center justify-center gap-2 rounded-xl bg-bordeaux px-4 py-2 text-sm font-semibold text-white hover:bg-bordeaux-dark"
               >
                 <Navigation className="size-4" /> Indicazioni
               </a>
@@ -218,7 +218,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 href={nextStop.walking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#7A1E2E] hover:underline"
+                className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-bordeaux hover:underline"
               >
                 A piedi
               </a>
@@ -232,7 +232,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     href={ticket.dataUrl}
                     download={ticket.fileName}
                     title={ticket.fileName}
-                    className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#7A1E2E] hover:underline"
+                    className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-bordeaux hover:underline"
                   >
                     <Ticket className="size-4" />
                     {nextTickets.length === 1 ? 'Biglietto' : 'Biglietto ' + (index + 1)}
@@ -242,13 +242,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
             )}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-[#5C524D]">Nessuna prossima tappa in programma.</p>
+          <p className="mt-3 text-sm text-ink-muted">Nessuna prossima tappa in programma.</p>
         )}
 
         <button
           type="button"
           onClick={() => onGoToDay(activeDay.date)}
-          className="touch-target mt-3 flex w-full items-center justify-between border-t border-[#E5DCD0] pt-2 text-left text-sm font-semibold text-[#7A1E2E]"
+          className="touch-target mt-3 flex w-full items-center justify-between border-t border-border-warm pt-2 text-left text-sm font-semibold text-bordeaux"
         >
           Vedi la giornata <ChevronRight className="size-4" />
         </button>
@@ -260,52 +260,52 @@ export const HomeView: React.FC<HomeViewProps> = ({
           href="https://citymapper.com/directions?endcoord=48.89191,2.34521&endname=H%C3%B4tel%20Les%20Jardins%20de%20Montmartre"
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[#5C524D] hover:underline"
+          className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-ink-muted hover:underline"
         >
           <Home className="size-4" /> Torna in hotel
         </a>
       </div>
 
       {appointment && (
-        <div className="border-t border-[#E5DCD0] pt-3 text-sm">
+        <div className="border-t border-border-warm pt-3 text-sm">
           <p>Prossimo appuntamento · <strong>{appointment.name}</strong> · {appointment.time}{appointment.timeStatus === 'indicative' && ' (indicativo)'}</p>
           {appointment.departureTime && <p>Partenza alle {appointment.departureTime}</p>}
           {appointment.arrivalTime && <p>Arrivo previsto alle {appointment.arrivalTime}</p>}
           {skipCandidate && <p className="mt-1">Puoi saltare {skipCandidate.name} e proseguire verso la prenotazione.</p>}
-          <a className="touch-target inline-flex items-center text-[#7A1E2E] underline" href={appointment.citymapper} target="_blank" rel="noreferrer">Indicazioni per l’appuntamento</a>
+          <a className="touch-target inline-flex items-center text-bordeaux underline" href={appointment.citymapper} target="_blank" rel="noreferrer">Indicazioni per l’appuntamento</a>
         </div>
       )}
       <OfflineStatus />
 
       <details className="trip-disclosure group">
         <summary>Guide e trasporti <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
+        <div className="flex flex-wrap gap-1.5 text-xs">
           <a
             href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] font-medium hover:bg-[#F3ECE1]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-bg-cream border border-border-warm text-ink font-medium hover:bg-bg-muted"
           >
-            <FileDown className="w-3 h-3 text-[#7A1E2E]" /> PDF Trasporti
+            <FileDown className="w-3 h-3 text-bordeaux" /> PDF Trasporti
           </a>
           <button
             type="button"
             onClick={() => onOpenMuseumGuide('orangerie')}
-            className="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] font-medium hover:bg-[#F3ECE1]"
+            className="px-2.5 py-1 rounded-lg bg-bg-cream border border-border-warm text-ink font-medium hover:bg-bg-muted"
           >
             Orangerie
           </button>
           <button
             type="button"
             onClick={() => onOpenMuseumGuide('orsay')}
-            className="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] font-medium hover:bg-[#F3ECE1]"
+            className="px-2.5 py-1 rounded-lg bg-bg-cream border border-border-warm text-ink font-medium hover:bg-bg-muted"
           >
             Orsay
           </button>
           <button
             type="button"
             onClick={() => onOpenMuseumGuide('louvre')}
-            className="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E5DCD0] text-[#211B19] font-medium hover:bg-[#F3ECE1]"
+            className="px-2.5 py-1 rounded-lg bg-bg-cream border border-border-warm text-ink font-medium hover:bg-bg-muted"
           >
             Louvre
           </button>
@@ -316,7 +316,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <summary>Tempo libero <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A1E2E] flex items-center gap-1.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-bordeaux flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
               Quanti minuti?
             </h2>
@@ -328,8 +328,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={() => setFreeMinutes(min)}
                   className={`min-h-[38px] px-3 rounded-xl text-xs font-bold border transition-colors ${
                     freeMinutes === min
-                      ? 'bg-[#7A1E2E] text-white border-[#7A1E2E]'
-                      : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
+                      ? 'bg-bordeaux text-white border-bordeaux'
+                      : 'bg-bg-cream text-ink border-border-warm'
                   }`}
                 >
                   {min} min
@@ -343,9 +343,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={requestGeo}
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] font-semibold text-[#211B19]"
+              className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border-warm bg-bg-cream font-semibold text-ink"
             >
-              <LocateFixed className="w-4 h-4 text-[#4A6652]" />
+              <LocateFixed className="w-4 h-4 text-sage" />
               {geoCoords ? 'Posizione attiva' : 'Usa posizione (opzionale)'}
             </button>
 
@@ -356,7 +356,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 setManualOriginId(e.target.value);
                 setGeoCoords(null);
               }}
-              className="touch-target flex-1 min-w-[160px] rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#211B19]"
+              className="touch-target flex-1 min-w-[160px] rounded-xl border border-border-warm bg-bg-cream px-3 py-2 text-xs text-ink"
             >
               <option value="">Partenza: tappa corrente ({nextStop?.name ?? 'inizio'})</option>
               {activeDay.activities.map((a) => (
@@ -367,18 +367,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </select>
           </div>
 
-          {geoError && <p className="text-xs text-[#7A1E2E]">{geoError}</p>}
+          {geoError && <p className="text-xs text-bordeaux">{geoError}</p>}
 
           {freeTimeAnalysis.nextBooking && (
-            <p className="text-xs text-[#5C524D]">
+            <p className="text-xs text-ink-muted">
               Prossimo vincolo: <strong>{freeTimeAnalysis.nextBooking.name}</strong> alle{' '}
               <span className="font-mono-tabular">{freeTimeAnalysis.nextBooking.time}</span>.
             </p>
           )}
 
           {freeTimeAnalysis.recommendPause ? (
-            <div className="rounded-xl bg-[#F3ECE1] p-3 flex items-start gap-2.5 text-xs text-[#211B19]">
-              <Coffee className="w-4 h-4 text-[#7A1E2E] shrink-0 mt-0.5" />
+            <div className="rounded-xl bg-bg-muted p-3 flex items-start gap-2.5 text-xs text-ink">
+              <Coffee className="w-4 h-4 text-bordeaux shrink-0 mt-0.5" />
               <div>
                 <strong>Meglio una pausa al caldo!</strong> Nessuna sosta con tempi e percorso stimabili entro {freeMinutes} minuti.
               </div>
@@ -388,19 +388,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {freeTimeAnalysis.suggestions.slice(0, 3).map((s) => (
                 <div
                   key={s.activity.id}
-                  className="rounded-xl border border-[#E5DCD0] bg-[#FAF7F2] p-3 flex items-center justify-between gap-2"
+                  className="rounded-xl border border-border-warm bg-bg-cream p-3 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-[#211B19] truncate">
+                    <div className="font-semibold text-sm text-ink truncate">
                       {s.activity.name}
                     </div>
-                    <div className="text-[11px] text-[#4A6652]">{s.reason}</div>
+                    <div className="text-xs text-sage">{s.reason}</div>
                   </div>
                   <a
                     href={s.activity.walking}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="touch-target shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#7A1E2E] text-white text-xs font-semibold"
+                    className="touch-target shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-bordeaux text-white text-xs font-semibold"
                   >
                     <Navigation className="w-3.5 h-3.5" /> Vai
                   </a>
@@ -428,8 +428,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={() => onSetWeather(activeDay.date, opt.id)}
                 className={`touch-target rounded-xl border px-2 py-2 text-xs font-semibold transition-colors ${
                   currentWeatherMode === opt.id
-                    ? 'bg-[#4A6652] text-white border-[#4A6652]'
-                    : 'bg-[#FAF7F2] text-[#211B19] border-[#E5DCD0]'
+                    ? 'bg-sage text-white border-sage'
+                    : 'bg-bg-cream text-ink border-border-warm'
                 }`}
               >
                 {opt.label}
@@ -438,13 +438,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {currentWeatherMode !== 'dry' && (
-            <div className="rounded-xl bg-[#F6EEDB] border border-[#DFC99B] p-3 text-xs text-[#211B19] space-y-1">
-              <div className="font-semibold text-[#6E4F16]">
+            <div className="rounded-xl bg-gold-soft border border-[#DFC99B] p-3 text-xs text-ink space-y-1">
+              <div className="font-semibold text-gold">
                 Piano alternativo ({currentWeatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}):
               </div>
               <p>{currentWeatherMode === 'light_rain' ? activeDay.rain.light : activeDay.rain.heavy}</p>
-              <p className="text-[11px] text-[#5C524D] flex items-center gap-1 pt-1">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#9A7432]" />
+              <p className="text-xs text-ink-muted flex items-center gap-1 pt-1">
+                <AlertTriangle className="w-3.5 h-3.5 text-gold" />
                 Le prenotazioni confermate non vengono spostate automaticamente.
               </p>
             </div>
@@ -455,10 +455,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <button
         type="button"
         onClick={() => onGoToSaved('budget')}
-        className="touch-target flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#E5DCD0] py-2 text-left text-sm"
+        className="touch-target flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border-warm py-2 text-left text-sm"
       >
-        <span className="inline-flex items-center gap-2 font-semibold text-[#7A1E2E]"><Wallet className="size-4" /> Budget</span>
-        <span className="text-xs text-[#5C524D]">{actualSpentEur.toFixed(2)} € spesi · {residualEstimatedEur.toFixed(2)} € stimati</span>
+        <span className="inline-flex items-center gap-2 font-semibold text-bordeaux"><Wallet className="size-4" /> Budget</span>
+        <span className="text-xs text-ink-muted">{actualSpentEur.toFixed(2)} € spesi · {residualEstimatedEur.toFixed(2)} € stimati</span>
       </button>
     </div>
   );

@@ -1,18 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FAF7F2;
-  --bg-card: #FFFDF9;
-  --bg-muted: #F3ECE1;
-  --bordeaux: #7A1E2E;
-  --bordeaux-dark: #5E1522;
-  --sage: #4A6652;
-  --sage-soft: #EBF1EC;
-  --gold: #9A7432;
-  --gold-soft: #F6EEDB;
-  --ink: #211B19;
-  --ink-muted: #5C524D;
-  --border-warm: #E5DCD0;
+  color-scheme: light;
+  --bg-cream: #F5F0E8;
+  --bg-card: #FFFEFC;
+  --bg-muted: #EBE3D8;
+  --bordeaux: #701A32;
+  --bordeaux-dark: #501026;
+  --sage: #314D3D;
+  --sage-soft: #E4EEE6;
+  --gold: #593F10;
+  --gold-soft: #FAEBCB;
+  --ink: #211917;
+  --ink-muted: #443B36;
+  --border-warm: #CBBEAE;
+}
+
+@theme inline {
+  --color-bg-cream: var(--bg-cream);
+  --color-bg-card: var(--bg-card);
+  --color-bg-muted: var(--bg-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-bordeaux: var(--bordeaux);
+  --color-bordeaux-dark: var(--bordeaux-dark);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-border-warm: var(--border-warm);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+:is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]), select, textarea) {
+  border-color: #887868;
 }
 
 body {
@@ -40,7 +65,8 @@ body {
 
 /* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #7A1E2E;
+  outline: 3px solid var(--bordeaux);
+  box-shadow: 0 0 0 2px white;
   outline-offset: 2px;
 }
 

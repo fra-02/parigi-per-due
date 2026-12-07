@@ -400,7 +400,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#211B19]">
+    <div className="min-h-screen bg-bg-cream text-ink">
       <main className="max-w-2xl mx-auto px-4 pt-4 pb-24">
         {activeTab === 'home' && (
           <HomeView
