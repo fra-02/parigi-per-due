@@ -77,7 +77,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
   disneyPlan,
   onUpdateDisneyPlan,
 }) => {
-  const [subMode, setSubMode] = useState<'timeline' | 'food' | 'disney_planner'>('timeline');
+  const [subMode, setSubMode] = useState<'timeline' | 'food' | 'disney_planner'>(() => selectedDate === '2026-12-08' && !highlightStopId ? 'disney_planner' : 'timeline');
   const [showTranslations, setShowTranslations] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -111,14 +111,15 @@ export const DaysView: React.FC<DaysViewProps> = ({
               type="button"
               onClick={() => {
                 onSelectDate(d.date);
+                setSubMode(d.date === '2026-12-08' ? 'disney_planner' : 'timeline');
                 setSearchQuery('');
               }}
               aria-pressed={active}
               aria-label={d.date.slice(8) + ' dicembre'}
               className={`min-h-11 rounded-xl border px-1 text-center transition-colors ${
                 active
-                  ? 'bg-bordeaux text-white border-bordeaux shadow-sm'
-                  : 'bg-bg-card text-ink border-border-warm'
+                  ? 'bg-primary text-white border-primary shadow-sm'
+                  : 'bg-bg-card text-ink border-divider'
               }`}
             >
               <div className="text-xs font-mono-tabular">
@@ -131,13 +132,13 @@ export const DaysView: React.FC<DaysViewProps> = ({
 
       <header className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-bordeaux">{day.subtitle}</p>
+          <p className="text-xs font-semibold text-primary">{day.subtitle}</p>
           <h1 className="mt-1 font-serif-editorial text-3xl font-semibold leading-tight">{day.title}</h1>
         </div>
         <span className="shrink-0 pt-1 text-xs text-ink-muted">{completedCount}/{day.activities.length} fatte</span>
       </header>
 
-      <div className="flex flex-wrap gap-x-4 border-b border-border-warm" role="group" aria-label="Viste della giornata">
+      <div className="flex flex-wrap gap-x-4 border-b border-divider" role="group" aria-label="Viste della giornata">
         <button
           type="button"
           onClick={() => setSubMode('timeline')}
@@ -177,7 +178,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
             ) : null}
 
             {/* Transport summary */}
-            <div className="rounded-xl bg-bg-cream border border-border-warm p-3 text-xs text-ink flex items-start gap-2">
+            <div className="rounded-xl bg-canvas border border-divider p-3 text-xs text-ink flex items-start gap-2">
               <TrainFront className="w-4 h-4 text-sage shrink-0 mt-0.5" />
               <div className="flex-1">
                 <span className="font-semibold text-sage">Metro & RER: </span>
@@ -188,15 +189,15 @@ export const DaysView: React.FC<DaysViewProps> = ({
             {/* Meals summary + Quick Hotel Return + PDF & Museum Guides */}
             {day.meals && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs">
-                <div className="rounded-xl bg-bg-cream border border-border-warm px-2.5 py-1.5">
-                  <span className="font-bold text-bordeaux mr-1.5 sm:block">Pranzo:</span>
+                <div className="rounded-xl bg-canvas border border-divider px-2.5 py-1.5">
+                  <span className="font-bold text-primary mr-1.5 sm:block">Pranzo:</span>
                   <span className="text-ink">{day.meals.lunch}</span>
                 </div>
-                <div className="rounded-xl bg-bg-cream border border-border-warm px-2.5 py-1.5">
-                  <span className="font-bold text-bordeaux mr-1.5 sm:block">Cena:</span>
+                <div className="rounded-xl bg-canvas border border-divider px-2.5 py-1.5">
+                  <span className="font-bold text-primary mr-1.5 sm:block">Cena:</span>
                   <span className="text-ink">{day.meals.dinner}</span>
                 </div>
-                <div className="rounded-xl bg-bg-cream border border-border-warm px-2.5 py-1.5">
+                <div className="rounded-xl bg-canvas border border-divider px-2.5 py-1.5">
                   <span className="font-bold text-sage mr-1.5 sm:block">Merenda:</span>
                   <span className="text-ink">{day.meals.snack}</span>
                 </div>
@@ -208,7 +209,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 href={HOTEL_RETURN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-soft border border-[#DFC99B] text-gold text-xs font-semibold hover:bg-[#EFE2C6]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-mist border border-[#BCC7D2] text-secondary text-xs font-semibold hover:bg-[#DCE3EA]"
               >
                 <Home className="w-3.5 h-3.5" /> Torna in hotel (131 Rue Ordener)
               </a>
@@ -216,9 +217,9 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 href="./guide/Paris_a_deux_trasporti_dettagliati.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-bg-cream border border-border-warm text-ink text-xs font-semibold hover:bg-bg-muted"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-canvas border border-divider text-ink text-xs font-semibold hover:bg-bg-muted"
               >
-                <FileDown className="w-3.5 h-3.5 text-bordeaux" /> PDF Trasporti
+                <FileDown className="w-3.5 h-3.5 text-primary" /> PDF Trasporti
               </a>
               {(day.date === '2026-12-09' || day.date === '2026-12-10' || day.date === '2026-12-11') && (
                 <button
@@ -234,7 +235,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                   }
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90"
                 >
-                  <Landmark className="w-3.5 h-3.5 text-gold-soft" /> Guide Musei & PDF
+                  <Landmark className="w-3.5 h-3.5 text-mist" /> Guide Musei & PDF
                 </button>
               )}
             </div>
@@ -261,7 +262,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                     className={`min-h-[38px] rounded-xl border text-xs font-semibold transition-colors ${
                       weatherMode === opt.id
                         ? 'bg-sage text-white border-sage'
-                        : 'bg-bg-cream text-ink border-border-warm'
+                        : 'bg-canvas text-ink border-divider'
                     }`}
                   >
                     {opt.label}
@@ -270,13 +271,13 @@ export const DaysView: React.FC<DaysViewProps> = ({
               </div>
 
               {weatherMode !== 'dry' && (
-                <div className="rounded-xl bg-gold-soft border border-[#DFC99B] p-3 text-xs text-ink space-y-1">
-                  <div className="font-semibold text-gold">
+                <div className="rounded-xl bg-mist border border-[#BCC7D2] p-3 text-xs text-ink space-y-1">
+                  <div className="font-semibold text-secondary">
                     Piano {weatherMode === 'light_rain' ? 'pioggia lieve' : 'pioggia forte'}:
                   </div>
                   <p>{weatherMode === 'light_rain' ? day.rain.light : day.rain.heavy}</p>
                   <p className="text-xs text-ink-muted flex items-center gap-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-gold" />
+                    <AlertTriangle className="w-3.5 h-3.5 text-secondary" />
                     Le prenotazioni confermate restano invariate.
                   </p>
                 </div>
@@ -285,9 +286,9 @@ export const DaysView: React.FC<DaysViewProps> = ({
 
             {/* Recovery proposals with conflict warnings */}
             {(day.date === '2026-12-10' || day.date === '2026-12-11') && (
-              <div className="rounded-xl border border-[#DFC99B] bg-bg-cream p-3 text-xs space-y-1.5">
+              <div className="rounded-xl border border-[#BCC7D2] bg-canvas p-3 text-xs space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-bordeaux">
+                  <span className="font-semibold text-primary">
                     Proposta recupero Torre Eiffel (venerdì 11/12 ore 18:00)
                   </span>
                   <button
@@ -295,8 +296,8 @@ export const DaysView: React.FC<DaysViewProps> = ({
                     onClick={() => onToggleRecovery('eiffelFriday')}
                     className={`px-2.5 py-1 rounded-lg font-semibold border ${
                       recoveryFlags.eiffelFriday
-                        ? 'bg-bordeaux text-white border-bordeaux'
-                        : 'bg-white text-bordeaux border-bordeaux'
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-white text-primary border-primary'
                     }`}
                   >
                     {recoveryFlags.eiffelFriday ? 'Attiva' : 'Valuta'}
@@ -309,9 +310,9 @@ export const DaysView: React.FC<DaysViewProps> = ({
             )}
 
             {(day.date === '2026-12-07' || day.date === '2026-12-12') && (
-              <div className="rounded-xl border border-[#DFC99B] bg-bg-cream p-3 text-xs space-y-1.5">
+              <div className="rounded-xl border border-[#BCC7D2] bg-canvas p-3 text-xs space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-bordeaux">
+                  <span className="font-semibold text-primary">
                     Proposta recupero Montmartre (sabato 12/12 mattina)
                   </span>
                   <button
@@ -319,8 +320,8 @@ export const DaysView: React.FC<DaysViewProps> = ({
                     onClick={() => onToggleRecovery('montmartreSaturday')}
                     className={`px-2.5 py-1 rounded-lg font-semibold border ${
                       recoveryFlags.montmartreSaturday
-                        ? 'bg-bordeaux text-white border-bordeaux'
-                        : 'bg-white text-bordeaux border-bordeaux'
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-white text-primary border-primary'
                     }`}
                   >
                     {recoveryFlags.montmartreSaturday ? 'Attiva' : 'Valuta'}
@@ -349,7 +350,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                   <li key={i}>• {s}</li>
                 ))}
               </ul>
-              <p className="text-xs text-ink-muted bg-white/70 rounded-xl p-2.5 border border-[#E5D5B2]">
+              <p className="text-xs text-ink-muted bg-white/70 rounded-xl p-2.5 border border-[#C6CFD6]">
                 <strong>Rientro RER A:</strong> {DISNEY_SPECIAL_GUIDE.rerReturnNote}
               </p>
             </div>
@@ -367,7 +368,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cerca una tappa"
-              className="min-h-11 w-full rounded-xl bg-bg-card border border-border-warm pl-9 pr-3 py-2 text-base text-ink placeholder:text-ink-muted sm:text-sm"
+              className="min-h-11 w-full rounded-xl bg-bg-card border border-divider pl-9 pr-3 py-2 text-base text-ink placeholder:text-ink-muted sm:text-sm"
             />
           </div>
 
@@ -385,11 +386,11 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 <React.Fragment key={act.id}>
                   {showPeriodHeader && periodInfo && PeriodIcon && (
                     <div className="pt-2 pb-0.5 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-bordeaux">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-primary">
                         <PeriodIcon className="w-3.5 h-3.5" />
                         {periodInfo.label}
                       </span>
-                      <div className="flex-1 h-px bg-border-warm" />
+                      <div className="flex-1 h-px bg-divider" />
                     </div>
                   )}
 
@@ -417,13 +418,13 @@ export const DaysView: React.FC<DaysViewProps> = ({
       ) : (
         <div className="space-y-3">
           {/* Quick French Menu Translator */}
-          <div className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm">
+          <div className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm">
             <button
               type="button"
               onClick={() => setShowTranslations((v) => !v)}
               className="w-full flex items-center justify-between text-left"
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-bordeaux flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4" /> Dizionario rapido menù (FR → IT) · Analcolico
               </span>
               <span className="text-xs font-semibold text-sage">
@@ -435,9 +436,9 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 {MENU_TRANSLATIONS.map((t) => (
                   <div
                     key={t.fr}
-                    className="flex justify-between gap-2 rounded-lg bg-bg-cream px-2.5 py-1.5 border border-border-warm"
+                    className="flex justify-between gap-2 rounded-lg bg-canvas px-2.5 py-1.5 border border-divider"
                   >
-                    <span className="font-semibold text-bordeaux">{t.fr}</span>
+                    <span className="font-semibold text-primary">{t.fr}</span>
                     <span className="text-ink text-right">{t.it}</span>
                   </div>
                 ))}
@@ -446,8 +447,8 @@ export const DaysView: React.FC<DaysViewProps> = ({
           </div>
 
           {/* Day Food Ideas from JSON */}
-          <div className="rounded-2xl bg-bg-muted/70 border border-border-warm p-4 text-xs space-y-1">
-            <div className="font-bold uppercase tracking-wider text-bordeaux mb-1">
+          <div className="rounded-2xl bg-bg-muted/70 border border-divider p-4 text-xs space-y-1">
+            <div className="font-bold uppercase tracking-wider text-primary mb-1">
               Stime gastronomia del giorno (per due salvo diversa indicazione)
             </div>
             {day.foodIdeas.map((idea, idx) => (
@@ -471,16 +472,16 @@ export const DaysView: React.FC<DaysViewProps> = ({
                 key={rest.id}
                 className={`rounded-2xl border overflow-hidden shadow-sm ${
                   isPrimary
-                    ? 'bg-bg-card border-bordeaux/40'
-                    : 'bg-bg-cream border-border-warm'
+                    ? 'bg-bg-card border-primary/40'
+                    : 'bg-canvas border-divider'
                 }`}
               >
                 <div className="px-4 pt-3 flex items-center justify-between gap-2">
                   <span
                     className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                       isPrimary
-                        ? 'bg-sage-soft text-sage border-[#BBD0C0]'
-                        : 'bg-bg-muted text-ink-muted border-[#DDD1C2]'
+                        ? 'bg-sage-soft text-sage border-[#B6C8BE]'
+                        : 'bg-bg-muted text-ink-muted border-[#C8D1D4]'
                     }`}
                   >
                     {isPrimary ? 'Scelta del giorno / Prenotata' : 'Alternativa facoltativa'}
@@ -494,7 +495,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                       loading="lazy"
                       className="w-full h-40 object-cover"
                     />
-                    <figcaption className="px-3 py-1 text-xs text-ink-muted bg-bg-cream">
+                    <figcaption className="px-3 py-1 text-xs text-ink-muted bg-canvas">
                       {rest.photo.caption || 'Foto illustrativa'} ·{' '}
                       {rest.photo.author || 'Wikimedia Commons'} ({rest.photo.license || 'CC'})
                     </figcaption>
@@ -510,7 +511,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                         {rest.cuisine} · {rest.address}
                       </p>
                     </div>
-                    <span className="font-mono-tabular text-xs font-bold px-2.5 py-1 rounded-full bg-gold-soft text-gold shrink-0">
+                    <span className="font-mono-tabular text-xs font-bold px-2.5 py-1 rounded-full bg-mist text-secondary shrink-0">
                       {rest.priceRangePerTwo}
                     </span>
                   </div>
@@ -520,12 +521,12 @@ export const DaysView: React.FC<DaysViewProps> = ({
                   </p>
 
                   <div className="text-xs text-ink">
-                    <span className="font-semibold text-bordeaux">Specialità: </span>
+                    <span className="font-semibold text-primary">Specialità: </span>
                     {rest.specialties.join(', ')}
                   </div>
 
                   {rest.menuHighlights.length > 0 && (
-                    <div className="rounded-xl bg-bg-cream border border-border-warm p-2.5 space-y-1 text-xs">
+                    <div className="rounded-xl bg-canvas border border-divider p-2.5 space-y-1 text-xs">
                       <div className="font-semibold text-ink-muted">Piatti indicativi</div>
                       {rest.menuHighlights.map((m, idx) => (
                         <div key={idx} className="flex justify-between gap-2">
@@ -533,7 +534,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                             <strong>{m.fr}</strong> — {m.it}
                           </span>
                           {m.price && (
-                            <span className="font-mono-tabular text-bordeaux shrink-0">
+                            <span className="font-mono-tabular text-primary shrink-0">
                               {m.price}
                             </span>
                           )}
@@ -559,7 +560,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                       href={rest.walking}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bordeaux text-white text-xs font-semibold"
+                      className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-xs font-semibold"
                     >
                       <Navigation className="w-3.5 h-3.5" /> Maps
                     </a>
@@ -576,7 +577,7 @@ export const DaysView: React.FC<DaysViewProps> = ({
                         href={rest.officialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="touch-target inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-border-warm text-xs font-semibold text-ink"
+                        className="touch-target inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-divider text-xs font-semibold text-ink"
                       >
                         <ExternalLink className="w-3.5 h-3.5" /> Sito
                       </a>

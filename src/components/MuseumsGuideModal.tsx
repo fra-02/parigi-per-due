@@ -26,19 +26,19 @@ const AVAILABILITY_BADGE: Record<
 > = {
   esposta: {
     label: 'In percorso',
-    cls: 'bg-sage-soft text-sage border-[#BBD0C0]',
+    cls: 'bg-sage-soft text-sage border-[#B6C8BE]',
   },
   da_verificare: {
     label: 'Da verificare (*)',
-    cls: 'bg-gold-soft text-gold border-[#DFC99B]',
+    cls: 'bg-mist text-secondary border-[#BCC7D2]',
   },
   chiusa_o_prestito: {
     label: 'Sala chiusa / Non accessibile',
-    cls: 'bg-[#FBEAE8] text-bordeaux border-[#E7B7B2]',
+    cls: 'bg-[#EEEAF0] text-primary border-[#CFC1CD]',
   },
   facoltativa: {
     label: 'Facoltativa / Extra',
-    cls: 'bg-bg-muted text-ink-muted border-[#DDD1C2]',
+    cls: 'bg-bg-muted text-ink-muted border-[#C8D1D4]',
   },
 };
 
@@ -65,11 +65,11 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
       aria-label="Guide Musei e Monumenti"
       className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
-      <div className="bg-bg-cream w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl border border-border-warm shadow-2xl flex flex-col overflow-hidden">
+      <div className="bg-canvas w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl border border-divider shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="bg-bordeaux bg-gradient-to-r from-bordeaux to-bordeaux-dark text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div className="bg-primary bg-gradient-to-r from-primary to-primary-dark text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Landmark className="w-5 h-5 shrink-0 text-gold-soft" />
+            <Landmark className="w-5 h-5 shrink-0 text-mist" />
             <div className="min-w-0">
               <h2 className="font-serif-editorial text-lg font-semibold truncate">
                 Guide Musei & Percorsi
@@ -90,7 +90,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
         </div>
 
         {/* Tabs */}
-        <div className="px-4 pt-3 pb-2 bg-bg-card border-b border-border-warm flex gap-1.5 overflow-x-auto shrink-0">
+        <div className="px-4 pt-3 pb-2 bg-bg-card border-b border-divider flex gap-1.5 overflow-x-auto shrink-0">
           {[
             { id: 'orangerie', label: 'Orangerie (10/12)' },
             { id: 'orsay', label: 'Orsay (10/12)' },
@@ -105,8 +105,8 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
               }
               className={`min-h-[38px] px-3 rounded-xl text-xs font-bold shrink-0 border transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-bordeaux text-white border-bordeaux'
-                  : 'bg-bg-cream text-ink border-border-warm'
+                  ? 'bg-primary text-white border-primary'
+                  : 'bg-canvas text-ink border-divider'
               }`}
             >
               {tab.label}
@@ -119,10 +119,10 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
           {currentMuseum ? (
             <>
               {/* Museum Overview & PDF */}
-              <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-3">
+              <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-mono-tabular uppercase tracking-wider text-bordeaux font-bold">
+                    <p className="text-xs font-mono-tabular uppercase tracking-wider text-primary font-bold">
                       {currentMuseum.dayDate.slice(8)}/12 · {currentMuseum.timeWindow}
                     </p>
                     <h3 className="font-serif-editorial text-xl font-semibold text-ink">
@@ -134,7 +134,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                   </span>
                 </div>
 
-                <p className="text-xs text-ink bg-gold-soft/70 border border-[#DFC99B] rounded-xl p-3 leading-relaxed">
+                <p className="text-xs text-ink bg-mist/70 border border-[#BCC7D2] rounded-xl p-3 leading-relaxed">
                   <strong>Priorità:</strong> {currentMuseum.priorityNote}
                 </p>
 
@@ -143,7 +143,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                     href={currentMuseum.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bordeaux text-white text-xs font-semibold hover:bg-bordeaux-dark"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-dark"
                   >
                     <FileDown className="w-4 h-4" />
                     Apri PDF percorso (offline)
@@ -152,7 +152,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                     href={currentMuseum.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bg-cream border border-border-warm text-ink text-xs font-semibold hover:bg-bg-muted"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-canvas border border-divider text-ink text-xs font-semibold hover:bg-bg-muted"
                   >
                     <ExternalLink className="w-4 h-4 text-sage" />
                     Sito ufficiale
@@ -161,7 +161,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
               </section>
 
               {/* Schematic Route */}
-              <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2.5">
+              <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-sage">
                   Percorso schematico (orientativo)
                 </h4>
@@ -169,9 +169,9 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                   {currentMuseum.routeSummary.map((step, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 text-xs bg-bg-cream border border-border-warm rounded-xl p-2.5"
+                      className="flex items-start gap-2.5 text-xs bg-canvas border border-divider rounded-xl p-2.5"
                     >
-                      <span className="font-mono-tabular font-bold px-2 py-0.5 rounded-md bg-bordeaux text-white shrink-0">
+                      <span className="font-mono-tabular font-bold px-2 py-0.5 rounded-md bg-primary text-white shrink-0">
                         Liv. {step.level}
                       </span>
                       <div>
@@ -184,8 +184,8 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
               </section>
 
               {/* Official Note */}
-              <div className="rounded-xl bg-bg-muted border border-border-warm p-3 text-xs text-ink-muted flex items-start gap-2">
-                <Info className="w-4 h-4 text-bordeaux shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-bg-muted border border-divider p-3 text-xs text-ink-muted flex items-start gap-2">
+                <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span>{currentMuseum.officialNote}</span>
               </div>
 
@@ -199,10 +199,10 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                       key={block.id}
                       className={`rounded-2xl border p-4 space-y-3 ${
                         isClosed
-                          ? 'bg-[#FBEAE8]/70 border-[#E7B7B2]'
+                          ? 'bg-[#EEEAF0]/70 border-[#CFC1CD]'
                           : isOptional
-                          ? 'bg-bg-cream border-border-warm'
-                          : 'bg-bg-card border-border-warm shadow-xs'
+                          ? 'bg-canvas border-divider'
+                          : 'bg-bg-card border-divider shadow-xs'
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -212,12 +212,12 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                               {block.level}
                             </span>
                             {block.wing && (
-                              <span className="px-2 py-0.5 rounded-md bg-bg-muted text-ink border border-border-warm">
+                              <span className="px-2 py-0.5 rounded-md bg-bg-muted text-ink border border-divider">
                                 Ala {block.wing}
                               </span>
                             )}
                             {block.roomNumber && (
-                              <span className="px-2 py-0.5 rounded-md bg-gold-soft text-gold border border-[#DFC99B]">
+                              <span className="px-2 py-0.5 rounded-md bg-mist text-secondary border border-[#BCC7D2]">
                                 {block.roomNumber}
                               </span>
                             )}
@@ -228,7 +228,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                         </div>
 
                         {isClosed && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-bordeaux text-white">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-primary text-white">
                             <AlertTriangle className="w-3 h-3" /> CHIUSA
                           </span>
                         )}
@@ -250,11 +250,11 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                                 onClick={() => onToggleArtwork(art.id)}
                                 className={`w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl border transition-colors ${
                                   checked
-                                    ? 'bg-sage-soft/70 border-[#BBD0C0]'
-                                    : 'bg-white border-border-warm hover:bg-bg-cream'
+                                    ? 'bg-sage-soft/70 border-[#B6C8BE]'
+                                    : 'bg-white border-divider hover:bg-canvas'
                                 }`}
                               >
-                                <span className="mt-0.5 text-bordeaux shrink-0">
+                                <span className="mt-0.5 text-primary shrink-0">
                                   {checked ? (
                                     <CheckSquare className="w-4 h-4 text-sage" />
                                   ) : (
@@ -279,7 +279,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                                     )}
                                   <div className="flex flex-wrap items-center gap-1.5 mt-1">
                                     {art.artist && (
-                                      <span className="text-xs font-medium text-bordeaux">
+                                      <span className="text-xs font-medium text-primary">
                                         {art.artist}
                                       </span>
                                     )}
@@ -295,7 +295,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                                     </span>
                                   </div>
                                   {art.note && (
-                                    <p className="text-xs text-gold mt-0.5">
+                                    <p className="text-xs text-secondary mt-0.5">
                                       {art.note}
                                     </p>
                                   )}
@@ -307,7 +307,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                       )}
 
                       {block.nextEnvironment && (
-                        <div className="pt-2 border-t border-border-warm/70 flex items-center gap-1.5 text-xs font-semibold text-sage">
+                        <div className="pt-2 border-t border-divider/70 flex items-center gap-1.5 text-xs font-semibold text-sage">
                           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                           <span>Ambiente successivo: {block.nextEnvironment}</span>
                         </div>
@@ -319,8 +319,8 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
 
               {/* Do not search (Orsay) */}
               {currentMuseum.doNotSearch && currentMuseum.doNotSearch.length > 0 && (
-                <section className="rounded-2xl bg-[#FBEAE8]/70 border border-[#E7B7B2] p-4 space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-bordeaux flex items-center gap-1.5">
+                <section className="rounded-2xl bg-[#EEEAF0]/70 border border-[#CFC1CD] p-4 space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" />
                     Opere da non cercare (non esposte / in prestito)
                   </h4>
@@ -340,11 +340,11 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
               {MONUMENT_MINI_GUIDES.map((m) => (
                 <section
                   key={m.id}
-                  className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2"
+                  className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-mono-tabular text-bordeaux font-bold">
+                      <p className="text-xs font-mono-tabular text-primary font-bold">
                         {m.dayDate}
                       </p>
                       <h3 className="font-serif-editorial text-lg font-semibold text-ink">
@@ -356,7 +356,7 @@ export const MuseumsGuideModal: React.FC<MuseumsGuideModalProps> = ({
                       href={m.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-bordeaux inline-flex items-center gap-1 underline shrink-0"
+                      className="text-xs font-semibold text-primary inline-flex items-center gap-1 underline shrink-0"
                     >
                       Sito <ExternalLink className="w-3.5 h-3.5" />
                     </a>

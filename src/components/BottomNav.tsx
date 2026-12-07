@@ -19,7 +19,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelectTab }) 
   return (
     <nav
       aria-label="Navigazione principale"
-      className="fixed bottom-0 inset-x-0 z-40 bg-bg-card backdrop-blur-md border-t border-border-warm shadow-[0_-4px_20px_rgba(33,27,25,0.06)]"
+      className="fixed bottom-0 inset-x-0 z-40 bg-bg-card backdrop-blur-md border-t border-divider shadow-[0_-4px_20px_rgba(33,27,25,0.06)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="max-w-2xl mx-auto grid grid-cols-4">
@@ -34,13 +34,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelectTab }) 
               aria-current={active ? 'page' : undefined}
               className={`touch-target flex flex-col items-center justify-center gap-1 py-2 px-1 text-xs font-semibold transition-colors ${
                 active
-                  ? 'text-bordeaux'
+                  ? 'text-primary'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
               <span
                 className={`flex items-center justify-center w-10 h-7 rounded-full transition-colors ${
-                  active ? 'bg-bordeaux text-white' : ''
+                  active ? 'bg-primary text-white' : ''
                 }`}
               >
                 <Icon className="w-5 h-5" />

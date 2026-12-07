@@ -30,7 +30,7 @@ export function DayTickets({ day, bookings, attachments, manage }: Props) {
     if (opened) dialog.current?.showModal();
   }, [opened]);
   return <>
-    <button type="button" className="touch-target text-sm font-semibold text-bordeaux inline-flex items-center gap-2"
+    <button type="button" className="touch-target text-sm font-semibold text-primary inline-flex items-center gap-2"
       onClick={() => { setIndex(0); setOpened(true); }}>
       <Ticket className="size-4" /> Biglietti del giorno ({entries.length})
     </button>
@@ -47,7 +47,7 @@ export function DayTickets({ day, bookings, attachments, manage }: Props) {
           : <object type="application/pdf" data={entry.file.dataUrl} className="w-full h-[54dvh]">
               <p>Apri il documento con il lettore PDF del telefono.</p>
             </object>}
-        <div className="flex items-center justify-between gap-2 pt-2 text-sm text-bordeaux">
+        <div className="flex items-center justify-between gap-2 pt-2 text-sm text-primary">
           <button className="touch-target disabled:opacity-40" disabled={!index} onClick={() => setIndex(index - 1)}>Precedente</button>
           <a download={entry.file.fileName} href={entry.file.dataUrl}>Scarica</a>
           <button className="touch-target disabled:opacity-40" disabled={index + 1 >= entries.length} onClick={() => setIndex(index + 1)}>Successivo</button>

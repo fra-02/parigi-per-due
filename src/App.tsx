@@ -12,6 +12,7 @@ import {
   WeatherMode,
 } from './types/travel';
 import { ITINERARY_DAYS, RESTAURANTS_DATA } from './data/enrichedItinerary';
+import { tripDateAtParis } from './utils/timeAndLinks';
 import { applyBookings } from './utils/bookingTimes';
 import { INITIAL_DISNEY_PLAN } from './data/disneyParkPlan';
 import {
@@ -56,7 +57,7 @@ const STORAGE_KEYS = {
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [selectedDate, setSelectedDate] = useState<string>(ITINERARY_DAYS[0].date);
+  const [selectedDate, setSelectedDate] = useState(() => tripDateAtParis(ITINERARY_DAYS));
   const [highlightStopId, setHighlightStopId] = useState<string | null>(null);
   const [mapDateFilter, setMapDateFilter] = useState<string>('all');
   const [savedSubTab, setSavedSubTab] = useState<SavedSubTab>('bookings');
@@ -400,11 +401,12 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-bg-cream text-ink">
+    <div className="min-h-screen bg-canvas text-ink">
       <main className="max-w-2xl mx-auto px-4 pt-4 pb-24">
         {activeTab === 'home' && (
           <HomeView
             days={days}
+            onSetCompletion={handleSetCompletion}
             stopStates={stopStates}
             weatherByDay={weatherByDay}
             bookings={bookings}
@@ -485,6 +487,7 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         onSelectTab={(tab) => {
           setHighlightStopId(null);
+          if (tab === 'days' && activeTab !== 'days') setSelectedDate(tripDateAtParis(days));
           setActiveTab(tab);
           window.scrollTo(0, 0);
         }}

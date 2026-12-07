@@ -214,3 +214,7 @@ export function computeFreeTimeSuggestions(
     recommendPause: suggestions.length === 0,
   };
 }
+
+export function tripDateAtParis(days: readonly { date: string }[], today = getParisNow().dateStr): string {
+  return days.find(day => day.date >= today)?.date ?? days[days.length - 1].date;
+}

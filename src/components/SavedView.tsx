@@ -177,8 +177,8 @@ export const SavedView: React.FC<SavedViewProps> = ({
               onClick={() => onSelectSubTab(tab.id)}
               className={`touch-target shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
                 active
-                  ? 'bg-bordeaux text-white border-bordeaux'
-                  : 'bg-bg-card text-ink border-border-warm'
+                  ? 'bg-primary text-white border-primary'
+                  : 'bg-bg-card text-ink border-divider'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -189,7 +189,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
       </div>
 
       {storageWarn && (
-        <div className="rounded-xl bg-[#FBEAE8] border border-[#E7B7B2] p-3 text-xs text-bordeaux flex items-center gap-2">
+        <div className="rounded-xl bg-[#EEEAF0] border border-[#CFC1CD] p-3 text-xs text-primary flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{storageWarn}</span>
         </div>
@@ -198,7 +198,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
       {/* 1. BOOKINGS */}
       {activeSubTab === 'bookings' && (
         <div className="space-y-3">
-          <div className="rounded-2xl bg-bg-card border border-border-warm p-4 text-xs text-ink-muted">
+          <div className="rounded-2xl bg-bg-card border border-divider p-4 text-xs text-ink-muted">
             <strong>Nota privacy:</strong> Tutti i biglietti, PDF e QR importati restano salvati <em>solo in locale</em> (IndexedDB) sul tuo dispositivo. Nessun caricamento automatico esterno.
           </div>
 
@@ -207,11 +207,11 @@ export const SavedView: React.FC<SavedViewProps> = ({
             return (
               <div
                 key={bk.id}
-                className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm space-y-2.5"
+                className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-mono-tabular text-xs text-bordeaux font-semibold">
+                    <div className="font-mono-tabular text-xs text-primary font-semibold">
                       {bk.dayDate.slice(8)}/12/2026
                     </div>
                     <h3 className="font-serif-editorial text-lg font-semibold text-ink">
@@ -221,10 +221,10 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   <span
                     className={`px-2.5 py-1 rounded-full text-xs font-semibold border shrink-0 ${
                       bk.status === 'confirmed'
-                        ? 'bg-sage-soft text-sage border-[#BBD0C0]'
+                        ? 'bg-sage-soft text-sage border-[#B6C8BE]'
                         : bk.status === 'booked_time_unknown'
-                        ? 'bg-gold-soft text-gold border-[#DFC99B]'
-                        : 'bg-[#FBEAE8] text-bordeaux border-[#E7B7B2]'
+                        ? 'bg-mist text-secondary border-[#BCC7D2]'
+                        : 'bg-[#EEEAF0] text-primary border-[#CFC1CD]'
                     }`}
                   >
                     {bk.status === 'confirmed'
@@ -241,7 +241,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onGoToDay(bk.dayDate, bk.activityId)}
-                    className="text-xs font-semibold text-bordeaux underline"
+                    className="text-xs font-semibold text-primary underline"
                   >
                     Vedi tappa nella giornata →
                   </button>
@@ -259,14 +259,14 @@ export const SavedView: React.FC<SavedViewProps> = ({
                           status: e.target.value ? 'confirmed' : 'booked_time_unknown',
                         })
                       }
-                      className="w-full min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2.5 font-mono-tabular"
+                      className="w-full min-h-[40px] rounded-xl border border-divider bg-canvas px-2.5 font-mono-tabular"
                     />
                   </label>
                   <label className="block">
                     <span className="text-ink-muted block mb-1">{bk.id === 'bk-cruise' ? 'Imbarco' : 'Arrivo consigliato'}</span>
                     <input type="time" value={arrivalTime(bk) ?? ''} max={voucherTime(bk) ?? undefined}
                       onChange={e => onUpdateBooking(bk.id, { arrivalTime: e.target.value || null })}
-                      className="w-full min-h-[40px] rounded-xl border border-border-warm px-2" />
+                      className="w-full min-h-[40px] rounded-xl border border-divider px-2" />
                   </label>
                   <label className="block">
                     <span className="text-ink-muted block mb-1">Prezzo pagato (€ opz.)</span>
@@ -282,14 +282,14 @@ export const SavedView: React.FC<SavedViewProps> = ({
                           paidAmountEur: Number.isNaN(v) ? null : v,
                         });
                       }}
-                      className="w-full min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2.5 font-mono-tabular"
+                      className="w-full min-h-[40px] rounded-xl border border-divider bg-canvas px-2.5 font-mono-tabular"
                     />
                   </label>
                 </div>
 
                 {/* Attachments */}
-                <div className="pt-2 border-t border-border-warm/70 space-y-2">
-                  <label className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border-warm bg-bg-cream text-xs font-semibold text-bordeaux cursor-pointer">
+                <div className="pt-2 border-t border-divider/70 space-y-2">
+                  <label className="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-divider bg-canvas text-xs font-semibold text-primary cursor-pointer">
                     <Upload className="w-4 h-4" />
                     Allega uno o più biglietti
                     <input
@@ -316,7 +316,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   {bkAttachments.map((att) => (
                     <div
                       key={att.id}
-                      className="flex items-center justify-between gap-2 rounded-xl bg-bg-cream border border-border-warm px-3 py-2 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-xl bg-canvas border border-divider px-3 py-2 text-xs"
                     >
                       <a
                         href={att.dataUrl}
@@ -331,7 +331,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                         type="button"
                         onClick={() => onDeleteAttachment(att.id, bk.id)}
                         aria-label="Elimina allegato"
-                        className="p-1.5 text-bordeaux"
+                        className="p-1.5 text-primary"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -349,7 +349,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
         <div className="space-y-4">
           {/* Summary cards: strictly separated */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="rounded-2xl bg-bordeaux text-white p-4">
+            <div className="rounded-2xl bg-primary text-white p-4">
               <div className="text-xs uppercase tracking-wider">
                 Spese effettive (in viaggio)
               </div>
@@ -357,7 +357,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 {actualTotal.toFixed(2)} €
               </div>
             </div>
-            <div className="rounded-2xl bg-bg-card border border-border-warm p-4">
+            <div className="rounded-2xl bg-bg-card border border-divider p-4">
               <div className="text-xs uppercase tracking-wider text-ink-muted">
                 Stime residue (target 400–500 €)
               </div>
@@ -365,7 +365,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 {estimateTotal.toFixed(2)} €
               </div>
             </div>
-            <div className="rounded-2xl bg-sage-soft border border-[#BBD0C0] p-4">
+            <div className="rounded-2xl bg-sage-soft border border-[#B6C8BE] p-4">
               <div className="text-xs uppercase tracking-wider text-sage">
                 Prepagate registrate (separate)
               </div>
@@ -376,9 +376,9 @@ export const SavedView: React.FC<SavedViewProps> = ({
           </div>
 
           {/* Residual Budget Progress Bar (400–500 € target) */}
-          <div className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2">
+          <div className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-bold uppercase tracking-wider text-bordeaux">
+              <span className="font-bold uppercase tracking-wider text-primary">
                 Budget residuo disponibile (target 400–500 €)
               </span>
               <span className="font-mono-tabular font-bold text-ink">
@@ -389,9 +389,9 @@ export const SavedView: React.FC<SavedViewProps> = ({
               <div
                 className={`h-full transition-all duration-300 ${
                   actualTotal > 500
-                    ? 'bg-bordeaux'
+                    ? 'bg-primary'
                     : actualTotal > 400
-                    ? 'bg-gold'
+                    ? 'bg-secondary'
                     : 'bg-sage'
                 }`}
                 style={{ width: `${Math.min(100, Math.round((actualTotal / 500) * 100))}%` }}
@@ -409,9 +409,9 @@ export const SavedView: React.FC<SavedViewProps> = ({
           {/* Add expense form */}
           <form
             onSubmit={handleAddExpSubmit}
-            className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-3"
+            className="rounded-2xl bg-bg-card border border-divider p-4 space-y-3"
           >
-            <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
               Registra una spesa
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -420,7 +420,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 placeholder="Descrizione (es. Pranzo galette)"
                 value={expTitle}
                 onChange={(e) => setExpTitle(e.target.value)}
-                className="min-h-[42px] rounded-xl border border-border-warm bg-bg-cream px-3 text-sm"
+                className="min-h-[42px] rounded-xl border border-divider bg-canvas px-3 text-sm"
                 required
               />
               <input
@@ -430,7 +430,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 placeholder="Importo €"
                 value={expAmount}
                 onChange={(e) => setExpAmount(e.target.value)}
-                className="min-h-[42px] rounded-xl border border-border-warm bg-bg-cream px-3 text-sm font-mono-tabular"
+                className="min-h-[42px] rounded-xl border border-divider bg-canvas px-3 text-sm font-mono-tabular"
                 required
               />
             </div>
@@ -438,7 +438,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
               <select
                 value={expDate}
                 onChange={(e) => setExpDate(e.target.value)}
-                className="min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2"
+                className="min-h-[40px] rounded-xl border border-divider bg-canvas px-2"
               >
                 <option value="2026-12-07">7/12</option>
                 <option value="2026-12-08">8/12</option>
@@ -450,7 +450,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
               <select
                 value={expCategory}
                 onChange={(e) => setExpCategory(e.target.value as ExpenseEntry['category'])}
-                className="min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2"
+                className="min-h-[40px] rounded-xl border border-divider bg-canvas px-2"
               >
                 <option value="cibo">Cibo</option>
                 <option value="trasporti">Trasporti</option>
@@ -461,7 +461,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
               <select
                 value={expKind}
                 onChange={(e) => setExpKind(e.target.value as ExpenseEntry['kind'])}
-                className="min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2"
+                className="min-h-[40px] rounded-xl border border-divider bg-canvas px-2"
               >
                 <option value="actual">Effettiva</option>
                 <option value="prepaid">Prepagata</option>
@@ -469,7 +469,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
             </div>
             <button
               type="submit"
-              className="touch-target w-full rounded-xl bg-bordeaux text-white text-sm font-semibold flex items-center justify-center gap-1.5"
+              className="touch-target w-full rounded-xl bg-primary text-white text-sm font-semibold flex items-center justify-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> Aggiungi spesa
             </button>
@@ -477,14 +477,14 @@ export const SavedView: React.FC<SavedViewProps> = ({
 
           {/* Expense list */}
           {expenses.length > 0 && (
-            <div className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux">
+            <div className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
                 Spese registrate ({expenses.length})
               </h3>
               {expenses.map((exp) => (
                 <div
                   key={exp.id}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-bg-cream border border-border-warm px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-canvas border border-divider px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-ink">{exp.title}</div>
@@ -494,14 +494,14 @@ export const SavedView: React.FC<SavedViewProps> = ({
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono-tabular font-bold text-bordeaux">
+                    <span className="font-mono-tabular font-bold text-primary">
                       {exp.amountEur.toFixed(2)} €
                     </span>
                     <button
                       type="button"
                       onClick={() => onDeleteExpense(exp.id)}
                       aria-label="Rimuovi spesa"
-                      className="p-1 text-ink-muted hover:text-bordeaux"
+                      className="p-1 text-ink-muted hover:text-primary"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -512,14 +512,14 @@ export const SavedView: React.FC<SavedViewProps> = ({
           )}
 
           {/* Editable Residual Estimates */}
-          <div className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux">
+          <div className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
               Stime spese residue (modificabili, nessun doppio conteggio)
             </h3>
             {budgetEstimates.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-2 rounded-xl bg-bg-cream border border-border-warm px-3 py-2 text-xs"
+                className="flex items-center justify-between gap-2 rounded-xl bg-canvas border border-divider px-3 py-2 text-xs"
               >
                 <label className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
                   <input
@@ -528,7 +528,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                     onChange={(e) =>
                       onUpdateEstimate(item.id, { included: e.target.checked })
                     }
-                    className="w-4 h-4 accent-bordeaux"
+                    className="w-4 h-4 accent-primary"
                   />
                   <span className={item.included ? 'text-ink' : 'line-through text-ink-muted'}>
                     {item.label}
@@ -545,7 +545,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                       estimatedEur: Number.isNaN(v) ? 0 : v,
                     });
                   }}
-                  className="w-20 min-h-[34px] rounded-lg border border-border-warm bg-white px-2 text-right font-mono-tabular"
+                  className="w-20 min-h-[34px] rounded-lg border border-divider bg-white px-2 text-right font-mono-tabular"
                 />
               </div>
             ))}
@@ -568,7 +568,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
             return (
               <section
                 key={grp.key}
-                className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm space-y-2.5"
+                className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm space-y-2.5"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-serif-editorial text-lg font-semibold text-ink">
@@ -582,13 +582,13 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   {items.map((item) => (
                     <label
                       key={item.id}
-                      className="flex items-start gap-3 rounded-xl bg-bg-cream border border-border-warm p-2.5 cursor-pointer"
+                      className="flex items-start gap-3 rounded-xl bg-canvas border border-divider p-2.5 cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={item.done}
                         onChange={() => onToggleChecklist(item.id)}
-                        className="mt-0.5 w-4 h-4 accent-bordeaux"
+                        className="mt-0.5 w-4 h-4 accent-primary"
                       />
                       <div className="text-xs">
                         <div
@@ -615,9 +615,9 @@ export const SavedView: React.FC<SavedViewProps> = ({
       {activeSubTab === 'diary' && (
         <div className="space-y-4">
           {/* Favorites */}
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux flex items-center gap-1.5">
-              <Heart className="w-4 h-4 fill-bordeaux" /> Tappe preferite ({favoriteActivities.length})
+          <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <Heart className="w-4 h-4 fill-primary" /> Tappe preferite ({favoriteActivities.length})
             </h3>
             {favoriteActivities.length === 0 ? (
               <p className="text-xs text-ink-muted">
@@ -628,7 +628,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 {favoriteActivities.map((a) => (
                   <div
                     key={a.id}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-bg-cream border border-border-warm px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-canvas border border-divider px-3 py-2 text-xs"
                   >
                     <span className="font-semibold text-ink">
                       {a.dayDate.slice(8)}/12 · {a.name}
@@ -637,7 +637,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                       href={a.walking}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-bordeaux font-semibold underline"
+                      className="text-primary font-semibold underline"
                     >
                       Maps
                     </a>
@@ -650,16 +650,16 @@ export const SavedView: React.FC<SavedViewProps> = ({
           {/* Local Diary */}
           <form
             onSubmit={handleAddDiarySubmit}
-            className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2.5"
+            className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2.5"
           >
-            <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
               Diario di viaggio (locale)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select
                 value={diaryDate}
                 onChange={(e) => setDiaryDate(e.target.value)}
-                className="min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-2.5 text-xs"
+                className="min-h-[40px] rounded-xl border border-divider bg-canvas px-2.5 text-xs"
               >
                 <option value="2026-12-07">7 Dicembre</option>
                 <option value="2026-12-08">8 Dicembre</option>
@@ -673,7 +673,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 placeholder="Titolo ricordo"
                 value={diaryTitle}
                 onChange={(e) => setDiaryTitle(e.target.value)}
-                className="sm:col-span-2 min-h-[40px] rounded-xl border border-border-warm bg-bg-cream px-3 text-sm"
+                className="sm:col-span-2 min-h-[40px] rounded-xl border border-divider bg-canvas px-3 text-sm"
               />
             </div>
             <textarea
@@ -681,11 +681,11 @@ export const SavedView: React.FC<SavedViewProps> = ({
               placeholder="Scrivi un momento, un piatto, una sensazione..."
               value={diaryText}
               onChange={(e) => setDiaryText(e.target.value)}
-              className="w-full rounded-xl border border-border-warm bg-bg-cream p-3 text-sm"
+              className="w-full rounded-xl border border-divider bg-canvas p-3 text-sm"
             />
             <button
               type="submit"
-              className="touch-target w-full rounded-xl bg-bordeaux text-white text-sm font-semibold"
+              className="touch-target w-full rounded-xl bg-primary text-white text-sm font-semibold"
             >
               Salva nel diario
             </button>
@@ -694,17 +694,17 @@ export const SavedView: React.FC<SavedViewProps> = ({
           {diary.map((entry) => (
             <article
               key={entry.id}
-              className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-1"
+              className="rounded-2xl bg-bg-card border border-divider p-4 space-y-1"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono-tabular text-xs text-bordeaux font-semibold">
+                <span className="font-mono-tabular text-xs text-primary font-semibold">
                   {entry.date.slice(8)}/12/2026
                 </span>
                 <button
                   type="button"
                   onClick={() => onDeleteDiaryEntry(entry.id)}
                   aria-label="Elimina nota diario"
-                  className="p-1 text-ink-muted hover:text-bordeaux"
+                  className="p-1 text-ink-muted hover:text-primary"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -717,8 +717,8 @@ export const SavedView: React.FC<SavedViewProps> = ({
           ))}
 
           {/* Export / Import JSON Backup */}
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-bordeaux">
+          <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
               Backup dati locali (JSON)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -730,7 +730,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 <Download className="w-4 h-4" /> Esporta Backup JSON
               </button>
 
-              <label className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-bordeaux text-bordeaux text-xs font-semibold px-4 py-2.5 cursor-pointer">
+              <label className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-primary text-primary text-xs font-semibold px-4 py-2.5 cursor-pointer">
                 <FileUp className="w-4 h-4" /> Importa Backup JSON
                 <input
                   type="file"
@@ -748,8 +748,8 @@ export const SavedView: React.FC<SavedViewProps> = ({
       {/* 5. EMERGENCY & PACKING */}
       {activeSubTab === 'emergency' && (
         <div className="space-y-4">
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2.5">
-            <h3 className="font-serif-editorial text-lg font-semibold text-bordeaux">
+          <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2.5">
+            <h3 className="font-serif-editorial text-lg font-semibold text-primary">
               Numeri di emergenza (Francia / UE)
             </h3>
             <div className="grid grid-cols-2 gap-2">
@@ -757,9 +757,9 @@ export const SavedView: React.FC<SavedViewProps> = ({
                 <a
                   key={n.code}
                   href={`tel:${n.code}`}
-                  className="touch-target rounded-xl border border-border-warm bg-bg-cream p-3 flex flex-col justify-center"
+                  className="touch-target rounded-xl border border-divider bg-canvas p-3 flex flex-col justify-center"
                 >
-                  <span className="font-mono-tabular text-lg font-bold text-bordeaux">
+                  <span className="font-mono-tabular text-lg font-bold text-primary">
                     {n.code}
                   </span>
                   <span className="text-xs text-ink">{n.label}</span>
@@ -768,7 +768,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
             </div>
           </section>
 
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2">
+          <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2">
             <h3 className="font-serif-editorial text-lg font-semibold text-ink">
               Servizi utili vicini (su Maps)
             </h3>
@@ -783,7 +783,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="touch-target rounded-xl border border-border-warm bg-bg-cream p-2.5 flex flex-col items-center justify-center text-center gap-1 font-semibold text-sage"
+                  className="touch-target rounded-xl border border-divider bg-canvas p-2.5 flex flex-col items-center justify-center text-center gap-1 font-semibold text-sage"
                 >
                   <MapPin className="w-4 h-4" />
                   {s.label}
@@ -792,7 +792,7 @@ export const SavedView: React.FC<SavedViewProps> = ({
             </div>
           </section>
 
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-4 space-y-2">
+          <section className="rounded-2xl bg-bg-card border border-divider p-4 space-y-2">
             <h3 className="font-serif-editorial text-lg font-semibold text-ink">
               Attrezzatura consigliata (Dicembre)
             </h3>

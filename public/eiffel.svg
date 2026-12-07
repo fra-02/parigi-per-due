@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e1b4b"/>
-      <stop offset="50%" stop-color="#311042"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="0%" stop-color="#526C79"/>
+      <stop offset="50%" stop-color="#344E63"/>
+      <stop offset="100%" stop-color="#263B47"/>
     </linearGradient>
     <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#EFF3F1"/>
+      <stop offset="50%" stop-color="#C4D5CE"/>
+      <stop offset="100%" stop-color="#92ADA0"/>
     </linearGradient>
     <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fb7185"/>
@@ -31,14 +31,14 @@
   <!-- Eiffel Tower Silhouette Stylized -->
   <!-- Spire -->
   <line x1="256" y1="110" x2="256" y2="180" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="256" cy="105" r="7" fill="#fef08a"/>
+  <circle cx="256" cy="105" r="7" fill="#EFF3F1"/>
   
   <!-- Top Dome -->
   <path d="M246 180 L266 180 L262 230 L250 230 Z" fill="url(#goldGrad)"/>
   <!-- Middle Tier -->
-  <rect x="236" y="230" width="40" height="10" rx="3" fill="#fef08a"/>
+  <rect x="236" y="230" width="40" height="10" rx="3" fill="#EFF3F1"/>
   <path d="M244 240 L220 330 L292 330 L268 240 Z" fill="url(#goldGrad)" opacity="0.95"/>
-  <rect x="206" y="330" width="100" height="14" rx="4" fill="#fef08a"/>
+  <rect x="206" y="330" width="100" height="14" rx="4" fill="#EFF3F1"/>
   
   <!-- Bottom Legs and Arch -->
   <path d="M214 344 L170 450 L204 450 L230 380 Q256 360 282 380 L308 450 L342 450 L298 344 Z" fill="url(#goldGrad)"/>

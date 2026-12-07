@@ -179,11 +179,11 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
 
   return (
     <div className="space-y-3">
-      <section className="space-y-2 rounded-2xl bg-bg-card border border-border-warm p-4">
+      <section className="space-y-2 rounded-2xl bg-bg-card border border-divider p-4">
         <h2 className="font-serif-editorial text-xl font-semibold">Adesso al parco</h2>
         {nextAttraction ? <div className="flex items-center justify-between gap-2">
           <p>Prossima attrazione · <strong>{nextAttraction.title}</strong></p>
-          <button type="button" className="touch-target px-3 text-bordeaux font-semibold" onClick={() => handleToggleDone(nextAttraction.id)}>Fatta</button>
+          <button type="button" className="touch-target px-3 text-primary font-semibold" onClick={() => handleToggleDone(nextAttraction.id)}>Fatta</button>
         </div> : <p>Attrazioni completate.</p>}
         <p className="text-sm">{nextShow ? 'Prossimo spettacolo · ' + nextShow.title + ' · ' + nextShow.time
           : 'Nessuno spettacolo in programma con un orario confermato da voi.'}</p>
@@ -192,7 +192,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
           {pendingShows.map(show => <div key={show.id} className="flex flex-wrap items-center gap-2 py-1 text-sm">
             <label>{show.title} <input type="time" value={show.time} onChange={event => handleTimeChange(show.id, event.target.value)} /></label>
             <button type="button" disabled={!show.time} aria-pressed={Boolean(show.timeConfirmed)}
-              className="touch-target text-bordeaux" onClick={() => onChangeItems(items.map(item =>
+              className="touch-target text-primary" onClick={() => onChangeItems(items.map(item =>
                 item.id === show.id ? { ...item, timeConfirmed: !item.timeConfirmed } : item))}>
               {show.timeConfirmed ? 'Confermato ✓' : 'Conferma orario'}
             </button>
@@ -201,10 +201,10 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
         <details className="trip-disclosure"><summary>Rientro in hotel</summary><p className="text-sm">{DISNEY_REMINDERS.find(note => note.startsWith('Rientro:'))}</p></details>
       </section>
       {/* Header & Progress */}
-      <section className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm space-y-3">
+      <section className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="text-xs font-mono-tabular uppercase tracking-wider text-bordeaux font-semibold">
+            <p className="text-xs font-mono-tabular uppercase tracking-wider text-primary font-semibold">
               Disneyland Park · Martedì 8 Dicembre 2026
             </p>
             <h2 className="font-serif-editorial text-xl font-semibold text-ink">
@@ -224,7 +224,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
         {/* Progress bar for 26 experiences */}
         <div className="w-full h-2 rounded-full bg-bg-muted overflow-hidden">
           <div
-            className="h-full bg-bordeaux transition-all duration-300"
+            className="h-full bg-primary transition-all duration-300"
             style={{
               width: `${
                 experienceItems.length > 0
@@ -242,8 +242,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
             onClick={() => setTab('schedule')}
             className={`min-h-[38px] rounded-xl text-xs font-bold border transition-colors ${
               tab === 'schedule'
-                ? 'bg-bordeaux text-white border-bordeaux'
-                : 'bg-bg-cream text-ink border-border-warm'
+                ? 'bg-primary text-white border-primary'
+                : 'bg-canvas text-ink border-divider'
             }`}
           >
             Itinerario ({items.length})
@@ -253,8 +253,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
             onClick={() => setTab('experiences')}
             className={`min-h-[38px] rounded-xl text-xs font-bold border transition-colors ${
               tab === 'experiences'
-                ? 'bg-bordeaux text-white border-bordeaux'
-                : 'bg-bg-cream text-ink border-border-warm'
+                ? 'bg-primary text-white border-primary'
+                : 'bg-canvas text-ink border-divider'
             }`}
           >
             {experienceItems.length} Esperienze
@@ -264,8 +264,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
             onClick={() => setTab('notes')}
             className={`min-h-[38px] rounded-xl text-xs font-bold border transition-colors ${
               tab === 'notes'
-                ? 'bg-bordeaux text-white border-bordeaux'
-                : 'bg-bg-cream text-ink border-border-warm'
+                ? 'bg-primary text-white border-primary'
+                : 'bg-canvas text-ink border-divider'
             }`}
           >
             Da ricordare
@@ -276,7 +276,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
       {tab === 'schedule' && (
         <>
           {/* Controls toolbar */}
-          <section className="rounded-2xl bg-bg-card border border-border-warm p-3 shadow-sm space-y-2.5">
+          <section className="rounded-2xl bg-bg-card border border-divider p-3 shadow-sm space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
@@ -289,7 +289,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddForm((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-bordeaux text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold"
                 >
                   <Plus className="w-3.5 h-3.5" /> Aggiungi
                 </button>
@@ -299,7 +299,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-border-warm bg-bg-cream text-ink-muted text-xs font-semibold"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-divider bg-canvas text-ink-muted text-xs font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Ripristina PDF
                 </button>
@@ -308,14 +308,14 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                   <button
                     type="button"
                     onClick={handleResetPlan}
-                    className="px-2.5 py-1.5 rounded-xl bg-bordeaux text-white text-xs font-semibold"
+                    className="px-2.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold"
                   >
                     Conferma reset
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-2 py-1.5 rounded-xl border border-border-warm text-xs font-semibold text-ink-muted"
+                    className="px-2 py-1.5 rounded-xl border border-divider text-xs font-semibold text-ink-muted"
                   >
                     Annulla
                   </button>
@@ -323,7 +323,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border-warm/70">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-divider/70">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -339,7 +339,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border ${
                       filter === f.id
                         ? 'bg-ink text-white border-ink'
-                        : 'bg-bg-cream text-ink-muted border-border-warm'
+                        : 'bg-canvas text-ink-muted border-divider'
                     }`}
                   >
                     {f.label}
@@ -352,7 +352,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                   type="checkbox"
                   checked={autoSortOnTimeEdit}
                   onChange={(e) => setAutoSortOnTimeEdit(e.target.checked)}
-                  className="accent-bordeaux rounded"
+                  className="accent-primary rounded"
                 />
                 Auto-riordina al cambio orario
               </label>
@@ -361,9 +361,9 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
             {showAddForm && (
               <form
                 onSubmit={handleAddCustomItem}
-                className="rounded-xl bg-bg-cream border border-border-warm p-3 space-y-2.5"
+                className="rounded-xl bg-canvas border border-divider p-3 space-y-2.5"
               >
-                <div className="text-xs font-bold text-bordeaux">
+                <div className="text-xs font-bold text-primary">
                   Nuova tappa o attrazione
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -374,7 +374,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                       value={newTime}
                       onChange={(e) => setNewTime(e.target.value)}
                       required
-                      className="w-full rounded-lg border border-border-warm bg-white px-2.5 py-1.5 text-xs font-mono-tabular text-ink"
+                      className="w-full rounded-lg border border-divider bg-white px-2.5 py-1.5 text-xs font-mono-tabular text-ink"
                     />
                   </label>
                   <label className="text-xs text-ink-muted space-y-1">
@@ -382,7 +382,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                     <select
                       value={newArea}
                       onChange={(e) => setNewArea(e.target.value as DisneyArea)}
-                      className="w-full rounded-lg border border-border-warm bg-white px-2 py-1.5 text-xs text-ink"
+                      className="w-full rounded-lg border border-divider bg-white px-2 py-1.5 text-xs text-ink"
                     >
                       {AREA_OPTIONS.map((a) => (
                         <option key={a} value={a}>
@@ -398,26 +398,26 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="Nome attrazione, pausa o spettacolo..."
                   required
-                  className="w-full rounded-lg border border-border-warm bg-white px-2.5 py-2 text-xs text-ink"
+                  className="w-full rounded-lg border border-divider bg-white px-2.5 py-2 text-xs text-ink"
                 />
                 <input
                   type="text"
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Nota opzionale..."
-                  className="w-full rounded-lg border border-border-warm bg-white px-2.5 py-1.5 text-xs text-ink"
+                  className="w-full rounded-lg border border-divider bg-white px-2.5 py-1.5 text-xs text-ink"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowAddForm(false)}
-                    className="px-3 py-1.5 rounded-lg border border-border-warm text-xs font-semibold text-ink-muted"
+                    className="px-3 py-1.5 rounded-lg border border-divider text-xs font-semibold text-ink-muted"
                   >
                     Annulla
                   </button>
                   <button
                     type="submit"
-                    className="px-3 py-1.5 rounded-lg bg-bordeaux text-white text-xs font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold"
                   >
                     Salva tappa
                   </button>
@@ -429,7 +429,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
           {/* Editable timed items list */}
           <div className="space-y-2">
             {visibleItems.length === 0 && (
-              <div className="rounded-2xl bg-bg-card border border-border-warm p-6 text-center text-xs text-ink-muted">
+              <div className="rounded-2xl bg-bg-card border border-divider p-6 text-center text-xs text-ink-muted">
                 Nessuna tappa in questo filtro.
               </div>
             )}
@@ -442,10 +442,10 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                   key={item.id}
                   className={`rounded-2xl border p-3 shadow-sm transition-colors ${
                     item.done
-                      ? 'bg-sage-soft/60 border-[#C7DACB]'
+                      ? 'bg-sage-soft/60 border-[#BED0C6]'
                       : item.isShow
-                        ? 'bg-gold-soft/50 border-[#DFC99B]'
-                        : 'bg-bg-card border-border-warm'
+                        ? 'bg-mist/50 border-[#BCC7D2]'
+                        : 'bg-bg-card border-divider'
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
@@ -461,7 +461,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                       className={`mt-0.5 w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center transition-colors ${
                         item.done
                           ? 'bg-sage border-sage text-white'
-                          : 'bg-white border-[#C8BEB0] text-transparent hover:border-bordeaux'
+                          : 'bg-white border-[#B1BFC5] text-transparent hover:border-primary'
                       }`}
                     >
                       <Check className="w-4 h-4" />
@@ -471,8 +471,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {/* Editable Time */}
-                        <label className="inline-flex items-center gap-1 rounded-lg bg-bg-cream border border-border-warm px-1.5 py-0.5">
-                          <Clock className="w-3 h-3 text-bordeaux" />
+                        <label className="inline-flex items-center gap-1 rounded-lg bg-canvas border border-divider px-1.5 py-0.5">
+                          <Clock className="w-3 h-3 text-primary" />
                           <input
                             type="time"
                             value={item.time}
@@ -491,8 +491,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                           <span
                             className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                               item.badge === 'APP'
-                                ? 'bg-bordeaux/10 text-bordeaux'
-                                : 'bg-gold-soft text-gold'
+                                ? 'bg-primary/10 text-primary'
+                                : 'bg-mist text-secondary'
                             }`}
                           >
                             {item.badge}
@@ -500,7 +500,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                         )}
 
                         {item.waitEstimate && (
-                          <span className="font-mono-tabular text-xs font-medium px-2 py-0.5 rounded-full bg-bg-cream border border-border-warm text-ink-muted">
+                          <span className="font-mono-tabular text-xs font-medium px-2 py-0.5 rounded-full bg-canvas border border-divider text-ink-muted">
                             {item.waitEstimate}
                           </span>
                         )}
@@ -508,9 +508,9 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                         {item.experienceLand && (
                           <span
                             title="Inclusa nelle 26 esperienze"
-                            className="inline-flex items-center gap-0.5 text-xs font-semibold text-gold"
+                            className="inline-flex items-center gap-0.5 text-xs font-semibold text-secondary"
                           >
-                            <Star className="w-3 h-3 fill-[#DFC99B] text-gold" />
+                            <Star className="w-3 h-3 fill-[#BCC7D2] text-secondary" />
                           </span>
                         )}
                       </div>
@@ -527,8 +527,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
 
                       {/* Saved note preview */}
                       {item.note && !isEditingNote && (
-                        <div className="rounded-xl bg-bg-cream border border-border-warm px-2.5 py-1.5 text-xs text-ink">
-                          <span className="font-semibold text-bordeaux">Nota: </span>
+                        <div className="rounded-xl bg-canvas border border-divider px-2.5 py-1.5 text-xs text-ink">
+                          <span className="font-semibold text-primary">Nota: </span>
                           {item.note}
                         </div>
                       )}
@@ -541,20 +541,20 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                             value={noteDraft}
                             onChange={(e) => setNoteDraft(e.target.value)}
                             placeholder="Es. coda reale 20 min, foto riuscita, chiusura anticipata..."
-                            className="w-full rounded-xl border border-[#DFC99B] bg-white px-2.5 py-1.5 text-xs text-ink"
+                            className="w-full rounded-xl border border-[#BCC7D2] bg-white px-2.5 py-1.5 text-xs text-ink"
                           />
                           <div className="flex justify-end gap-1.5">
                             <button
                               type="button"
                               onClick={() => setEditingNoteId(null)}
-                              className="px-2.5 py-1 rounded-lg border border-border-warm text-xs font-semibold text-ink-muted"
+                              className="px-2.5 py-1 rounded-lg border border-divider text-xs font-semibold text-ink-muted"
                             >
                               Chiudi
                             </button>
                             <button
                               type="button"
                               onClick={() => handleSaveNote(item.id)}
-                              className="px-2.5 py-1 rounded-lg bg-bordeaux text-white text-xs font-semibold"
+                              className="px-2.5 py-1 rounded-lg bg-primary text-white text-xs font-semibold"
                             >
                               Salva nota
                             </button>
@@ -571,7 +571,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                           onClick={() => handleMove(item.id, -1)}
                           disabled={globalIdx <= 0}
                           aria-label={`Sposta ${item.title} prima`}
-                          className="w-7 h-7 rounded-lg border border-border-warm bg-bg-cream flex items-center justify-center text-ink-muted disabled:opacity-30"
+                          className="w-7 h-7 rounded-lg border border-divider bg-canvas flex items-center justify-center text-ink-muted disabled:opacity-30"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
@@ -580,7 +580,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                           onClick={() => handleMove(item.id, 1)}
                           disabled={globalIdx === items.length - 1}
                           aria-label={`Sposta ${item.title} dopo`}
-                          className="w-7 h-7 rounded-lg border border-border-warm bg-bg-cream flex items-center justify-center text-ink-muted disabled:opacity-30"
+                          className="w-7 h-7 rounded-lg border border-divider bg-canvas flex items-center justify-center text-ink-muted disabled:opacity-30"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -592,8 +592,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                           aria-label={`Nota per ${item.title}`}
                           className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-semibold ${
                             item.note
-                              ? 'bg-gold-soft border-[#DFC99B] text-gold'
-                              : 'bg-bg-cream border-border-warm text-ink-muted'
+                              ? 'bg-mist border-[#BCC7D2] text-secondary'
+                              : 'bg-canvas border-divider text-ink-muted'
                           }`}
                         >
                           <MessageSquarePlus className="w-3 h-3" />
@@ -604,7 +604,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                             type="button"
                             onClick={() => handleDeleteCustomItem(item.id)}
                             aria-label={`Elimina ${item.title}`}
-                            className="w-7 h-7 rounded-lg border border-border-warm bg-bg-cream flex items-center justify-center text-bordeaux"
+                            className="w-7 h-7 rounded-lg border border-divider bg-canvas flex items-center justify-center text-primary"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -621,8 +621,8 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
 
       {tab === 'experiences' && (
         <section className="space-y-3">
-          <div className="rounded-2xl bg-bg-card border border-border-warm p-3.5 text-xs text-ink-muted flex items-start gap-2">
-            <Sparkles className="w-4 h-4 text-bordeaux shrink-0 mt-0.5" />
+          <div className="rounded-2xl bg-bg-card border border-divider p-3.5 text-xs text-ink-muted flex items-start gap-2">
+            <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
             <span>
               Checklist sincronizzata con l’itinerario orario: spuntando un’esperienza qui o nella timeline si aggiornano entrambe.
             </span>
@@ -636,10 +636,10 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
             return (
               <div
                 key={land}
-                className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm space-y-2.5"
+                className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm space-y-2.5"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif-editorial text-lg font-semibold text-bordeaux">
+                  <h3 className="font-serif-editorial text-lg font-semibold text-primary">
                     {land}
                   </h3>
                   <span className="font-mono-tabular text-xs font-semibold px-2 py-0.5 rounded-full bg-bg-muted text-ink-muted">
@@ -654,15 +654,15 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                       onClick={() => handleToggleDone(item.id)}
                       className={`w-full text-left rounded-xl border px-3 py-2 flex items-start gap-2.5 transition-colors ${
                         item.done
-                          ? 'bg-sage-soft/70 border-[#C7DACB]'
-                          : 'bg-bg-cream border-border-warm'
+                          ? 'bg-sage-soft/70 border-[#BED0C6]'
+                          : 'bg-canvas border-divider'
                       }`}
                     >
                       <span
                         className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center ${
                           item.done
                             ? 'bg-sage border-sage text-white'
-                            : 'bg-white border-[#C8BEB0] text-transparent'
+                            : 'bg-white border-[#B1BFC5] text-transparent'
                         }`}
                       >
                         <Check className="w-3.5 h-3.5" />
@@ -683,7 +683,7 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
                           </span>
                         </div>
                         {item.note && (
-                          <p className="text-xs text-gold mt-0.5">
+                          <p className="text-xs text-secondary mt-0.5">
                             Nota: {item.note}
                           </p>
                         )}
@@ -698,21 +698,21 @@ export const DisneyParkPlanner: React.FC<DisneyParkPlannerProps> = ({
       )}
 
       {tab === 'notes' && (
-        <section className="rounded-2xl bg-bg-card border border-border-warm p-4 shadow-sm space-y-3">
-          <div className="flex items-center gap-2 text-bordeaux">
+        <section className="rounded-2xl bg-bg-card border border-divider p-4 shadow-sm space-y-3">
+          <div className="flex items-center gap-2 text-primary">
             <Info className="w-4 h-4 shrink-0" />
             <h3 className="font-serif-editorial text-lg font-semibold">
               Da ricordare (8 dicembre 2026)
             </h3>
           </div>
-          <p className="rounded-xl bg-gold-soft/70 border border-[#DFC99B] p-3 text-xs text-ink">
+          <p className="rounded-xl bg-mist/70 border border-[#BCC7D2] p-3 text-xs text-ink">
             {DISNEY_SCHEDULE_FOOTNOTE}
           </p>
           <ul className="space-y-2 text-xs text-ink">
             {DISNEY_REMINDERS.map((rem, idx) => (
               <li
                 key={idx}
-                className="rounded-xl bg-bg-cream border border-border-warm p-3 leading-relaxed"
+                className="rounded-xl bg-canvas border border-divider p-3 leading-relaxed"
               >
                 {rem}
               </li>
